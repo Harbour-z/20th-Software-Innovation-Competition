@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第二十届全国大学生软件创新大赛 · AI 赋能学习生产力全景创新调研报告 (设备无关跨平台版 · Gemini)</title>
+  <meta name="description" content="完全设备无关、浏览器与任意电脑（Windows/macOS/Linux）即开即用：第二十届全国大学生软件创新大赛（西北赛区）AI赋能学习生产力规则核验、NotebookLM升维重构与12大发散创新选题全景调研报告。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b4d77'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='15' fill='%23ffffff'%3E20%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       Design System — Editorial Monograph (Slate Ink & Archival Paper)
+       ===================================================================== */
+    :root {
+      --font-serif: "Noto Serif SC", "Songti SC", "Iowan Old Style", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+      --bg: #f6f7f9;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #edf1f5;
+      --bg-inset: #f2f5f8;
+      --bg-warm: #faf7f2;
+
+      --text: #151c24;
+      --text-secondary: #3b4858;
+      --text-muted: #627286;
+
+      --accent: #1b4d77;
+      --accent-hover: #13395a;
+      --accent-soft: rgba(27, 77, 119, 0.08);
+      --accent-mid: rgba(27, 77, 119, 0.16);
+
+      --signal: #a84d0b;
+      --signal-soft: rgba(168, 77, 11, 0.09);
+
+      --pine: #146349;
+      --pine-soft: rgba(20, 99, 73, 0.09);
+
+      --crimson: #9f2936;
+      --crimson-soft: rgba(159, 41, 54, 0.09);
+
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(15, 23, 42, 0.18);
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 18px -6px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 14px 36px -14px rgba(15, 23, 42, 0.14);
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+
+      --sidebar-width: 252px;
+      --topbar-height: 58px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c1118;
+      --bg-elevated: #121923;
+      --bg-subtle: #182230;
+      --bg-inset: #101721;
+      --bg-warm: #1a1814;
+
+      --text: #eaf0f7;
+      --text-secondary: #b5c2d1;
+      --text-muted: #7f90a4;
+
+      --accent: #73b2e6;
+      --accent-hover: #9bc9ef;
+      --accent-soft: rgba(115, 178, 230, 0.12);
+      --accent-mid: rgba(115, 178, 230, 0.22);
+
+      --signal: #e7a05a;
+      --signal-soft: rgba(231, 160, 90, 0.13);
+
+      --pine: #5bc79f;
+      --pine-soft: rgba(91, 199, 159, 0.13);
+
+      --crimson: #ea7b87;
+      --crimson-soft: rgba(234, 123, 135, 0.13);
+
+      --border: rgba(226, 236, 248, 0.10);
+      --border-strong: rgba(226, 236, 248, 0.19);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 6px 22px -8px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 18px 40px -14px rgba(0, 0, 0, 0.65);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-mid);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    a:hover {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent-hover);
+    }
+
+    button { font-family: inherit; cursor: pointer; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background: var(--bg-subtle);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    /* Reading Progress Bar */
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 3px;
+      background: transparent;
+      z-index: 120;
+      pointer-events: none;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: var(--accent);
+      transition: width 0.08s linear;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0; z-index: 100;
+      height: var(--topbar-height);
+      background: color-mix(in srgb, var(--bg-elevated) 86%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; gap: 16px;
+    }
+    .topbar-brand {
+      display: flex; align-items: center; gap: 12px; min-width: 0;
+    }
+    .brand-mark {
+      font-family: var(--font-mono);
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 4px 8px; border-radius: 4px;
+      background: var(--pine-soft); color: var(--pine);
+      white-space: nowrap;
+    }
+    .brand-title {
+      font-size: 0.9rem; font-weight: 600; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .topbar-actions {
+      display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+    }
+    .countdown-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: var(--radius-sm);
+      background: var(--signal-soft); color: var(--signal);
+      font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600;
+      white-space: nowrap;
+    }
+    .icon-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated); color: var(--text-secondary);
+      font-size: 0.8rem; font-weight: 500;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .icon-btn:hover {
+      background: var(--bg-subtle); border-color: var(--border-strong); color: var(--text);
+    }
+    .mobile-toc-btn { display: none; }
+
+    /* Main Shell */
+    .shell {
+      max-width: 1360px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+      gap: 36px; padding: 28px 28px 80px;
+      align-items: start;
+    }
+
+    /* Left Rail TOC */
+    .toc-rail {
+      position: sticky;
+      top: calc(var(--topbar-height) + 24px);
+      max-height: calc(100vh - var(--topbar-height) - 44px);
+      overflow-y: auto; padding-right: 12px;
+    }
+    .toc-heading {
+      font-family: var(--font-mono);
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.09em; text-transform: uppercase;
+      color: var(--text-muted); margin: 0 0 12px 10px;
+    }
+    .toc-list {
+      list-style: none; margin: 0; padding: 0;
+      border-left: 1px solid var(--border);
+    }
+    .toc-list li { margin: 2px 0; }
+    .toc-link {
+      display: block; padding: 6px 12px;
+      font-size: 0.84rem; color: var(--text-muted);
+      border-bottom: none; border-left: 2px solid transparent;
+      margin-left: -1px;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .toc-link:hover {
+      color: var(--text); background: var(--bg-subtle); border-bottom: none;
+    }
+    .toc-link.is-active {
+      color: var(--accent); font-weight: 600;
+      border-left-color: var(--accent); background: var(--accent-soft);
+    }
+    .toc-meta-box {
+      margin-top: 22px; padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      font-size: 0.78rem; color: var(--text-muted); line-height: 1.55;
+    }
+    .toc-meta-box strong {
+      display: block; color: var(--text); margin-bottom: 4px; font-size: 0.8rem;
+    }
+
+    /* Main Content Column */
+    .main-col { min-width: 0; }
+
+    /* Hero */
+    .hero {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px 32px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 34px;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.76rem; letter-spacing: 0.05em;
+      color: var(--text-muted); margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    }
+    .hero-eyebrow .sep { opacity: 0.4; }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 2.8vw, 2.32rem);
+      line-height: 1.28; letter-spacing: -0.015em;
+      margin: 0 0 14px; color: var(--text);
+    }
+    .hero-lead {
+      font-size: 1.01rem; color: var(--text-secondary);
+      max-width: 74ch; margin: 0 0 24px;
+    }
+    .hero-facts {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px; padding-top: 22px; border-top: 1px solid var(--border);
+    }
+    .fact-item {
+      padding: 12px 14px; border-radius: var(--radius-md);
+      background: var(--bg-inset); border: 1px solid var(--border);
+    }
+    .fact-label { font-size: 0.73rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 500; }
+    .fact-value { font-family: var(--font-mono); font-size: 1.02rem; font-weight: 700; color: var(--text); }
+    .fact-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 3px; }
+
+    /* Section Containers */
+    .report-section {
+      margin-bottom: 46px;
+      scroll-margin-top: calc(var(--topbar-height) + 20px);
+    }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 6px;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 2.2vw, 1.72rem);
+      line-height: 1.3; margin: 0 0 10px; color: var(--text);
+    }
+    .section-intro {
+      font-size: 0.95rem; color: var(--text-secondary);
+      max-width: 76ch; margin: 0 0 22px;
+    }
+
+    /* Editorial Panels */
+    .panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+    .panel h3 { font-size: 1.08rem; margin: 0 0 12px; color: var(--text); font-weight: 700; }
+    .panel h4 { font-size: 0.95rem; margin: 16px 0 8px; color: var(--text); font-weight: 600; }
+
+    /* Callouts */
+    .callout {
+      padding: 16px 20px; border-radius: var(--radius-md);
+      background: var(--bg-warm); border: 1px solid var(--border);
+      border-left: 3px solid var(--signal);
+      margin: 18px 0; font-size: 0.91rem; color: var(--text-secondary);
+    }
+    .callout.callout--pine { background: var(--pine-soft); border-left-color: var(--pine); }
+    .callout.callout--accent { background: var(--accent-soft); border-left-color: var(--accent); }
+    .callout.callout--crimson { background: var(--crimson-soft); border-left-color: var(--crimson); }
+    .callout strong { color: var(--text); }
+
+    /* Architecture 3-Card Grid */
+    .route-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .route-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .route-card h4 {
+      margin: 6px 0 8px;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+    .route-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    /* Official 7 Directions Decoder Grid */
+    .decoder-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .decoder-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .decoder-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+    .decoder-card--full {
+      grid-column: 1 / -1;
+      background: var(--bg-warm);
+    }
+    .decoder-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 10px; margin-bottom: 8px;
+    }
+    .decoder-num { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; color: var(--accent); }
+    .decoder-badge {
+      font-size: 0.72rem; font-weight: 600; padding: 2px 8px;
+      border-radius: 4px; background: var(--bg-subtle); color: var(--text-secondary);
+    }
+    .decoder-badge--gold { background: var(--signal-soft); color: var(--signal); }
+    .decoder-badge--pine { background: var(--pine-soft); color: var(--pine); }
+    .decoder-title { font-size: 0.98rem; font-weight: 700; margin: 0 0 8px; color: var(--text); }
+    .decoder-quote { font-size: 0.84rem; color: var(--text-muted); margin: 0 0 10px; line-height: 1.6; }
+    .decoder-subtext {
+      font-size: 0.86rem; color: var(--text-secondary);
+      padding-top: 10px; border-top: 1px dashed var(--border); margin: 0;
+    }
+    .decoder-subtext strong { color: var(--text); }
+
+    /* Scoring Rubric Switcher */
+    .segmented {
+      display: inline-flex; background: var(--bg-subtle);
+      padding: 3px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); gap: 2px; margin-bottom: 18px;
+    }
+    .seg-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      padding: 7px 14px; border-radius: 4px;
+      font-size: 0.84rem; font-weight: 600;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .seg-btn.is-active {
+      background: var(--bg-elevated); color: var(--text); box-shadow: var(--shadow-sm);
+    }
+    .rubric-bars { display: grid; gap: 14px; }
+    .rubric-row {
+      display: grid; grid-template-columns: 155px 1fr 74px;
+      align-items: center; gap: 14px;
+    }
+    .rubric-name { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+    .rubric-track { height: 12px; border-radius: 99px; background: var(--bg-subtle); overflow: hidden; }
+    .rubric-fill {
+      height: 100%; border-radius: 99px; background: var(--accent);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rubric-fill--signal { background: var(--signal); }
+    .rubric-fill--pine { background: var(--pine); }
+    .rubric-fill--slate { background: var(--text-muted); }
+    .rubric-score { font-family: var(--font-mono); font-size: 0.86rem; font-weight: 700; text-align: right; color: var(--text); }
+    .rubric-detail { grid-column: 1 / -1; font-size: 0.82rem; color: var(--text-muted); margin-top: -6px; padding-left: 2px; }
+
+    /* Landscape Table */
+    .table-wrap {
+      overflow-x: auto; border: 1px solid var(--border);
+      border-radius: var(--radius-md); background: var(--bg-elevated);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--bg-inset); font-weight: 600; color: var(--text); white-space: nowrap; font-size: 0.82rem; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--bg-inset); }
+
+    /* NotebookLM Upgrade Tabs */
+    .upgrade-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-pill {
+      padding: 8px 14px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--bg-elevated);
+      color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .tab-pill:hover { border-color: var(--border-strong); color: var(--text); }
+    .tab-pill.is-active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    [data-theme="dark"] .tab-pill.is-active { color: #0b1118; }
+    .upgrade-pane {
+      display: none; background: var(--bg-elevated);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 24px 28px;
+    }
+    .upgrade-pane.is-active { display: block; }
+    .vs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 14px; }
+    .vs-col { padding: 16px 18px; border-radius: var(--radius-md); background: var(--bg-inset); border: 1px solid var(--border); }
+    .vs-col h5 { margin: 0 0 8px; font-size: 0.84rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+    .vs-col--old h5 { color: var(--crimson); }
+    .vs-col--new h5 { color: var(--pine); }
+    .vs-col ul { margin: 0; padding-left: 18px; font-size: 0.88rem; color: var(--text-secondary); }
+    .vs-col li { margin-bottom: 6px; }
+
+    /* 12 Divergent Ideas Explorer */
+    .explorer-controls {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 18px 22px;
+      margin-bottom: 18px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .control-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-btn {
+      padding: 5px 11px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--bg-inset);
+      color: var(--text-secondary); font-size: 0.8rem; font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .filter-btn.is-active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    [data-theme="dark"] .filter-btn.is-active { color: #0b1118; }
+    .search-sort-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .search-input, .sort-select {
+      padding: 7px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--bg-inset);
+      color: var(--text); font-size: 0.84rem; font-family: inherit;
+    }
+    .search-input { min-width: 220px; }
+    .search-input:focus, .sort-select:focus { outline: 2px solid var(--accent-mid); border-color: var(--accent); }
+    .result-counter { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); }
+
+    .ideas-list { display: grid; gap: 16px; }
+    .idea-card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 22px 26px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .idea-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+    .idea-card.is-compared { border-color: var(--accent); }
+    .idea-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+    .idea-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+    .idea-id { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--accent); }
+    .tag { font-size: 0.73rem; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: var(--bg-subtle); color: var(--text-secondary); }
+    .tag--pine { background: var(--pine-soft); color: var(--pine); }
+    .tag--signal { background: var(--signal-soft); color: var(--signal); }
+    .tag--accent { background: var(--accent-soft); color: var(--accent); }
+    .idea-title { font-family: var(--font-serif); font-size: 1.2rem; margin: 0; color: var(--text); line-height: 1.35; }
+    .idea-codename { font-family: var(--font-mono); font-size: 0.86rem; font-weight: 600; color: var(--accent); margin-right: 6px; }
+    .idea-score-pill { text-align: right; flex-shrink: 0; }
+    .score-big { font-family: var(--font-mono); font-size: 1.32rem; font-weight: 700; color: var(--text); line-height: 1.1; }
+    .score-caption { font-size: 0.7rem; color: var(--text-muted); }
+    .idea-hook { font-size: 0.93rem; color: var(--text-secondary); margin: 0 0 14px; }
+
+    .idea-metrics-strip {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px; padding: 12px 0;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .m-cell { font-size: 0.74rem; color: var(--text-muted); }
+    .m-bar-wrap { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+    .m-bar { flex: 1; height: 5px; border-radius: 99px; background: var(--bg-subtle); overflow: hidden; }
+    .m-bar > span { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+    .m-num { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; color: var(--text); }
+
+    .idea-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .btn-detail {
+      padding: 7px 14px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong); background: var(--bg-inset);
+      color: var(--text); font-size: 0.83rem; font-weight: 600;
+      transition: background 0.15s ease;
+    }
+    .btn-detail:hover { background: var(--bg-subtle); }
+    .btn-compare {
+      padding: 7px 13px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: transparent;
+      color: var(--text-secondary); font-size: 0.82rem; font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    .btn-compare:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-compare.is-active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+    .idea-drawer { display: none; margin-top: 18px; padding-top: 18px; border-top: 1px dashed var(--border-strong); }
+    .idea-card.is-open .idea-drawer { display: block; }
+    .blueprint-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+    .bp-block h5 { margin: 0 0 6px; font-size: 0.82rem; font-family: var(--font-mono); letter-spacing: 0.03em; color: var(--accent); text-transform: uppercase; }
+    .bp-block p, .bp-block li { font-size: 0.88rem; color: var(--text-secondary); margin: 0 0 6px; }
+    .bp-block ul { margin: 0; padding-left: 18px; }
+    .bp-block--full { grid-column: 1 / -1; }
+    .tech-line {
+      font-family: var(--font-mono); font-size: 0.8rem;
+      background: var(--bg-inset); padding: 10px 14px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+      color: var(--text); line-height: 1.6;
+    }
+
+    /* Interactive Radar & Team Fit Lab */
+    .lab-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 20px; align-items: start; }
+    .radar-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .radar-legend { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; font-size: 0.82rem; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--text); }
+    .legend-swatch { width: 11px; height: 11px; border-radius: 3px; }
+    .compare-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .picker-chip { font-size: 0.76rem; padding: 4px 9px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg-inset); color: var(--text-secondary); }
+    .picker-chip.is-selected { background: var(--accent); color: #ffffff; border-color: var(--accent); font-weight: 600; }
+    [data-theme="dark"] .picker-chip.is-selected { color: #0b1118; }
+
+    .trait-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .trait-btn {
+      padding: 7px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--bg-inset);
+      color: var(--text-secondary); font-size: 0.82rem; font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    .trait-btn.is-active { background: var(--pine-soft); border-color: var(--pine); color: var(--pine); font-weight: 600; }
+    .rec-list { display: grid; gap: 10px; }
+    .rec-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 14px; border-radius: var(--radius-md);
+      background: var(--bg-inset); border: 1px solid var(--border);
+    }
+    .rec-rank { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--pine); min-width: 28px; }
+    .rec-body { flex: 1; min-width: 0; }
+    .rec-body strong { display: block; font-size: 0.9rem; color: var(--text); }
+    .rec-body span { font-size: 0.8rem; color: var(--text-muted); }
+    .rec-score { font-family: var(--font-mono); font-size: 0.9rem; font-weight: 700; color: var(--accent); }
+
+    /* Roadmap & Engineering */
+    .roadmap { position: relative; padding-left: 26px; border-left: 2px solid var(--border-strong); display: grid; gap: 20px; }
+    .rm-step { position: relative; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 22px; }
+    .rm-step::before {
+      content: ""; position: absolute; left: -34px; top: 22px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--bg-elevated); border: 3px solid var(--accent);
+    }
+    .rm-step.is-urgent::before { border-color: var(--signal); background: var(--signal); }
+    .rm-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .rm-date { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+    .rm-step.is-urgent .rm-date { color: var(--signal); }
+    .rm-title { font-size: 1rem; font-weight: 700; margin: 0; color: var(--text); }
+    .rm-list { margin: 8px 0 0; padding-left: 18px; font-size: 0.88rem; color: var(--text-secondary); }
+    .rm-list li { margin-bottom: 5px; }
+
+    .eng-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+    .report-footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--text-muted); }
+    .ref-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
+    .ref-list li { font-size: 0.8rem; }
+
+    @media (max-width: 1080px) {
+      .shell { grid-template-columns: 1fr; padding: 20px 18px 64px; }
+      .toc-rail { display: none; }
+      .toc-rail.is-mobile-open {
+        display: block; position: fixed; top: var(--topbar-height); left: 0; right: 0;
+        max-height: 70vh; background: var(--bg-elevated); border-bottom: 1px solid var(--border-strong);
+        padding: 18px 22px; z-index: 95; box-shadow: var(--shadow-lg);
+      }
+      .mobile-toc-btn { display: inline-flex; }
+      .lab-grid, .route-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .hero { padding: 24px 20px; }
+      .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .decoder-grid, .vs-grid, .blueprint-grid, .eng-grid { grid-template-columns: 1fr; }
+      .idea-metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rubric-row { grid-template-columns: 115px 1fr 56px; }
+      .brand-title { display: none; }
+      .countdown-chip { font-size: 0.7rem; padding: 4px 8px; }
+    }
+
+    @media print {
+      .topbar, .toc-rail, .progress-track, .explorer-controls, .btn-compare, .compare-picker { display: none !important; }
+      .shell { display: block; padding: 0; }
+      .idea-drawer { display: block !important; }
+      .idea-card, .panel, .hero { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <button type="button" class="icon-btn mobile-toc-btn" id="mobileTocToggle" aria-label="展开目录">目录</button>
+      <span class="brand-mark">Device-Agnostic · Web &amp; PC · Gemini</span>
+      <span class="brand-title">第二十届软创赛 · AI 赋能学习生产力全景创新调研</span>
+    </div>
+    <div class="topbar-actions">
+      <span class="countdown-chip" id="deadlineCountdown" title="西北区域赛报名及初赛提交截止：2027-01-15 18:00 (CST)">初赛截止倒计时计算中…</span>
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="切换明暗主题">深色模式</button>
+      <button type="button" class="icon-btn" onclick="window.print()" aria-label="打印或导出PDF">导出 PDF</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- Left Navigation Rail -->
+    <nav class="toc-rail" id="tocRail" aria-label="报告目录">
+      <p class="toc-heading">Report Contents</p>
+      <ul class="toc-list">
+        <li><a class="toc-link is-active" href="#sec-overview">01 · 设备无关规则核验与赛制</a></li>
+        <li><a class="toc-link" href="#sec-decoder">02 · 官方7大方向潜台词解码</a></li>
+        <li><a class="toc-link" href="#sec-landscape">03 · 2026竞品盲区与获奖规律</a></li>
+        <li><a class="toc-link" href="#sec-notebook">04 · Notebook构想解剖与3路升维</a></li>
+        <li><a class="toc-link" href="#sec-ideas">05 · 12大设备无关创新选题库</a></li>
+        <li><a class="toc-link" href="#sec-comparator">06 · 雷达对比与团队基因匹配</a></li>
+        <li><a class="toc-link" href="#sec-architecture">07 · 跨平台Web/PC技术栈与AI评测</a></li>
+        <li><a class="toc-link" href="#sec-roadmap">08 · 西北赛区冲刺路线图</a></li>
+      </ul>
+
+      <div class="toc-meta-box">
+        <strong>架构定位说明</strong>
+        100% <strong>设备无关（Device-Agnostic）</strong>：不绑定任何手机品牌或特定操作系统，全部方案均可直接运行在<strong>任意现代浏览器或任意电脑（Windows / macOS / Linux）</strong>，并可自适应平板与多端访问。
+      </div>
+    </nav>
+
+    <!-- Main Report Column -->
+    <main class="main-col">
+      <!-- Hero Banner -->
+      <section class="hero" id="sec-overview">
+        <div class="hero-eyebrow">
+          <span>第二十届全国大学生软件创新大赛</span>
+          <span class="sep">/</span>
+          <span>西北赛区（西北大学承办）</span>
+          <span class="sep">/</span>
+          <span>赛题：AI 赋能学习生产力</span>
+          <span class="sep">/</span>
+          <span>纯 Web / 跨平台桌面 · 零硬件绑定</span>
+        </div>
+        <h1>跳出硬件与生态绑定：面向任意浏览器与电脑的「AI 学习生产力」全景创新调研</h1>
+        <p class="hero-lead">
+          真正顶级的学习生产力软件，不应被绑死在某一家手机厂商或特定操作系统上。本报告先依据官方《参赛通知》与《附件一：赛题详情》逐字核验<strong>“无需强制做手机端原生开发”</strong>的规则边界，再针对 Google Gemini Notebook（原 NotebookLM，2026.12 升级 Gemini 4）与 ChatGPT Study Mode 的深层盲区，为你发散出 <strong>12 个完全设备无关、浏览器与任意电脑即开即用的高壁垒创新选题蓝图</strong>。
+        </p>
+
+        <div class="hero-facts">
+          <div class="fact-item">
+            <div class="fact-label">西北初赛提交截止</div>
+            <div class="fact-value">2027.01.15</div>
+            <div class="fact-sub">18:00 · 仅必交《项目计划书》</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">西北复赛提交截止</div>
+            <div class="fact-value">2027.03.26</div>
+            <div class="fact-sub">约 10 周核心算法与工程期</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">西北直推国赛决赛线</div>
+            <div class="fact-value">Top 3%</div>
+            <div class="fact-sub">第19届 245 有效作品仅直推 3 支</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">国赛奖项规模</div>
+            <div class="fact-value">一等20 / 二等30</div>
+            <div class="fact-sub">一等 ¥14,000 · 二等 ¥6,000 · 三等 55+</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rule Verification & Scoring Model -->
+      <section class="report-section">
+        <div class="callout callout--pine">
+          <strong>官方文件逐字核验：为什么不需要强制做移动端原生开发？</strong><br />
+          1. 《参赛通知》第五条 2.3 原文：<em>“软件作品<strong>如在手机端展示</strong>须基于 Android 平台进行开发……<strong>如需其他硬件可自由选择</strong>。”</em> —— 注意前提条件是<strong>“如在手机端展示”</strong>（条件状语），并未强制要求所有作品必须做成手机原生 App。<br />
+          2. 《附件一：赛题详情》第 2 页与第 11 页两次明文强调：<em>“<strong>不限定具体产品形态、功能组合和技术路线</strong>”</em>，且在第 6 方向明确包含<strong>“电脑编辑与创作”</strong>，第 1 页鼓励<strong>“可独立安装运行的作品在赛程内完成发布并获得真实用户反馈”</strong>。<br />
+          <strong>最优解定位：</strong>采用<strong>「设备无关的跨平台 Web 应用 / 可安装离线 PWA / 轻量化跨平台桌面端（Windows/macOS/Linux 通用）」</strong>——开发零门槛、零硬件绑定，既能完美运行在任意电脑浏览器，又能响应式适配任意平板或移动浏览器，线上评委点开链接或一键运行 Docker 即可 100% 验收全部功能！
+        </div>
+
+        <div class="route-grid">
+          <div class="route-card">
+            <span class="tag tag--pine">形态 A · 最推荐通用形态</span>
+            <h4>响应式离线优先 Web / PWA（浏览器即平台）</h4>
+            <p>基于标准 <code>HTML5 / React / TypeScript / Service Worker / IndexedDB + OPFS</code> 构建。在任意电脑浏览器打开即用，也可一键安装为独立窗口应用（PWA），响应式布局自动适配大屏宽屏与小屏视口，<strong>彻底消除跨系统环境配置与安装壁垒</strong>。</p>
+          </div>
+          <div class="route-card">
+            <span class="tag tag--accent">形态 B · 高性能跨平台桌面端</span>
+            <h4>跨平台本地优先桌面应用（Tauri 2.0 / Electron）</h4>
+            <p>若作品涉及深度本地文件监控（如监听本地笔记目录、Git 代码仓、LaTeX 工程或本地隐私文档），用 <code>Tauri 2.0 / Electron + Python</code> 一套代码同时打包 <strong>Windows / macOS / Linux</strong> 安装包，轻松接入本地模型推理与文件系统。</p>
+          </div>
+          <div class="route-card">
+            <span class="tag tag--signal">形态 C · 零摩擦伴随式插件</span>
+            <h4>浏览器扩展 / IDE 侧边栏 + 统一 Web 中枢</h4>
+            <p>直接寄生在大学生高频学习的真实入口（看在线课程/PDF/论文的 Chrome/Edge 浏览器，或写代码写实验报告的 VS Code），把 AI 能力无缝嵌入学习现场，再汇总到统一的 Web 知识空间，真正做到《附件一》强调的<strong>“让 AI 走出对话框”</strong>。</p>
+          </div>
+        </div>
+
+        <div class="callout callout--crimson">
+          <strong>参赛必守三条硬红线（无论做什么形态都必须严守）：</strong>
+          ① <strong>严格匿名评审</strong>：初赛与复赛全部文档、截图、源码、演示视频及 PDF 属性中严禁出现学校名称与成员姓名，队名也需避开学校特征；
+          ② <strong>新增 AI 辅助代码评测</strong>：复赛与全国赛引入 AI 工具评估代码架构、规范性与工程可追溯性，且官方鼓励可选提交《AI 辅助编程交互记录文档》；
+          ③ <strong>《附件一》五大通用要求</strong>：必须具备<strong>「完整闭环、数据诚实（标注缺失与演示数据）、AI 自研与复用边界清晰、真实用户观察与试用验证、用户知情与可控」</strong>。
+        </div>
+
+        <div class="panel">
+          <h3>评分权重动态演变：初赛拼“立意破圈”，复赛/国赛拼“架构深度与实证价值”</h3>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 14px;">
+            依据官方《附件八：参赛项目阶段评分标准》，从区域初赛到复赛/全国赛，<strong>创新性由 40 分收敛至 20 分</strong>，而<strong>应用价值（30分）+ 软件技术（30分）+ 软件工程质量（20分）合计高达 80 分</strong>。不做原生手机开发省下来的精力，刚好全部砸进<strong>硬核 AI Agent 算法、确定性核验引擎、本地推理优化与高规范工程代码</strong>！
+          </p>
+          <div class="segmented" role="tablist" aria-label="切换评分阶段">
+            <button type="button" class="seg-btn is-active" data-rubric="prelim" role="tab" aria-selected="true">区域初赛评分（100分）</button>
+            <button type="button" class="seg-btn" data-rubric="finals" role="tab" aria-selected="false">区域复赛 / 决赛 / 全国赛（100分）</button>
+          </div>
+          <div class="rubric-bars" id="rubricBars"></div>
+        </div>
+      </section>
+
+      <!-- Section 2: Official 7 Directions Decoder -->
+      <section class="report-section" id="sec-decoder">
+        <div class="section-kicker">Section 02 · Prompt Forensics</div>
+        <h2 class="section-title">赛题原文 7 大子方向“潜台词”与通用 Web/PC 破局解码</h2>
+        <p class="section-intro">
+          剥离设备外壳看本质，《附件一》中「AI 赋能学习生产力」的 7 大子方向真正考察的是<strong>大学生学习全流程中的认知痛点与人机交互范式</strong>，每一条都有极强的浏览器/跨平台软件发挥空间：
+        </p>
+
+        <div class="decoder-grid">
+          <article class="decoder-card">
+            <div class="decoder-head">
+              <span class="decoder-num">DIR 01 · 课堂与讲座记录</span>
+              <span class="decoder-badge">高分潜台词：容错与可修正</span>
+            </div>
+            <h3 class="decoder-title">AI + 课堂现场记录：建立讲解与个人笔记的因果联系</h3>
+            <p class="decoder-quote">“探索语音、图像、手写等不同记录方式的协同，建立讲解内容与个人笔记的联系……鼓励关注记录不完整、识别存在误差等真实情况，让作品具备可检查、可修正的使用体验。”</p>
+            <p class="decoder-subtext"><strong>通用 Web/PC 落点：</strong>打开浏览器即可同步载入课件 PDF、录制课堂音频、随手打字/画图记批注，系统显式标出低置信度听写/公式识别热区，支持<strong>一键改错并全局联动修正整堂课摘要</strong>。</p>
+          </article>
+
+          <article class="decoder-card">
+            <div class="decoder-head">
+              <span class="decoder-num">DIR 02 · 个人学习资料库</span>
+              <span class="decoder-badge decoder-badge--pine">高分潜台词：跨时间差异与演化</span>
+            </div>
+            <h3 class="decoder-title">AI + 个人学习资料：发现联系、差异与版本变化</h3>
+            <p class="decoder-quote">“围绕学生长期积累的课件、教材、文献、笔记和项目文件……发现不同材料之间的联系、差异与版本变化；回答‘以前学过什么、相关内容在哪里、哪些积累可以用于当前问题’。”</p>
+            <p class="decoder-subtext"><strong>通用 Web/PC 落点：</strong>这是你原 Google Notebook 构想最自然的升维主场！不做静态文件问答，而是做<strong>跨学期概念演化图谱 + 语义版本差分（Semantic Diff）+ 防遗忘主动回忆闭环</strong>。</p>
+          </article>
+
+          <article class="decoder-card">
+            <div class="decoder-head">
+              <span class="decoder-num">DIR 03 · 学习过程反馈</span>
+              <span class="decoder-badge">高分潜台词：反惰性 + 独立验证</span>
+            </div>
+            <h3 class="decoder-title">AI + 过程反馈：支持推敲推导、选择帮助程度与独立检验</h3>
+            <p class="decoder-quote">“支持推敲观点、梳理推导过程、检验理解或开展互动练习……让学生自然表达疑问、选择帮助程度和修正内容。鼓励关注学生在获得帮助后的实际表现，验证是否支持其独立理解和运用。”</p>
+            <p class="decoder-subtext"><strong>通用 Web/PC 落点：</strong>在浏览器中构建<strong>可调脚手架等级（L1–L4 提示滑块）+ 神经符号逐行核验（SymPy/Z3 零幻觉）+ 学后撤除 AI 变式迁移测验</strong>，用真实学生前后测数据拿满分！</p>
+          </article>
+
+          <article class="decoder-card">
+            <div class="decoder-head">
+              <span class="decoder-num">DIR 04 · 多语言学术内容</span>
+              <span class="decoder-badge">高分潜台词：保上下文 + 术语与图表</span>
+            </div>
+            <h3 class="decoder-title">AI + 多语言学习：保留原文关系的双语研读与术语积累</h3>
+            <p class="decoder-quote">“探索保留原文关系与阅读上下文的双语学习方式，支持专业术语理解、图表阅读和个人批注……鼓励关注专业语境中的准确性，以及检查、修正和复用学习内容的便利性。”</p>
+            <p class="decoder-subtext"><strong>通用 Web/PC 落点：</strong>外文教材/顶会论文/英文网课的浏览器研读工作台——用<strong>个人 <code>i+1</code> 术语动态渐隐浮层</strong>替代毁排版的整段机翻，并打通复杂图表与正文定义双向联动。</p>
+          </article>
+
+          <article class="decoder-card">
+            <div class="decoder-head">
+              <span class="decoder-num">DIR 05 · 协作与成果创作</span>
+              <span class="decoder-badge">高分潜台词：证据溯源 + 共同编辑</span>
+            </div>
+            <h3 class="decoder-title">AI + 协作创作：连接讨论、资料、待证问题与成果表达</h3>
+            <p class="decoder-quote">“围绕课程项目、小组研讨、实验实践和毕业设计……连接讨论记录、参考资料、待验证问题与项目进展……鼓励让成果保留必要依据与过程，便于检查、讨论和完善。”</p>
+            <p class="decoder-subtext"><strong>通用 Web/PC 落点：</strong>纯浏览器实时协同（CRDT）是大学生多人小组唯一零门槛形态！强制把每条报告论断挂载到<strong>可点击回溯的原始证据原子</strong>，并用 AI 魔鬼审稿人提前查漏补缺。</p>
+          </article>
+
+          <article class="decoder-card">
+            <div class="decoder-head">
+              <span class="decoder-num">DIR 06 · 跨场景无缝接续</span>
+              <span class="decoder-badge decoder-badge--pine">高分潜台词：状态接续 + 弱网并发压测</span>
+            </div>
+            <h3 class="decoder-title">AI + 多设备跨场景协同：减少切换工具与恢复进度的负担</h3>
+            <p class="decoder-quote">“围绕课堂、宿舍、图书馆、通勤等场景切换，探索不同设备如何共同支持一项持续的学习任务……鼓励验证方案在网络变化、设备能力不同或内容发生修改时的实际体验。”</p>
+            <p class="decoder-subtext"><strong>通用 Web/PC 落点：</strong>因为基于 Web/PWA + CRDT，天然打通<strong>教室电脑 / 图书馆笔记本 / 个人平板 / 任意浏览器窗口</strong>——同步的不是死文件，而是包含页码、疑问栈与推演进度的<strong>“认知任务快照”</strong>！</p>
+          </article>
+
+          <article class="decoder-card decoder-card--full">
+            <div class="decoder-head">
+              <span class="decoder-num">DIR 07 · 多元语言与弱网普惠场景（零安装 PWA 蓝海！）</span>
+              <span class="decoder-badge decoder-badge--gold">Web 浏览器天生跨设备 · 零应用商店门槛</span>
+            </div>
+            <h3 class="decoder-title">AI + 跨语种/弱网本地场景：面向“授课语言 ≠ 教材语言（Code-Switching）”与弱网环境的离线学习舱</h3>
+            <p class="decoder-quote">“围绕不同国家和地区（如东南亚、双印地区）大学生的语言背景与使用条件……探索授课语言与教材语言不同情境下的知识理解与积累，以及网络条件受限时的学习体验。鼓励接触海外真实用户。”</p>
+            <p class="decoder-subtext"><strong>通用 Web 破局优势：</strong>恰恰因为海外/跨地区学生设备极度碎片化、存储紧张、网络不稳定，<strong>无需下载安装包的离线优先 PWA（Service Worker + OPFS + WebGPU/WASM 渐进增强）</strong>才是最具普惠价值的架构！点开链接即本地缓存，断网飞行模式照常运行，且可在西安本地高校国际学院轻松找到东南亚/南亚留学生做真实访谈实测。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 3: Competitive Landscape & Past Winners -->
+      <section class="report-section" id="sec-landscape">
+        <div class="section-kicker">Section 03 · 2026 Competitive Landscape</div>
+        <h2 class="section-title">2026 竞品真实水位与第 19 届西北赛区获奖分水岭</h2>
+        <p class="section-intro">
+          做浏览器/通用电脑端学习生产力产品，必须清醒地看到 2026 年底国际头部工具已经把基础能力卷到了什么程度，以及往届软创赛里“为什么大量通用 RAG 笔记作品止步省二/省三”。
+        </p>
+
+        <div class="table-wrap" style="margin-bottom:20px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:20%;">参照标杆 / 竞品</th>
+                <th style="width:36%;">截至 2026.12 已做到的能力（避开正面硬撞）</th>
+                <th style="width:44%;">尚未解决的结构性盲区（你的核心差异化切口）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Google Gemini Notebook<br />（原 NotebookLM）</strong><br /><span style="font-size:0.75rem;color:var(--text-muted);">2026.07 更名 · 12月升级 Gemini 4</span></td>
+                <td>1M 上下文多源文档问答、角标溯源、Deep Research、云端代码沙箱、交互式网页生成、漫画/视频/沉浸式播客摘要、基础闪卡与测验。</td>
+                <td>① <strong>纯云端孤岛</strong>：各笔记本彼此割裂，缺乏跨学期/跨版本概念演化与冲突检测（Semantic Diff），且无法本地隐私离线运行；<br />② <strong>事后静态上传</strong>：无法实时介入听课、推导与实验现场，无误差暴露与人工纠偏传播；<br />③ <strong>无间隔重复（FSRS）与学后撤除 AI 掌握度检验</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>ChatGPT Study Mode /<br />Claude Learning Mode</strong><br /><span style="font-size:0.75rem;color:var(--text-muted);">2025–2026 实证研究曝光短板</span></td>
+                <td>基于系统指令的苏格拉底多轮提问、尽量不直接吐作业答案、支持上传图片与文档讨论。</td>
+                <td>2026.12 实证论文（<code>arXiv:2612.22620v1</code>）揭示：本质是薄 System Prompt 行为层，<strong>缺乏确定性符号计算核验（数理推导仍频发自信幻觉）</strong>、无结构化知识状态图谱（DAG/BKT）追踪，且困在单一线性聊天框内。</td>
+              </tr>
+              <tr>
+                <td><strong>Notion AI / Obsidian 插件 /<br />传统沉浸式翻译</strong><br /><span style="font-size:0.75rem;color:var(--text-muted);">桌面与浏览器高频工具</span></td>
+                <td>Markdown 知识库、整段双语对照翻译、通用文档总结与续写。</td>
+                <td>① 翻译工具粗暴替换全文且常把领域术语翻错，无法按个人熟练度动态渐隐；<br />② 科研读论文仍停留在“PDF 与 GitHub 源码割裂”；<br />③ 协作文档缺乏“每条结论强绑定原始证据原子”的学术循证约束与防幻觉审计。</td>
+              </tr>
+              <tr>
+                <td><strong>第19届软创赛西北赛区<br />245 份作品获奖规律</strong><br /><span style="font-size:0.75rem;color:var(--text-muted);">西北大学承办 · 2026.04 公示</span></td>
+                <td>《海璇星 RAG》《三省吾学》《知芽 workflow》《智研》《心流睿记》《研简》等大量“通用大模型 + 知识库问答 + 导图”作品扎堆，普遍停留在省二、省三。</td>
+                <td><strong>冲进省一与国赛高奖项的共同特征：</strong>像西北一等奖《GeoStep: AI 驱动的几何推理与 3D 演示系统》那样，彻底走出普通聊天框——具备<strong>「强可视化/空间交互形态 + 确定性算法或系统工程深度 + 真实学生定量实证评测」</strong>！</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 4: Critical Teardown & Upgrade of User's Notebook Idea -->
+      <section class="report-section" id="sec-notebook">
+        <div class="section-kicker">Section 04 · Elevating Your Multimodal Notebook Vision</div>
+        <h2 class="section-title">原构想解剖：如何把“类 Google Notebook”升维成无法被质疑“套壳”的夺冠作品？</h2>
+        <p class="section-intro">
+          你之前想做的“类似 Google Notebook、融合多模态学习数据”恰好完美契合<strong>浏览器 + 跨平台桌面</strong>形态，还能复用你在多模态混合检索与 ReAct Agent 上的经验。但为了避免落入“上传 PDF/音频 → 问答 + 思维导图”的同质化红海，建议沿以下 <strong>3 条硬核升维路线</strong>之一进行彻底重构：
+        </p>
+
+        <div class="upgrade-tabs" role="tablist" aria-label="Notebook 升维路径">
+          <button type="button" class="tab-pill is-active" data-upgrade="u1">路径 A · 跨学期知识演化与防遗忘记忆库（Semantic Diff + FSRS）</button>
+          <button type="button" class="tab-pill" data-upgrade="u2">路径 B · 从静态上传到“课堂实况缝合 + 误差显式纠偏”</button>
+          <button type="button" class="tab-pill" data-upgrade="u3">路径 C · 从“AI替你总结”到“神经符号零幻觉 + 反惰性脚手架”</button>
+        </div>
+
+        <div class="upgrade-pane is-active" id="upgrade-u1">
+          <h3 style="margin:0 0 8px;">从「单次会话文档盒」升维为「跨学期概念演化差分 + 离线优先防遗忘中枢」</h3>
+          <p style="font-size:0.9rem;color:var(--text-secondary);margin:0;">
+            Google Notebook 的死穴在于<strong>“无时间纵深、无遗忘调度、纯云端存储”</strong>。把你的多模态知识库升级为能横跨大一到大四/研一的<strong>演化型个人认知引擎</strong>：自动对比新旧课件/教材/论文之间的概念变化与冲突，并在浏览器/本地实现隐私优先检索与 FSRS 间隔重复闭环。
+          </p>
+          <div class="vs-grid">
+            <div class="vs-col vs-col--old">
+              <h5>红海旧范式（易被判“NotebookLM 套壳”）</h5>
+              <ul>
+                <li>每次新建独立笔记本，学完一门课资料就沦为静态孤岛</li>
+                <li>只做基础 Chunk 切分 + 向量 Top-K 问答，看不出跨资料矛盾</li>
+                <li>只生成好看的摘要与导图，两周后学生依然全忘</li>
+              </ul>
+            </div>
+            <div class="vs-col vs-col--new">
+              <h5>夺冠新范式（对应选题 #02 ChronoNotebook）</h5>
+              <ul>
+                <li><strong>跨课程语义版本差分（Temporal Diff）</strong>：自动标出新课件与前修课笔记的概念演进与假设差异</li>
+                <li><strong>Local-First 隐私检索</strong>：浏览器 OPFS + 本地向量索引，断网可用且私有笔记零外泄</li>
+                <li><strong>FSRS-5 记忆闭环</strong>：追踪提问盲区，生成 60 秒跨模态主动回忆卡片并量化留存曲线</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="upgrade-pane" id="upgrade-u2">
+          <h3 style="margin:0 0 8px;">从「事后传静态文件」升维为「课堂多模态时空缝合 + 低置信度全局纠偏」</h3>
+          <p style="font-size:0.9rem;color:var(--text-secondary);margin:0;">
+            把多模态学习前移到听课当下：任意电脑打开浏览器，同时承载<strong>课件 PDF + 现场录音 + 个人批注/板书插图</strong>，建立毫秒级因果锚定，并直击官方赛题明文鼓励的<strong>“关注识别存在误差，具备可检查、可修正体验”</strong>。
+          </p>
+          <div class="vs-grid">
+            <div class="vs-col vs-col--old">
+              <h5>红海旧范式（黑盒转写，错一处毁全篇）</h5>
+              <ul>
+                <li>录音转文字遇到专业术语/中英混说/公式朗读频频出错，且隐藏在流畅总结里难以察觉</li>
+                <li>个人记的零散笔记与老师当时讲的那段原声彻底脱节</li>
+                <li>AI 总结出错后只能推倒重写，无法局部修正联动</li>
+              </ul>
+            </div>
+            <div class="vs-col vs-col--new">
+              <h5>夺冠新范式（对应选题 #01 LectureSync）</h5>
+              <ul>
+                <li><strong>笔记-课件-原声三轴锚定</strong>：点击自己课上标出的任意问号/批注，自动倒带 6 秒听老师原声</li>
+                <li><strong>不确定性热区 UI</strong>：低置信度术语与公式自动标琥珀色提示核验，绝不伪装确定</li>
+                <li><strong>一改全改传播（HITL）</strong>：修正一个误识符号或专词，自动传播修正整堂课笔记与推导摘要</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="upgrade-pane" id="upgrade-u3">
+          <h3 style="margin:0 0 8px;">从「AI 替你消化给答案」升维为「神经符号硬核验 + 可调脚手架 + 迁移验证」</h3>
+          <p style="font-size:0.9rem;color:var(--text-secondary);margin:0;">
+            PNAS 实证表明无约束使用 AI 辅助学习会导致撤除 AI 后的独立考试成绩下降 17%。将多模态学习与<strong>SymPy/Z3 符号核验（终结数理幻觉）、Claim-Level 引文核验（终结文献幻觉）、可调提示滑块和学后无 AI 变式迁移测验</strong>结合，直击评委最看重的硬核技术与教育价值。
+          </p>
+          <div class="vs-grid">
+            <div class="vs-col vs-col--old">
+              <h5>红海旧范式（制造“看懂了的幻觉”）</h5>
+              <ul>
+                <li>直接吐出完整解题过程或整篇综述，剥夺学生思考过程</li>
+                <li>纯大模型在微积分/算法复杂度/引文细节上频繁自信编造</li>
+                <li>拿不出“学生用完后到底真学会没有”的实证数据</li>
+              </ul>
+            </div>
+            <div class="vs-col vs-col--new">
+              <h5>夺冠新范式（对应选题 #03 StepSocrates &amp; #11 VeriLearn）</h5>
+              <ul>
+                <li><strong>确定性符号/NLI 硬核验</strong>：逐行验证公式等价性、逐句核对原文引文，彻底消灭 AI 幻觉</li>
+                <li><strong>L1–L4 脚手架自由控权</strong>：由学生滑动决定给多少提示，把控制权留在人手里</li>
+                <li><strong>无 AI 变式迁移通关（Transfer Gate）</strong>：在测试报告中晒出 N≥20 真实学生独立解题提分曲线</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: 12 Device-Agnostic Divergent Innovation Blueprints -->
+      <section class="report-section" id="sec-ideas">
+        <div class="section-kicker">Section 05 · 12 Device-Agnostic Innovation Blueprints</div>
+        <h2 class="section-title">12 大设备无关发散创新选题全景库（任意浏览器 &amp; 电脑通用）</h2>
+        <p class="section-intro">
+          以下 12 个选题全部基于<strong>开放 Web 标准与跨平台架构</strong>，不依赖任何特定品牌硬件或原生手机开发，全面覆盖官方 7 大方向并向<strong>AI Safety 可信核验、交互式算法/工科白盒沙盘、跨论文公式-源码织机、理工实验误差诊断台</strong>深度发散。点击任意卡片展开完整蓝图，或勾选加入下方六维雷达对比。
+        </p>
+
+        <div class="explorer-controls">
+          <div class="control-row">
+            <div class="filter-group" id="directionFilters" role="group" aria-label="按方向筛选">
+              <button type="button" class="filter-btn is-active" data-filter="all">全部 (12)</button>
+              <button type="button" class="filter-btn" data-filter="record">① 课堂现场记录</button>
+              <button type="button" class="filter-btn" data-filter="knowledge">② 个人资料记忆</button>
+              <button type="button" class="filter-btn" data-filter="feedback">③ 主动学习反馈</button>
+              <button type="button" class="filter-btn" data-filter="multilingual">④ 多语言学习</button>
+              <button type="button" class="filter-btn" data-filter="collab">⑤ 协作循证创作</button>
+              <button type="button" class="filter-btn" data-filter="crossdevice">⑥ 跨端状态接力</button>
+              <button type="button" class="filter-btn" data-filter="overseas">⑦ 跨语种离线PWA</button>
+              <button type="button" class="filter-btn" data-filter="frontier">跨界硬核黑马</button>
+            </div>
+          </div>
+          <div class="control-row">
+            <div class="search-sort-group">
+              <input type="search" id="ideaSearch" class="search-input" placeholder="搜索：如 Notebook / 幻觉 / CRDT / 仿真 / 论文 / WebGPU…" aria-label="搜索选题" />
+              <select id="ideaSort" class="sort-select" aria-label="排序方式">
+                <option value="overall">按 综合冲国一指数 排序</option>
+                <option value="innovation">按 初赛创新锋利度 排序</option>
+                <option value="tech">按 算法与系统技术深度 排序</option>
+                <option value="web">按 浏览器/跨端零门槛优势 排序</option>
+                <option value="diff">按 竞品差异化避雷度 排序</option>
+                <option value="feasibility">按 10周全栈可落地度 排序</option>
+              </select>
+              <button type="button" class="icon-btn" id="expandAllBtn">展开全部蓝图</button>
+            </div>
+            <span class="result-counter" id="resultCounter">显示 12 / 12 个选题</span>
+          </div>
+        </div>
+
+        <div class="ideas-list" id="ideasContainer"></div>
+      </section>
+
+      <!-- Section 6: Interactive Radar Comparator & Team Fit Matcher -->
+      <section class="report-section" id="sec-comparator">
+        <div class="section-kicker">Section 06 · Decision Support Lab</div>
+        <h2 class="section-title">多方案六维雷达对比 &amp; 团队技术栈匹配器</h2>
+        <p class="section-intro">
+          左侧勾选任意 <strong>2–3 个候选方案</strong>做六维叠加横评；右侧点选你和队友的真实技能偏好（纯 Web 全栈 / AI Agents / 端侧 WebGPU / AI Safety / 可视化仿真 / 双语验证），实时计算最适合你们在 <strong>2027.03.26 复赛前打穿高分</strong>的 Top 4 推荐。
+        </p>
+
+        <div class="lab-grid">
+          <div class="panel">
+            <h3>候选选题六维雷达对比（最多同时选 3 个）</h3>
+            <div class="compare-picker" id="comparePicker"></div>
+            <div class="radar-wrap">
+              <svg id="radarSvg" viewBox="0 0 380 340" width="100%" style="max-width:390px;height:auto;" role="img" aria-label="候选选题六维能力雷达图"></svg>
+              <div class="radar-legend" id="radarLegend"></div>
+            </div>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin:12px 0 0;text-align:center;">
+              六维指标：创新锋利（初赛40分）· 技术深度（30分）· 竞品避雷 · 跨端零门槛 · 应用价值（30分）· 10周可落地
+            </p>
+          </div>
+
+          <div class="panel">
+            <h3>团队基因匹配器（完全不限硬件，按技术栈勾选）</h3>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">
+              已默认预选核心 AI Agents / Web 全栈 / AI Safety 标签，可根据最终组队情况自由调整：
+            </p>
+            <div class="trait-grid" id="traitGrid"></div>
+            <h4 style="margin-top:4px;">动态推荐 Top 4 选题（点击标题自动跳转并展开蓝图）</h4>
+            <div class="rec-list" id="recList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Device-Agnostic Tech Stack & AI Code Evaluation Guide -->
+      <section class="report-section" id="sec-architecture">
+        <div class="section-kicker">Section 07 · Cross-Platform Stack &amp; AI Code Review</div>
+        <h2 class="section-title">设备无关高分技术栈与「AI 辅助代码评测」满分攻略</h2>
+        <p class="section-intro">
+          采用纯 Web / 跨平台架构的最大红利是：<strong>省去折腾多平台原生适配的苦力活，把 100% 精力聚焦在 AI 算法深度、交互创新与高质量工程代码上</strong>，在复赛和全国赛的 80 分核心区（应用价值 30 + 软件技术 30 + 软件工程 20）稳拿高分。
+        </p>
+
+        <div class="eng-grid">
+          <div class="panel">
+            <h3>1. 设备无关 · 现代跨平台黄金技术栈（2026）</h3>
+            <ul style="padding-left:18px;font-size:0.88rem;color:var(--text-secondary);margin:0;">
+              <li style="margin-bottom:8px;"><strong>统一前端与离线 PWA 层</strong>：<code>React 19 / Next.js + TypeScript + Vite PWA</code>，配合 <code>Service Worker + IndexedDB / OPFS</code> 实现断网离线读写与响应式多尺寸自适应（任意电脑浏览器、平板浏览器均可无缝访问与全屏安装）。</li>
+              <li style="margin-bottom:8px;"><strong>浏览器本地端侧 AI（零硬件绑定！）</strong>：直接用 <code>Transformers.js v3 / ONNX Runtime Web / WebLLM (WebGPU + WASM fallback)</code> 在任意支持现代浏览器的设备上跑本地轻量向量嵌入、Silero-VAD 语音检测、隐私实体脱敏与快速重排——既体现<strong>“端云协同 + 隐私保护”</strong>技术深度，又 100% 跨平台免配置！</li>
+              <li style="margin-bottom:8px;"><strong>后端智能体与确定性核验中枢</strong>：<code>Python FastAPI + Qdrant（多模态混合向量与元数据检索）+ SQLite/DuckDB + Yjs CRDT（弱网并发无冲突同步）</code>；按选题叠加 <code>SymPy / Z3</code>（符号数学核验）或 <code>Tree-sitter</code>（多语言源码 AST 解析）或 <code>NLI Verifier</code>（声明级幻觉核验）。</li>
+              <li><strong>可选跨平台桌面打包</strong>：若需监听本地文件系统或跑本地 Ollama/llama.cpp 服务，用 <code>Tauri 2.0</code> 一套代码打包 Windows / macOS / Linux 三端安装包，并同步提供 <code>Docker Compose</code> + 在线体验网址供评委零门槛查验。</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h3>2. 迎战本届新增「AI 辅助代码评测」的 6 条硬规范</h3>
+            <ul style="padding-left:18px;font-size:0.88rem;color:var(--text-secondary);margin:0;">
+              <li style="margin-bottom:8px;"><strong>清晰 Monorepo 分层架构</strong>：使用 <code>pnpm workspace + uv</code> 拆分为 <code>apps/web-pwa</code>、<code>packages/crdt-sync</code>、<code>packages/sim-dsl</code>、<code>services/ai-orchestrator</code>、<code>services/verifier</code>，让架构设计文档（复赛 10 分）与仓库目录严格映射。</li>
+              <li style="margin-bottom:8px;"><strong>静态检查零警告与核心单测覆盖</strong>：配置 <code>ESLint + TypeScript strict + Ruff + mypy + pytest</code>，针对核心自研算法（如语义 Diff、CRDT 合并、符号等价核验、声明级幻觉拦截）编写自动化测试集与 Benchmark 压测脚本。</li>
+              <li style="margin-bottom:8px;"><strong>明确标注开源模型与自研核心边界</strong>：严格落实官方要求，在 <code>THIRD_PARTY_ATTRIBUTION.md</code> 与技术报告中用对照表清晰区分开源基座（如 Qwen / Gemma / Whisper / PDF.js）与团队自研模块。</li>
+              <li style="margin-bottom:8px;"><strong>善用可选加分材料《AI 辅助编程交互记录》</strong>：筛选记录团队如何用 AI 做架构权衡、边界用例生成、性能瓶颈剖析与重构评审，展现成熟软件工程素养。</li>
+              <li style="margin-bottom:8px;"><strong>数据流转与运行时性能实测（复赛必交）</strong>：测试文档中用图表呈现：首屏/冷启动耗时、浏览器 WebGPU 本地推理延迟 vs 云端延迟、端云协同节省的网络流量（%）、模拟弱网/断网重连同步耗时与零丢失验证。</li>
+              <li><strong>真实学生对照实验（撬动 30 分应用价值）</strong>：因为是纯浏览器打开即用，极易在校园内快速招募 25–40 名真实同学完成两周试用与 A/B 对照测试，拿到统计显著的独立测验提升率与 SUS 可用性评分！</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 8: Northwest Division Action Roadmap -->
+      <section class="report-section" id="sec-roadmap">
+        <div class="section-kicker">Section 08 · Execution Schedule</div>
+        <h2 class="section-title">西北赛区实战冲刺路线图（2026.12.29 → 2027.05.23）</h2>
+        <p class="section-intro">
+          摆脱移动端原生开发的漫长学习曲线后，你们可以在 17 天初赛期内直接拿出<strong>可在线试用的 Web 交互原型 + 实录视频</strong>，在初赛就建立压倒性领先优势。
+        </p>
+
+        <div class="roadmap">
+          <div class="rm-step is-urgent">
+            <div class="rm-head">
+              <h3 class="rm-title">Phase 0 · 极速定题、4人组队与校园痛点实采（5 天）</h3>
+              <span class="rm-date">2026.12.29 – 2027.01.03</span>
+            </div>
+            <ul class="rm-list">
+              <li>结合你现有的 AI Agents / AI Infra / AI Safety 积累，推荐优先从五大高分切口拍板：<strong>#02 ChronoNotebook（原 Notebook 构想跨学期演化升维）</strong>、<strong>#11 VeriLearn（零幻觉核验 + 隐私脱敏 + 人机贡献证明）</strong>、<strong>#12 PaperSpatial（跨论文空间画布 + 公式↔源码双向锚定）</strong>、<strong>#10 SimuCanvas（课件静图即框即仿真白盒沙盘）</strong>、或 <strong>#03 StepSocrates（神经符号零幻觉推导脚手架）</strong>。</li>
+              <li>敲定 4 人满编分工（<strong>01.15 后原则上不可改成员</strong>）：「AI Agent / RAG / 核验算法」「现代 Web 前端 / Canvas / PWA」「后端工程 / CRDT 同步 / 性能评测」「产品交互设计 / 实证实验 / 文档与视频」。</li>
+              <li>面向同学发出极简痛点问卷（收集 30+ 有效样本）+ 深度访谈 6–8 人，把真实数据与原声痛点写进初赛计划书第一章。</li>
+            </ul>
+          </div>
+
+          <div class="rm-step is-urgent">
+            <div class="rm-head">
+              <h3 class="rm-title">Phase 1 · 西北初赛《项目计划书》+ Web 可交互 MVP 冲刺（12 天）</h3>
+              <span class="rm-date">2027.01.04 – 2027.01.15 18:00 截止</span>
+            </div>
+            <ul class="rm-list">
+              <li>打磨初赛必交<strong>《项目计划书》</strong>：围绕初赛<strong>创新性 40 分</strong>写透与 Google Gemini Notebook / ChatGPT Study Mode 的结构性代差，清晰阐述“设备无关跨平台 Web/PWA + 浏览器本地端云协同”的技术架构合理性。</li>
+              <li>发挥 Web 全栈敏捷优势，用 5–7 天做出 1 个核心场景的<strong>可运行浏览器 PoC</strong>，录制 90 秒真机录屏作为可选材料随计划书提交，轻松碾压纯文字 PPT 方案！</li>
+              <li><strong>匿名红线终检</strong>：清查计划书正文、界面截图、演示视频浏览器地址栏/书签栏、代码注释与 PDF 属性，确保 0 处出现学校名与队员真实姓名；提前 1 天完成官网报名与参赛证明上传。</li>
+            </ul>
+          </div>
+
+          <div class="rm-step">
+            <div class="rm-head">
+              <h3 class="rm-title">Phase 2 · 西北复赛全栈工程、端侧 WebGPU 优化与用户实证（约 10 周）</h3>
+              <span class="rm-date">2027.01.16 – 2027.03.26 18:00 截止</span>
+            </div>
+            <ul class="rm-list">
+              <li>完成功能完备的 Beta 版系统（支持公网在线体验 + 本地 Docker 一键部署 + PWA 离线缓存），扎实落地自研核心算法与浏览器 WebGPU 本地协同模块。</li>
+              <li>输出全套复赛必交文档（设计创新分析、技术研究报告、HLD 开发文档、含流量与性能剖析的测试文档、实机运行视频）与高分可选材料《AI 辅助编程交互记录》。</li>
+              <li>借纯 Web 零安装优势，在校内开放公测两周并完成 N≥25 名同学的对照学习实验（含撤除 AI 的独立测验对比），把《附件一》强调的“赛程内完成发布并获得真实用户反馈”直接拉满！</li>
+            </ul>
+          </div>
+
+          <div class="rm-step">
+            <div class="rm-head">
+              <h3 class="rm-title">Phase 3 · 西北赛区决赛与全国赛复赛晋级战</h3>
+              <span class="rm-date">2027.04.12 – 2027.04.30</span>
+            </div>
+            <ul class="rm-list">
+              <li><strong>04.12 – 04.15</strong> 西北赛区决赛会议评审（西北大学承办）：目标直冲西北前 3% 直推全国总决赛（前 25% 亦可入围全国复赛）。</li>
+              <li><strong>04.17 – 04.19</strong> 全国赛复赛提交，重点复核代码静态检查、单元测试覆盖率与测试文档数据严谨性。</li>
+            </ul>
+          </div>
+
+          <div class="rm-step">
+            <div class="rm-head">
+              <h3 class="rm-title">Phase 4 · 全国总决赛现场真机演示与答辩</h3>
+              <span class="rm-date">2027.05.01 – 2027.05.23（西工大承办 · 东莞线下）</span>
+            </div>
+            <ul class="rm-list">
+              <li><strong>05.18 18:00</strong> 前提交终版答辩 PPT、演示视频与全部文档源码。</li>
+              <li><strong>05.22 – 05.23</strong> 现场准备本地全离线容灾镜像（任意一台随身笔记本即可完整演示，同时可把二维码打在 PPT 上让台下评委用自己手头的任意设备现场扫码互动体验！），全力冲刺全国一等奖！</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- References & Footer -->
+      <footer class="report-footer">
+        <strong>参考信息源与官方附件核验记录（Verified 2026-12-29）</strong>
+        <ul class="ref-list">
+          <li>1. 第二十届全国大学生软件创新大赛官网首页与赛题页：<a href="https://www.swcontest.com.cn/index" target="_blank" rel="noopener noreferrer">swcontest.com.cn</a> · <a href="https://www.swcontest.com.cn/topic/questionDetails?id=ee57468966e045b58eea31bd856e6e76" target="_blank" rel="noopener noreferrer">AI赋能学习生产力赛题原文</a></li>
+          <li>2. 官方《第二十届全国大学生软件创新大赛参赛通知》（第五条第2.3款“如在手机端展示”条件约束与“其他硬件可自由选择”）及《附件一：赛题详情》（“不限定具体产品形态、功能组合和技术路线”、鼓励赛程内发布获取用户反馈、五大通用要求）。</li>
+          <li>3. 官方《关于举办第二十届全国大学生软件创新大赛西北区域赛的参赛通知》（西北大学承办，初赛截止 2027.01.15 18:00，复赛截止 2027.03.26 18:00）与《附件八：参赛项目阶段评分标准》。</li>
+          <li>4. 第十九届全国大学生软件创新大赛西北区域赛获奖与决赛推荐名单（2026.04.27）。</li>
+          <li>5. 前沿参照（2025–2026.12）：Google Gemini Notebook（2026.12 Gemini 4 更新）、AI Learning Modes 实证研究（<code>arXiv:2612.22620v1</code>）、W3C WebGPU / OPFS / Service Worker 离线优先标准、Yjs CRDT 协同架构。</li>
+        </ul>
+        <p style="margin-top:16px;">Generated as an independent strategic research dossier (<code>-gemini.html</code> · Device-Agnostic Web &amp; PC Edition) for repository review.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    /* =====================================================================
+       Data Model: Official Scoring Rubrics
+       ===================================================================== */
+    const RUBRICS = {
+      prelim: [
+        {
+          name: "创新性",
+          score: 40,
+          cls: "rubric-fill--signal",
+          detail: "题材创新 15 分（洞察真实问题与差异化）+ 解决方案创新 15 分（新技术独创解题）+ 体验设计创新 10 分（交互自然人性化、视觉美感、易理解记忆）。初赛胜负手！"
+        },
+        {
+          name: "软件技术",
+          score: 25,
+          cls: "",
+          detail: "架构设计 5 分 + 程序复杂度 7 分 + 技术深度 7 分（大模型与智能体/视觉解析/多端协同/数据融合/情境感知/多模态交互）+ 程序性能 6 分（标明运行环境与调优方法）。"
+        },
+        {
+          name: "应用价值",
+          score: 20,
+          cls: "rubric-fill--pine",
+          detail: "商业及社会效益 20 分：高校真实学习刚需强度、持续使用意愿、推广复用潜力与教育价值。"
+        },
+        {
+          name: "软件工程质量",
+          score: 15,
+          cls: "rubric-fill--slate",
+          detail: "软件过程 7 分（计划书逻辑严密、用词专业清晰）+ 软件质量 8 分（功能闭环完备、稳定可靠、合法合规）。"
+        }
+      ],
+      finals: [
+        {
+          name: "应用价值",
+          score: 30,
+          cls: "rubric-fill--pine",
+          detail: "商业及社会效益升至 30 分（+10）：重点查验真实学生试用反馈、学习效果前后测提升数据与持续推广复用价值。"
+        },
+        {
+          name: "软件技术",
+          score: 30,
+          cls: "",
+          detail: "架构设计翻倍至 10 分（+5）+ 程序复杂度 7 分 + 技术深度 7 分 + 程序性能 6 分（响应延迟、内存/流量占用、跨端兼容性实测）。"
+        },
+        {
+          name: "软件工程质量",
+          score: 20,
+          cls: "rubric-fill--slate",
+          detail: "软件过程 10 分（需求/HLD架构/版本管理/测试文档全链路可追溯）+ 软件质量 10 分（代码规范、模块化、安全可靠）。AI 辅助代码评测核心项！"
+        },
+        {
+          name: "创新性",
+          score: 20,
+          cls: "rubric-fill--signal",
+          detail: "题材创新 10 分 + 解决方案创新 5 分 + 体验设计创新 5 分。考察初赛提出的创新点是否真正在可运行原型中扎实落地。"
+        }
+      ]
+    };
+
+    /* =====================================================================
+       Data Model: 12 Device-Agnostic Innovation Blueprints (Browser & Any PC)
+       ===================================================================== */
+    const IDEAS = [
+      {
+        id: "02",
+        codename: "ChronoNotebook",
+        title: "跨学期认知记忆体：Local-First 多模态知识演化差分（Semantic Diff）与防遗忘工作台",
+        dirKey: "knowledge",
+        dirLabel: "② 个人资料记忆",
+        archetype: "原 Notebook 构想终极升维 · 跨学期知识演化",
+        tags: ["跨课程语义 Diff", "浏览器离线隐私", "FSRS 记忆闭环"],
+        hook: "对你原 Google Notebook 构想的终极升维！彻底打破“每个笔记本彼此孤立、只管总结不管记忆”的瓶颈：基于浏览器离线优先架构（OPFS + WebGPU）与多模态向量库，自动发现跨学期课件/教材/论文之间的概念演化与假设冲突，并内置 FSRS 遗忘曲线驱动主动回忆。",
+        scores: { innovation: 92, tech: 96, diff: 91, web: 97, feasibility: 92, value: 94 },
+        traits: ["agents_infra", "web_fullstack", "edge_webgpu"],
+        pain: "大学生学到高年级时面临严重的“知识失忆与版本混乱”：学《分布式系统》时忘了前修课《操作系统》的同步原语细节；读新版论文或修订版讲义时看不出推翻了旧教材哪条前提假设；而 Google Gemini Notebook 把每门课锁死在云端孤岛里，既无跨时间演化对比，也无防遗忘调度。",
+        mechanism: [
+          "多模态统一时间轴索引：升级 Qdrant 混合检索架构，将 PDF 页块、PPT 图表、课堂音频关键帧与个人 Markdown/涂鸦批注映射到同一带时间戳的语义空间。",
+          "跨时间语义差分引擎（Temporal Knowledge Diff）：新资料入库时，Agent 自动跨学期检索前置概念，弹出「概念演进与假设冲突卡片」（标出不同课程/版本对同一概念的边界条件差异）。",
+          "浏览器 WebGPU + OPFS 本地协同：常用课程摘要索引与重排缓存在浏览器本地离线运行，私有科研草稿零外泄且断网可查；复杂跨源深度推理按需走云端。",
+          "FSRS-5 记忆衰减闭环：捕捉用户提问暴露的薄弱节点，动态生成 60 秒跨模态主动回忆微测，让知识真正留存在大脑里。"
+        ],
+        stack: "跨平台响应式 PWA (Next.js + TypeScript + IndexedDB/OPFS) + 浏览器端侧 WebGPU (Transformers.js v3 本地嵌入/重排) + Python FastAPI + Qdrant 多模态混合检索 + FSRS-5 算法",
+        platformFit: "100% 设备无关！无论用 Windows、macOS 还是 Linux，打开浏览器即可使用或一键安装为离线 PWA；线上评委无需配任何环境，点开体验链接即可验证全部跨学期演化检索与离线能力。",
+        evalPlan: "构建跨越 4 门计算机核心课（数据结构/OS/计网/分布式）的 300 份多模态学习资料集，实测：① 跨课程前置知识召回 Recall@5 与概念冲突检出 F1；② 浏览器本地缓存开启前后的首字延迟（TTFT）与流量节省率；③ 25 名同学两周留存率对比。",
+        risk: "如果主页长得像普通“上传文档 + 聊天框”会被当成套壳。破局：主视图彻底去聊天框化，采用「跨学期概念演化时间线 + 版本差异双栏高亮 + 遗忘风险热力图」三联工作台！"
+      },
+      {
+        id: "11",
+        codename: "VeriLearn",
+        title: "可信智学盾：面向高校研学的“声明级零幻觉核验 + 浏览器本地脱敏 + 人机贡献留痕”网关",
+        dirKey: "frontier",
+        dirLabel: "跨界硬核黑马 · AI Safety",
+        archetype: "精准匹配 AI Safety 背景 · 高校教授高度共鸣",
+        tags: ["Claim-Level 核验", "本地隐私防火墙", "学术诚信证明"],
+        hook: "把 AI Safety & Trustworthy AI 转化为赛场稀缺壁垒！直击高校师生用 AI 学习时的三大焦虑：大模型一本正经捏造引文与公式、未发表科研草稿上云泄密、以及课程作业“如何自证是独立思考而非 AI 代写”。让每一句 AI 讲解自带三色原文核验徽章！",
+        scores: { innovation: 93, tech: 95, diff: 96, web: 96, feasibility: 93, value: 93 },
+        traits: ["safety", "agents_infra", "web_fullstack", "edge_webgpu"],
+        pain: "高校师生全面用 AI 读文献、理思路的同时陷入三重信任危机：① 学生难以察觉夹杂在通顺回答里的伪造引用与偷换概念；② 课题组未公开数据、课程私有代码直接发给公有云存在泄密风险；③ 老师批改论文/大作业时难以区分“善用 AI 启发思考”与“无脑代写”，学生缺乏透明过程自证工具。",
+        mechanism: [
+          "浏览器端侧隐私脱敏防火墙（Local Privacy Firewall）：基于 WebGPU/WASM 本地轻量 NER 模型，在数据离开用户浏览器前实时识别未公开实验参数、敏感实体与隐私信息，执行语义占位脱敏后再发往云端推理，返回后本地无损还原。",
+          "细粒度声明级事实核验（Claim-Level NLI Verifier）：将 AI 回答拆解为原子论断（Atomic Claims），逐句与用户导入的权威教材/论文做跨模态蕴含核验，直观渲染「原文实证（绿）/ 跨段推导（蓝）/ 无源存疑或矛盾（红）」三色徽章，点击直跳 PDF 原文高亮坐标！",
+          "可审计人机共创过程证书（Learning Provenance Chain）：用不可篡改哈希链记录「学生初始草稿 → 主动提出的问题 → 选择的提示等级 → 自主重构演进」，一键导出可附在作业/毕设后的《AI 辅助学习透明报告》。"
+        ],
+        stack: "跨平台 Web 工作台 + 可选浏览器扩展 (Next.js + PDF.js 精确高亮坐标映射) + WebGPU/WASM 本地隐私脱敏引擎 + Python FastAPI + 原子声明拆解与 NLI 蕴含核验管线 + SHA-256 审计链",
+        platformFit: "不依赖任何特定设备！同时直击《附件一》开篇核心设问“把知情权、选择权和控制权始终留在人手里”以及五大通用要求中的“数据诚实、用户可控”，在高校专家评委群体中天然极具说服力。",
+        evalPlan: "自建 200 条含隐蔽概念偷换与假引用的跨学科文献问答陷阱集，定量汇报 Claim-Level 核验器的幻觉检出 Precision/Recall/F1；实测浏览器本地脱敏耗时（< 120ms）与脱敏后主任务准确率保持度（> 96%）。",
+        risk: "切忌做成“监视学生的监考软件”。破局：产品定位 100% 站在学生一侧——“帮学生排雷防幻觉、保卫课题数据隐私、用透明学习过程赢得导师认可的研学盾牌”。"
+      },
+      {
+        id: "03",
+        codename: "StepSocrates",
+        title: "神经符号助教：支持多模态草稿输入的“SymPy/Z3 逐行零幻觉核验 + 可调脚手架”教练",
+        dirKey: "feedback",
+        dirLabel: "③ 主动学习反馈",
+        archetype: "神经符号确定性推理 · 反 AI 惰性",
+        tags: ["SymPy/Z3 零幻觉", "L1-L4 脚手架滑块", "学后变式通关"],
+        hook: "直击 ChatGPT Study Mode 纯靠提示词、数理推导频频幻觉且脱离草稿过程的硬伤！无论在电脑上输入公式、在网页画板涂鸦还是直接拖拽一张纸质草稿照片，后台用符号计算引擎逐行做 100% 确定性等价检验，配合 L1–L4 帮助力度滑块与无 AI 变式迁移测验。",
+        scores: { innovation: 94, tech: 94, diff: 95, web: 95, feasibility: 90, value: 94 },
+        traits: ["agents_infra", "safety", "web_fullstack"],
+        pain: "理工科核心训练在于严密的多步推导（高数、线代、概率、算法复杂度、逻辑证明），但现有 AI 学习模式存在两大硬伤：① 无约束使用 AI 容易形成依赖，撤除 AI 后独立考试成绩反而下降（PNAS 实证下降 17%）；② 纯大语言模型在积分换元、符号化简与矩阵运算中经常“一本正经地算错步骤”误导学生。",
+        mechanism: [
+          "设备无关多模态草稿输入：浏览器内置支持 Markdown/LaTeX 快捷输入、自由 Canvas 画板（鼠标/触控板/手写笔均可用）以及“拖拽纸质草稿拍照”三种零门槛录入方式，自动切分为有序推导步骤流。",
+          "神经符号逐行确定性核验（Neuro-Symbolic Verifier）：多模态模型仅负责将每行步骤结构化为标准数学/逻辑 AST，随后交给 Python SymPy / Z3 求解器做严格等价性验证，精准定位“第 3 行到第 4 行漏了负号或隐含除以零”，彻底消灭大模型数学幻觉！",
+          "L1–L4 自主脚手架滑块 + 无 AI 迁移锁：学生自主调节帮助程度（L1 仅标出出错行号 → L2 提示涉及定理 → L3 给出同构小例 → L4 分步启发）；解出后强制生成一道撤除 AI 的参数变式题（Transfer Gate）验证是否真正独立掌握。"
+        ],
+        stack: "跨平台 Web 应用 (React + MathLive 交互公式编辑器 + Canvas 自由画板) + 多模态草稿解析 + Python FastAPI + SymPy / Z3 符号等价验证引擎 + BKT 知识点掌握度追踪",
+        platformFit: "完全脱离对特定手写板或手机的依赖，任何一台电脑浏览器都能流畅运行；同时把“AI 大模型 + 经典符号推理”的混合智能（Neuro-Symbolic AI）作为硬核技术亮点，技术深度分极具杀伤力。",
+        evalPlan: "招募 24 名理工科同学做对照实验（对照组用普通大模型搜题，实验组用 StepSocrates），对比：① 24 小时后脱离 AI 的独立变式测验正确率；② 符号核验引擎对纯 LLM 推导错误的拦截率（目标 > 96%）。",
+        risk: "手写拍照公式识别偶发字符误判。破局：每行步骤旁渲染实时可点击微调的 MathLive 公式胶囊，识别不准时点一下即改，严格呼应官方“可检查、可修正”要求。"
+      },
+      {
+        id: "12",
+        codename: "PaperSpatial",
+        title: "文献空间织机：浏览器 60fps 跨论文非线性因果画布 + “论文公式 ↔ 开源源码行号”双向锚定",
+        dirKey: "knowledge",
+        dirLabel: "② 个人资料记忆",
+        archetype: "大屏空间研读 · 科研与课程实验神器",
+        tags: ["无限空间画布", "公式↔GitHub行号", "跨论文消融对比"],
+        hook: "在电脑上读 15 篇论文做大作业/毕设/科研调研时，线性 PDF 标签页和 GitHub 代码仓来回切换令人崩溃。浏览器内 60fps 无限空间画布让你把多篇 PDF 的架构图、公式、消融表摘到同一视口连线对比，更用代码 AST 解析实现「点论文公式 → 直接高亮官方开源代码精确行号」！",
+        scores: { innovation: 92, tech: 94, diff: 94, web: 98, feasibility: 90, value: 91 },
+        traits: ["agents_infra", "web_fullstack", "safety", "viz_sim"],
+        pain: "大学生做科研调研、大创、毕业设计及大型课程实验（如读 xv6/开源论文实现）时面临两大痛点：① 线性 PDF 阅读器和单栏聊天框无法可视化呈现多篇文献之间的“方法继承、改进脉络与消融实验冲突”；② 看懂了论文里的数学公式 Eq.(4)，翻开配套开源仓库几千行代码却半天找不到对应实现。",
+        mechanism: [
+          "跨论文非线性空间合成画布（Spatial Synthesis Canvas）：在电脑宽屏浏览器中框选多篇 PDF 的公式块、架构图与实验表拖入同一画布；在两张消融表之间拉一条连线提问“为何指标结论相反”，AI 严格基于原文实验设置做结构化归因对比。",
+          "论文公式 ↔ 开源仓库 AST 双向精确锚定：用 Tree-sitter 解析配套 GitHub 仓库语法树，建立论文核心公式符号/算法步骤与 Python/C++/Rust 代码行号及超参配置的双向联动高亮，读懂理论瞬间穿透代码实现！",
+          "同时兼容课程教材与课程实验代码（如数据结构/OS/编译器实验框架），点击画布节点一键导出带精准页码与代码锚点的 Related Work 综述矩阵。"
+        ],
+        stack: "跨平台 Web 空间工作台 (Next.js + tldraw / R-Tree 空间视口裁剪 Canvas + PDF.js 区域截取 + Monaco Code Viewer) + Python FastAPI + Tree-sitter 代码 AST 索引 + Qdrant 跨模态对齐",
+        platformFit: "电脑宽屏浏览器就是它最天然、不可替代的主战场！演示时满屏空间拓扑连线 + 点击公式右侧同步定位源码行号，视觉冲击力与工程含金量远超常规文档问答。",
+        evalPlan: "选取 20 篇带官方代码的 AI/系统顶会论文构建评测集，实测公式-源码行号定位 Top-1 / Top-3 准确率；测 100+ 多模态卡片同屏缩放帧率（稳 60fps）；招募 15 名高年级/研究生对比调研耗时缩短比。",
+        risk: "如何证明不只服务研究生？破局：内置“本科生毕业设计文献综述模式”与“核心课讲义 ↔ 开源实验框架代码对照模式”，覆盖全学段理工科大学生。"
+      },
+      {
+        id: "10",
+        codename: "SimuCanvas",
+        title: "万物皆可推演：浏览器课件静图/伪代码“即框即仿真”白盒交互沙盘",
+        dirKey: "frontier",
+        dirLabel: "跨界硬核黑马 · 可视化仿真",
+        archetype: "视觉震撼度天花板 · 跨学科普适",
+        tags: ["静图转可交互沙盘", "POE 预测式教学", "确定性 DSL 引擎"],
+        hook: "红黑树旋转、OS 页表置换、TCP 拥塞控制、Transformer 注意力矩阵乃至工科热力/电路系统在 PPT 上全是静态死图。在浏览器打开任意 PDF 课件，鼠标一框即把静态伪代码或原理图编译为可调参数、可单步回放、且要求“先预测下一步再执行”的白盒仿真沙盘！",
+        scores: { innovation: 95, tech: 93, diff: 95, web: 98, feasibility: 86, value: 92 },
+        traits: ["viz_sim", "web_fullstack", "agents_infra"],
+        pain: "计算机与理工科的核心难点本质上都是“随时间与输入参数动态演化的系统机理”，但教材与课件受限于平面静态排版；即使部分 AI 工具能尝试生成临时前端页面，也常因自由生成代码出现逻辑错误、无法保证科学确定性，且沦为被动看动画而缺乏主动思考。",
+        mechanism: [
+          "框选课件静图 → 强类型仿真 DSL 编译器（Diagram-to-Verified-Sim）：多模态模型解析网页中框选的课件图表/伪代码/方程，不直接吐脆弱的裸 JS 脚本，而是编译为自研强类型声明式仿真 DSL（覆盖 Graph/Pointer、Memory/Queue、StateMachine/Protocol、Signal/Curve 四大确定性内核）。",
+          "POE（Predict-Observe-Explain）主动预测互动：仿真走到关键临界步时暂停（如缺页中断、树失衡旋转、拥塞超时），邀请学生在画布上先拖拽节点或点选预测结果，再放行真实执行并对比高亮认知偏差！",
+          "一键构造边界反例（Corner Case Generator）：拖动输入滑块或点击“击穿演示”，AI 自动搜索并演示导致死锁、哈希退化、梯度爆炸或震荡失稳的极限输入场景。"
+        ],
+        stack: "纯浏览器工作台 (React + TypeScript + 高性能 HTML5 Canvas/SVG 确定性渲染引擎 + PDF.js 截图框选器) + 多模态视觉解析 + 自研强类型 Schema 校验的仿真 DSL 编译器",
+        platformFit: "浏览器大屏交互体验无与伦比，零安装、零硬件限制；同时极其容易在答辩现场制造“把评委当场给的任意 PPT 截图一框就变成活沙盘”的震撼高光时刻！",
+        evalPlan: "覆盖 4 门核心课（数据结构、操作系统、计算机网络、深度学习/基础工科）共 30 个经典难点，实测 DSL 编译一次合法通过率（> 95%）、60fps 渲染性能，以及学生在机理排错测验上的得分提升。",
+        risk: "开放域任意学科图形难以全部精确仿真。破局：设计「4 套高可靠确定性仿真原语引擎 + LLM 结构化状态映射」，覆盖 80% 理工核心课同时保证 100% 科学严谨不崩溃。"
+      },
+      {
+        id: "01",
+        codename: "LectureSync",
+        title: "课堂时空缝合台：浏览器“课件 PDF × 课堂录音 × 笔记”毫秒级因果对齐与低置信度全局纠偏",
+        dirKey: "record",
+        dirLabel: "① 课堂现场记录",
+        archetype: "直击官方“可检查可修正”潜台词 · 极易落地",
+        tags: ["笔记↔原声回溯", "不确定性热区 UI", "一改全改传播"],
+        hook: "普通录音转文字遇到专业术语和中英混说就错漏百出，导致后续 AI 总结连环跑偏。打开浏览器载入课件 PDF、开着网页录音随手记笔记，每条批注自动绑定老师原声，系统显式标出低置信度模糊术语供核对，改错一个词即可自动传播修正整堂课的推导与总结！",
+        scores: { innovation: 89, tech: 90, diff: 90, web: 96, feasibility: 94, value: 93 },
+        traits: ["web_fullstack", "agents_infra", "edge_webgpu"],
+        pain: "大学生带着笔记本电脑或平板在教室听课、看线上录播或学术讲座时普遍遇到两大痛点：① 课上只来得及打几个词或画个问号，课后完全想不起老师当时口头补充了什么前提；② 黑盒 ASR 把“勒贝格积分”“拉格朗日乘子”等专词听错后，AI 基于错词强行编造解释，用户很难发现也很难批量修正。",
+        mechanism: [
+          "课件页码 × 个人笔记 × 讲解原声三轴缝合：浏览器端侧 Web Audio API 录制（或导入录播音视频），每一条键盘笔记、PDF 高亮或拖入的板书照片都自动打上毫秒级音频锚点；复习点击任意问号直接倒退 6 秒听老师原声。",
+          "不确定性热区显式可视化（Uncertainty-Aware Transcript）：结合词级 ASR 置信度与当前课件专业词典冲突检测，把疑似识别错误片段标琥珀色波浪线，彻底告别“错词伪装成真理”。",
+          "单点纠错全局一致性传播（HITL Correction Propagation）：学生只需点击修正一处误识术语或符号，后台上下文对齐 Agent 自动定位整堂课所有受影响段落与课后考点卡，一键同步重算刷新！"
+        ],
+        stack: "纯 Web PWA (Next.js + PDF.js + Web Audio API / AudioWorklet 本地降噪 + IndexedDB 离线音频分片) + 带词级置信度的 Whisper/SenseVoice 转写 + Python FastAPI 实体纠偏传播引擎",
+        platformFit: "任意带麦克风的笔记本电脑或浏览器即可上场，既支持线下教室听课，也完美支持在线慕课/学术会议录播学习，受众面极广。",
+        evalPlan: "采集 10 节含高频中英混说专业术语的真实课程/讲座音频，实测：① 人工介入修正前 5 个高不确定性热区后，全文专词错误率下降比例（%）；② 复习阶段定位并消解课堂疑点的平均耗时缩短比。",
+        risk: "如何避免被看成“普通语音转写工具（如通义听悟）”？破局：聚焦「课件上下文驱动的误差暴露热区 + 改一处全局重算传播 + 个人笔记锚点回溯」三大差异化机制！"
+      },
+      {
+        id: "05",
+        codename: "CiteForge",
+        title: "循证研创协作空间：面向课程大作业与毕设小组的“证据原子强绑定 + AI 魔鬼审稿人”",
+        dirKey: "collab",
+        dirLabel: "⑤ 协作循证创作",
+        archetype: "跨平台多人刚需 · 浏览器零门槛协同",
+        tags: ["证据原子溯源", "AI 魔鬼审稿人", "Yjs 多人 CRDT"],
+        hook: "大学生小组做课程项目、大创或毕业设计时，成员电脑系统五花八门，聊天记录、文献与报告割裂，用 AI 凑字数还常混入假引用。CiteForge 用纯浏览器多人协同空间把每条论断强制挂载到原始「证据原子」，并内置专挑论证漏洞的 AI 魔鬼答辩评委！",
+        scores: { innovation: 90, tech: 91, diff: 91, web: 98, feasibility: 92, value: 92 },
+        traits: ["web_fullstack", "agents_infra", "safety"],
+        pain: "高校小组协作普遍存在“过程黑盒与水文顽疾”：① 线下/线上研讨录音没人沉淀成共识与待证假设；② 大家各自搜资料拼进共享文档后，没人说得清第 4 页某个数据出自哪篇文献哪次实验；③ 通用 AI 写作只会顺着学生的话润色废话，答辩现场被老师一问就露馅。",
+        mechanism: [
+          "小组研讨录音一键转「主张-分歧-待证假设」图谱：浏览器直接录音或上传会议音频，自动区分发言人并结构化为团队共识、核心分歧与待验证任务。",
+          "证据原子强绑定编辑器（Evidence-Backed Authoring）：文档与答辩提纲里的关键论断必须拖入挂载至少一个「证据原子」（PDF 原文高亮切片、实验 CSV 曲线、代码日志），无依据的断言自动标灰提示补证。",
+          "AI 魔鬼审稿人（Devil's Advocate Reviewer）：打破 AI 讨好型人格，扮演严苛答辩老师对照团队现有证据链挑出“3 个最致命的逻辑跳步、缺失对照与潜在反例”，并给出补证路径！",
+          "人机并发防冲突协作：基于 Yjs CRDT 解决多人离线编辑与 AI 高速生成改写同时并发时的冲突合并难题。"
+        ],
+        stack: "跨平台 Web 协同工作台 (Next.js + TipTap/ProseMirror 自定义证据节点 + Yjs CRDT 多人引擎 + Force Graph) + Python FastAPI + 说话人分离转写 + 多 Agent 对抗式审稿流",
+        platformFit: "纯 Web 多人协作天然就是最合理的形态——小组成员无论用 Windows、macOS 还是 Linux，发一个链接即刻同屏协作，且校园大作业与建模/大创场景具备极强自然传播力。",
+        evalPlan: "邀请 6 个真实大学课程项目小组（每组 3–4 人）在两周内用来完成大作业或开题报告，量化统计无依据论断清零率、模拟魔鬼追问命中真实老师提问的比例，以及多人+AI 并发编辑的 CRDT 吞吐压测。",
+        risk: "演示时避免显得像普通多人在线文档。破局：同屏开两个浏览器窗口实时演示“会议分歧抽取 → 拖拽证据原子消除无依据警告 → 触发 AI 魔鬼评委犀利挑刺 → 断网并发重连无损合并”。"
+      },
+      {
+        id: "06",
+        codename: "FlowRelay",
+        title: "学境接力：跨浏览器与多台电脑的“认知任务上下文快照 + 离线 CRDT 无缝续接”引擎",
+        dirKey: "crossdevice",
+        dirLabel: "⑥ 跨端状态接力",
+        archetype: "离线优先系统工程 · 直击弱网与并发压测",
+        tags: ["认知上下文快照", "Local-First CRDT", "断点秒级续学"],
+        hook: "网盘和云笔记只同步死文件，不同步“你昨晚学到哪卡住了”。FlowRelay 把一项持续数周的课程学习封装为可一键流转的「认知任务快照」，无论你在实验室机房、图书馆笔记本还是宿舍电脑换设备切场景，一秒恢复原 PDF 对比视口、未解疑问栈与中断时的思考路径！",
+        scores: { innovation: 89, tech: 94, diff: 90, web: 96, feasibility: 89, value: 89 },
+        traits: ["web_fullstack", "agents_infra", "edge_webgpu"],
+        pain: "大学生常在宿舍电脑、图书馆笔记本、实验室机房、甚至临时借用浏览器与平板之间切换，或者每隔几天重新捡起中断的大作业/专业课：每次都要重新翻开 6 个 PDF、找回上次卡住的公式页码、回忆当时查到一半的疑问，认知切换损耗极大；校园网断网重连还常引发版本覆盖冲突。",
+        mechanism: [
+          "认知任务状态机（Cognitive Context Snapshot）：自动捕获并序列化当前学习的四维上下文——「聚焦子目标 + 多源精确视口锚点（PDF 页码坐标/代码行号/视频时间轴）+ 未解疑问栈 + 15 秒中断前情提要」。",
+          "跨场景形态自适应（Context Morphing）：当在宽屏电脑打开时展开「多文献对照 + 代码/写作全工作区」；在窄屏/碎片时间打开同一链接时，AI 自动折叠为「3 张核心卡点回顾微卡 + 快速语音/文字批注」，无缝接续同一进度。",
+          "Local-First CRDT + 弱网混沌容灾：底层用 Yjs CRDT + IndexedDB/OPFS 保障完全离线读写；针对“多端离线修改 + AI Agent 并发写入（AI Velocity Mismatch）”提供可视化冲突消解与毫秒级增量同步。"
+        ],
+        stack: "离线优先 PWA + 可选浏览器扩展 (TypeScript + Yjs CRDT + IndexedDB/OPFS + WebRTC/WebSocket 增量同步) + Python FastAPI 任务状态摘要引擎 + 弱网/丢包混沌测试框架",
+        platformFit: "彻底摆脱设备品牌生态壁垒（不用绑定同一厂家的手机/平板/电脑才能互通），只要有现代浏览器，任何两台机器扫二维码或登账号即可实现真正的“任务级接力”！",
+        evalPlan: "严格对标赛题第 6 方向官方要求做三组硬核压测：① 模拟校园网 25% 丢包与断网 30 分钟双端+AI 并发改写合并一致性（100% 零丢失）；② 中断 48 小时后恢复复杂学习任务的耗时对比（传统文件管理 vs FlowRelay）；③ 异构屏幕自适应可用性评分。",
+        risk: "如何区别于“浏览器书签/标签页同步”？破局：突出 AI 对「未解卡点与跨资料因果进度」的语义级理解与“15 秒前情复原”能力，而非单纯恢复网址列表。"
+      },
+      {
+        id: "09",
+        codename: "EchoFeynman",
+        title: "费曼回声：纯浏览器全双工语音/口述“反向费曼教学”盲区捕获器",
+        dirKey: "feedback",
+        dirLabel: "③ 主动学习反馈",
+        archetype: "角色反转高记忆度 · 任何带麦设备即用",
+        tags: ["你讲 AI 追问", "概念 DAG 追踪", "口述盲区热力图"],
+        hook: "NotebookLM 播客是“AI 讲给你听”，听时很爽考前全忘；EchoFeynman 彻底反过来——打开网页、合上课件，把刚学完的章节“用自己的话讲给 AI 听”，AI 扮演好奇学弟或严厉保研面试官在逻辑漏点实时追问，讲完秒出一张精准锚定原课件页码的「认知盲区热力图」！",
+        scores: { innovation: 93, tech: 89, diff: 94, web: 96, feasibility: 94, value: 92 },
+        traits: ["agents_infra", "web_fullstack", "edge_webgpu"],
+        pain: "认知心理学“生成效应”证明：被动听 AI 播客或反复读摘要只会制造“流利度幻觉”，只有脱离笔记把原理讲清楚并顶住连环追问，才算真正学会；而且期末口试、保研面试与技术面试考的正是这种临场输出能力，但学生很难随时找到精通教材且有耐心的真人对练搭子。",
+        mechanism: [
+          "课件概念依赖图（Concept DAG）预解析：上传任意章节 PDF 后，系统抽取核心概念节点与先修因果依赖边，形成本次对练的隐藏评分骨架。",
+          "三档反向听众人格 + 端侧 VAD 低延迟追问：用户通过任意电脑麦克风/耳机（亦支持打字降级模式）开始口述，浏览器端 WebGPU/WASM 跑 Silero-VAD 实时捕捉停顿卡壳；AI 切换「好奇学弟 / 严苛导师 / 技术面试官」实时追问跳步与遗漏边界条件。",
+          "口述认知盲区热力图（Verbal Mastery Heatmap）：结束 5–10 分钟对练后，界面立即将整章概念图染成三色——流畅讲透（绿）、经追问补全（黄）、混淆或遗漏（红），点击红点直达原课件页码与自己刚才卡壳的音频切片！"
+        ],
+        stack: "纯浏览器 Web 应用 (Next.js + Web Audio AudioWorklet + WASM/WebGPU Silero-VAD 端侧停顿检测 + Canvas 知识热力图) + Python FastAPI + Concept DAG 状态追踪引擎 + 低延迟流式 ASR/TTS",
+        platformFit: "任意电脑自带麦克风或普通耳机就能在浏览器跑通全双工交互，也保留安静图书馆可用的纯文字快问快答模式；答辩现场 45 秒当场演一段“被 AI 面试官抓出定理漏项”，极度吸睛！",
+        evalPlan: "组织 20 名备考/保研同学做交叉对照实验：比较“被动听 15 分钟 AI 播客摘要”与“15 分钟 EchoFeynman 反向口述互搏”，对比 24 小时后闭卷简答与口试得分提升，并汇报端到端语音追问延迟（目标 < 650ms）。",
+        risk: "如何避免显得像简单语音套壳？破局：在技术报告中深挖自研的「基于课程 Concept DAG 的实时覆盖度与逻辑谬误状态机 + 停顿韵律迟疑特征检测 + 盲区原文回溯对齐」。"
+      },
+      {
+        id: "04",
+        codename: "ContextBridge",
+        title: "学术语境桥：外文教材与顶会论文的“保原文 i+1 动态渐隐术语浮层 + 图表正文联动”阅读器",
+        dirKey: "multilingual",
+        dirLabel: "④ 多语言学习",
+        archetype: "高校刚需 · 稳健高完成度",
+        tags: ["i+1 熟词自动渐隐", "复杂图表↔正文锚定", "领域术语一致记忆"],
+        hook: "传统整段机翻毁掉学术语感且频把专业词翻成外行话，手动划词又不断打断心流。ContextBridge 在浏览器中完整保留外文 PDF 原排版，只对你尚未掌握的专业术语渲染微距精准领域注释（读熟后自动淡出实现脱拐），并支持点选复杂图表缩写直达正文首次定义与双语图解！",
+        scores: { innovation: 88, tech: 88, diff: 89, web: 97, feasibility: 95, value: 91 },
+        traits: ["web_fullstack", "agents_infra", "overseas_bilingual"],
+        pain: "大学生看全英文专业教材（CSAPP / CLRS）、顶会论文或外文慕课时陷入两难：开整段沉浸式翻译会导致排版错乱、专词误译（如 manifold、register spilling、attention sink）且永远记不住原词；不开翻译每读两句就要切出查词，严重割裂逻辑理解，遇到满是缩写图例的复杂图表更是一头雾水。",
+        mechanism: [
+          "个人学科术语掌握度模型（Adaptive i+1 Overlay）：导入课程大纲或前 2 篇文献构建专属领域词典；PDF 文本层上仅对你处于“陌生/易混”状态的术语渲染不破坏排版的行间微注，当你连续 3 次顺利读过或通过微测后自动渐隐，真正练出原版阅读力。",
+          "复杂图表 ↔ 正文首次定义跨页锚定：在浏览器中框选论文或教材图表里的任意图例/坐标轴缩写，侧边即时定位并展示正文第几页首次定义该符号的英文原句、数学含义与双语图解。",
+          "英文课程视频双语术语时间轴：同步支持上传/导入外文公开课视频，自动生成按专业术语聚类的交互字幕轴与可复用个人双语术语卡（支持导出 Anki / Markdown）。"
+        ],
+        stack: "纯浏览器阅读工作台 + 可选 Chrome/Edge 扩展 (React + PDF.js 精确文本坐标叠加层 + Canvas 图表框选) + Python FastAPI 领域术语语境消歧与个人熟练度状态机",
+        platformFit: "阅读外文 PDF 与看英文公开课本来就是电脑浏览器的绝对高频主场！开发风险极低、界面质感极易做到商业级水准，非常适合 10 周内稳稳交付完整可发布产品。",
+        evalPlan: "以 20 篇 CS / 交叉学科外文教材与论文构建专业术语测试集，量化对比通用机翻工具的领域术语准确率提升；招募 20 名大学生测试“全文双语机翻 vs i+1 动态渐隐”一周后的英文专业术语裸考留存率。",
+        risk: "如何与现有沉浸式翻译浏览器插件拉开本质差异？破局：核心卖点锁定「个人专业术语熟练度动态渐隐（助你脱拐）+ 复杂图表与正文跨页锚定 + 跨课程术语表复利积累」。"
+      },
+      {
+        id: "07",
+        codename: "PolyglotLite PWA",
+        title: "零安装语码智学舱：面向“口语授课 ≠ 教材语言（Code-Switching）”与弱网环境的 WebGPU 离线学习舱",
+        dirKey: "overseas",
+        dirLabel: "⑦ 跨语种离线PWA",
+        archetype: "赛题第7方向超级蓝海 · 零安装普惠架构",
+        tags: ["零安装离线 PWA", "混合语码对齐", "WebRTC 局域网互传"],
+        hook: "完全不需要做原生手机 App，直接用标准离线 PWA 吃下赛题第 7 方向（东南亚/双印及跨语种大学生）的稀缺蓝海！点开网址即自动缓存到本地浏览器，断网飞行模式照常运行，专门解决“母语/双语夹杂口语授课 vs 规范英文教材与考卷”的语码鸿沟！",
+        scores: { innovation: 94, tech: 91, diff: 97, web: 96, feasibility: 90, value: 95 },
+        traits: ["web_fullstack", "edge_webgpu", "overseas_bilingual", "agents_infra"],
+        pain: "在东南亚、南亚高校（如印地语/印尼语/马来语夹杂英文术语授课，而教材和考卷全英文）以及国内高校大量“一带一路”来华留学生课堂中，学生长期受困于混合语码（Code-Switching）理解断层；同时弱网环境普遍、设备品牌极度杂乱，传统原生 App 的下载门槛和存储开销极高。",
+        mechanism: [
+          "Code-Switching 混合语码双轨对齐：针对课堂上“口语母语解释 + 英文专业术语”高频夹杂的语流，自动剥离口语干扰，同步生成「母语直觉理解卡 + 规范英文考试书面答题模板」。",
+          "Zero-Install 离线优先 WebGPU/WASM 架构：有网时点开链接，通过 Service Worker + OPFS 将应用壳、压缩课程向量包与超轻量端侧模型缓存在本地浏览器，断网状态下依然可做本地检索、术语映射与考前自测！",
+          "WebRTC 跨设备零流量知识包互传：同学之间无论用什么电脑或浏览器，扫码即可通过局域网 WebRTC DataChannel 点对点互传整理好的课程包，彻底省去弱网环境下的流量消耗。"
+        ],
+        stack: "Offline-First PWA (TypeScript + Service Worker + OPFS 本地文件系统) + WebGPU / WASM 三级渐进增强端侧推理 (Transformers.js v3 / ONNX Runtime Web) + WebRTC DataChannel P2P + Python 混合语码处理后端",
+        platformFit: "“设备无关 + 零安装 + 断网可用”正是解决发展中国家和跨地区高校碎片化设备的终极优雅解法！在西安本地高校国际学院即可直接找到东南亚/南亚留学生做真实痛点访谈与试用评测。",
+        evalPlan: "联系校内国际教育学院 10–15 名东南亚/南亚留学生或双语专业班同学开展真实试用与访谈（直击官方“鼓励接触海外真实用户”加分项！），并实测离线飞行模式可用性、首屏包体积与弱网加载耗时。",
+        risk: "老旧设备浏览器不支持 WebGPU。破局：内置「WebGPU 端侧加速 → WASM CPU 轻量本地检索 → 在线云端增强」三级自适应回退策略，确保任何浏览器 100% 可用不崩溃。"
+      },
+      {
+        id: "08",
+        codename: "LabCopilot",
+        title: "实验智记台：面向高校理工实验课的“量纲受控录表 + 实时残差拟合 + 误差机理诊断”浏览器副驾",
+        dirKey: "collab",
+        dirLabel: "⑤ 协作循证创作",
+        archetype: "理工科实验刚需 · 高辨识度差异化",
+        tags: ["量纲受控录表", "异常数据当场排查", "原始记录可溯源"],
+        hook: "大学物理、模电、热工、化学实验课上，一边调仪器一边手抄数据极易抄错单位，等拆完线回宿舍画图才发现数据全废！实验台旁放任意一台笔记本打开网页：导入指导书自动建表、支持免手触语音录数或 CSV 导入、实时拟合理论曲线，发现离群点当场帮你排查接线或量纲机理错误！",
+        scores: { innovation: 92, tech: 90, diff: 95, web: 94, feasibility: 92, value: 91 },
+        traits: ["web_fullstack", "agents_infra", "viz_sim", "safety"],
+        pain: "理工科大学生做实验课长期被三大痛点折磨：① 操作表笔/阀门时双手被占满，低头手抄数据慢且常搞混数量级（mA vs A）；② 实验做完拆完装置回宿舍处理数据时，才发现某组数据严重偏离理论趋势，被迫返工甚至诱发编造数据；③ 实验讲义、现场照片、原始数据与最终 LaTeX/Word 实验报告完全割裂。",
+        mechanism: [
+          "实验指导书先行解析（Protocol-Grounded Setup）：课前上传实验讲义 PDF，自动提取操作步骤检查单、物理量量纲与安全阈值约束、标准空白数据表及理论方程模型。",
+          "免手触语音快录 / 串口 CSV 导入 + 原始凭证防篡改：实验时可通过电脑麦克风直接口述数值（自动语音复诵确认防误听），或拖入波形/仪器照片绑定到对应数据行作为不可篡改原始记录。",
+          "实时残差拟合与异常机理苏格拉底排查（Live Anomaly Triage）：每录一组数据实时刷新实测点 vs 理论曲线残差；一旦抓出离群点（如斜率反转或差 10 倍量级），在拆线前当场引导排查系统误差/接线错误/量纲换算，拒绝替学生伪造数据，并一键生成带完整过程溯源的实验报告骨架！"
+        ],
+        stack: "纯浏览器实验台工作台 (React + ECharts / Observable Plot 实时科学绘图 + Web Speech / 领域受限语音数值解析) + Python FastAPI + SciPy / SymPy 曲线拟合、量纲一致性检验与 LaTeX 报告导出",
+        platformFit: "把工科实验真实体验与 AI 科学计算完美融合，完全无需专用硬件，实验台旁任意一台电脑浏览器打开即可使用，在全是“文科/通用笔记问答”的赛道中辨识度极高！",
+        evalPlan: "围绕 3 个经典大学实验（如 RC 暂态响应、热电偶标定/传热实验、光电门/分光计测量）让 15 名同学实测：对比传统手抄+Excel 处理，量化数据录入提速、当场抓出操作失误避免返工率，以及量纲核验准确率。",
+        risk: "实验室环境嘈杂影响语音录数。破局：支持「领域受限数值/单位语法纠错 + 快捷键盘 Tab 录入 + 串口/万用表 CSV 一键拖入」三栖输入，安静或嘈杂环境均丝滑稳定。"
+      }
+    ];
+
+    /* =====================================================================
+       Data Model: Device-Agnostic Team Fit Recommender Traits
+       ===================================================================== */
+    const TRAITS = [
+      { id: "agents_infra", label: "擅长 AI Agents / 多模态 RAG / Python 后端", defaultOn: true },
+      { id: "web_fullstack", label: "可用现代 Web 全栈 (React / TS / Canvas / PWA)", defaultOn: true },
+      { id: "safety", label: "具备 AI Safety / 可信核验与学术评测积累", defaultOn: true },
+      { id: "edge_webgpu", label: "想突出浏览器本地端侧 (WebGPU / 离线优先)", defaultOn: false },
+      { id: "viz_sim", label: "对动态可视化 / 空间画布 / 代码沙盘感兴趣", defaultOn: false },
+      { id: "overseas_bilingual", label: "可触达全英课 / 校内留学生做跨语种实测", defaultOn: false }
+    ];
+
+    /* =====================================================================
+       State
+       ===================================================================== */
+    let currentFilter = "all";
+    let currentSort = "overall";
+    let searchQuery = "";
+    let allExpanded = false;
+    let comparedIds = ["02", "11", "10"]; // Default: ChronoNotebook vs VeriLearn vs SimuCanvas
+    let activeTraits = new Set(TRAITS.filter(t => t.defaultOn).map(t => t.id));
+
+    const computeOverall = (s) => {
+      return Math.round(
+        s.innovation * 0.24 +
+        s.tech * 0.24 +
+        s.diff * 0.16 +
+        s.web * 0.14 +
+        s.value * 0.12 +
+        s.feasibility * 0.10
+      );
+    };
+
+    /* =====================================================================
+       Countdown to Northwest Prelim Deadline (2027-01-15 18:00 CST / UTC+8)
+       ===================================================================== */
+    function updateCountdown() {
+      const el = document.getElementById("deadlineCountdown");
+      const target = new Date("2027-01-15T18:00:00+08:00").getTime();
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        el.textContent = "初赛已截止 · 进入复赛冲刺";
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      el.textContent = `距西北初赛截止：${days} 天 ${hours} 小时`;
+    }
+
+    /* =====================================================================
+       Render Scoring Rubric Bars
+       ===================================================================== */
+    function renderRubric(mode) {
+      const container = document.getElementById("rubricBars");
+      container.innerHTML = RUBRICS[mode].map(item => `
+        <div class="rubric-row">
+          <div class="rubric-name">${item.name}</div>
+          <div class="rubric-track">
+            <div class="rubric-fill ${item.cls}" style="width: ${item.score * 2}%;"></div>
+          </div>
+          <div class="rubric-score">${item.score} 分</div>
+          <div class="rubric-detail">${item.detail}</div>
+        </div>
+      `).join("");
+    }
+
+    /* =====================================================================
+       Render 12 Device-Agnostic Ideas Explorer
+       ===================================================================== */
+    function getFilteredIdeas() {
+      const q = searchQuery.trim().toLowerCase();
+      let list = IDEAS.filter(item => {
+        if (currentFilter !== "all" && item.dirKey !== currentFilter) return false;
+        if (!q) return true;
+        const hay = [
+          item.codename, item.title, item.dirLabel, item.archetype,
+          item.hook, item.pain, item.stack, item.platformFit,
+          ...item.tags, ...item.mechanism
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      list.sort((a, b) => {
+        if (currentSort === "overall") return computeOverall(b.scores) - computeOverall(a.scores);
+        return b.scores[currentSort] - a.scores[currentSort];
+      });
+      return list;
+    }
+
+    function renderIdeas() {
+      const container = document.getElementById("ideasContainer");
+      const counter = document.getElementById("resultCounter");
+      const list = getFilteredIdeas();
+      counter.textContent = `显示 ${list.length} / ${IDEAS.length} 个选题`;
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="panel" style="text-align:center;color:var(--text-muted);">未找到匹配的选题，请清空搜索词或切换方向筛选。</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        const overall = computeOverall(item.scores);
+        const isCompared = comparedIds.includes(item.id);
+        const openClass = allExpanded ? "is-open" : "";
+        const dirBadgeCls = item.dirKey === "overseas" ? "tag--signal" : (item.dirKey === "knowledge" || item.dirKey === "crossdevice" ? "tag--pine" : "tag--accent");
+        return `
+          <article class="idea-card ${isCompared ? "is-compared" : ""} ${openClass}" data-id="${item.id}" id="idea-${item.id}">
+            <div class="idea-top">
+              <div>
+                <div class="idea-meta">
+                  <span class="idea-id">#${item.id}</span>
+                  <span class="tag ${dirBadgeCls}">${item.dirLabel}</span>
+                  <span class="tag">${item.archetype}</span>
+                  ${item.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+                </div>
+                <h3 class="idea-title"><span class="idea-codename">${item.codename}</span>${item.title}</h3>
+              </div>
+              <div class="idea-score-pill">
+                <div class="score-big">${overall}</div>
+                <div class="score-caption">综合冲奖指数</div>
+              </div>
+            </div>
+
+            <p class="idea-hook">${item.hook}</p>
+
+            <div class="idea-metrics-strip">
+              <div class="m-cell">
+                创新锋利度
+                <div class="m-bar-wrap">
+                  <div class="m-bar"><span style="width:${item.scores.innovation}%"></span></div>
+                  <span class="m-num">${item.scores.innovation}</span>
+                </div>
+              </div>
+              <div class="m-cell">
+                技术深度
+                <div class="m-bar-wrap">
+                  <div class="m-bar"><span style="width:${item.scores.tech}%"></span></div>
+                  <span class="m-num">${item.scores.tech}</span>
+                </div>
+              </div>
+              <div class="m-cell">
+                竞品避雷度
+                <div class="m-bar-wrap">
+                  <div class="m-bar"><span style="width:${item.scores.diff}%"></span></div>
+                  <span class="m-num">${item.scores.diff}</span>
+                </div>
+              </div>
+              <div class="m-cell">
+                跨端零门槛
+                <div class="m-bar-wrap">
+                  <div class="m-bar"><span style="width:${item.scores.web}%"></span></div>
+                  <span class="m-num">${item.scores.web}</span>
+                </div>
+              </div>
+              <div class="m-cell">
+                10周可落地
+                <div class="m-bar-wrap">
+                  <div class="m-bar"><span style="width:${item.scores.feasibility}%"></span></div>
+                  <span class="m-num">${item.scores.feasibility}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="idea-actions">
+              <button type="button" class="btn-detail" data-toggle-detail="${item.id}">
+                ${allExpanded ? "收起完整蓝图 ▲" : "展开完整技术与落地蓝图 ▼"}
+              </button>
+              <button type="button" class="btn-compare ${isCompared ? "is-active" : ""}" data-toggle-compare="${item.id}">
+                ${isCompared ? "✓ 已加入雷达对比" : "+ 加入雷达对比"}
+              </button>
+            </div>
+
+            <div class="idea-drawer">
+              <div class="blueprint-grid">
+                <div class="bp-block">
+                  <h5>真实痛点与现有竞品盲区</h5>
+                  <p>${item.pain}</p>
+                </div>
+                <div class="bp-block">
+                  <h5>设备无关优势与评委验收体验</h5>
+                  <p>${item.platformFit}</p>
+                </div>
+                <div class="bp-block bp-block--full">
+                  <h5>核心创新机制（交互 × 算法 × 系统突破）</h5>
+                  <ul>
+                    ${item.mechanism.map(m => `<li>${m}</li>`).join("")}
+                  </ul>
+                </div>
+                <div class="bp-block bp-block--full">
+                  <h5>推荐设备无关技术栈（浏览器 / 任意电脑通用）</h5>
+                  <div class="tech-line">${item.stack}</div>
+                </div>
+                <div class="bp-block">
+                  <h5>复赛实证评测设计（喂给评委的硬数据）</h5>
+                  <p>${item.evalPlan}</p>
+                </div>
+                <div class="bp-block">
+                  <h5>落地风险与破局策略</h5>
+                  <p>${item.risk}</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* =====================================================================
+       Interactive SVG 6-Axis Radar Chart
+       ===================================================================== */
+    const RADAR_AXES = [
+      { key: "innovation", label: "创新锋利" },
+      { key: "tech", label: "技术深度" },
+      { key: "diff", label: "竞品避雷" },
+      { key: "web", label: "跨端零门槛" },
+      { key: "value", label: "应用价值" },
+      { key: "feasibility", label: "10周可落地" }
+    ];
+    const RADAR_COLORS = [
+      { stroke: "#1b4d77", fill: "rgba(27, 77, 119, 0.18)" },
+      { stroke: "#a84d0b", fill: "rgba(168, 77, 11, 0.16)" },
+      { stroke: "#146349", fill: "rgba(20, 99, 73, 0.16)" }
+    ];
+    const RADAR_COLORS_DARK = [
+      { stroke: "#73b2e6", fill: "rgba(115, 178, 230, 0.22)" },
+      { stroke: "#e7a05a", fill: "rgba(231, 160, 90, 0.20)" },
+      { stroke: "#5bc79f", fill: "rgba(91, 199, 159, 0.20)" }
+    ];
+
+    function renderRadar() {
+      const picker = document.getElementById("comparePicker");
+      const sortedById = [...IDEAS].sort((a, b) => Number(a.id) - Number(b.id));
+      picker.innerHTML = sortedById.map(item => `
+        <button type="button" class="picker-chip ${comparedIds.includes(item.id) ? "is-selected" : ""}" data-picker-id="${item.id}">
+          #${item.id} ${item.codename}
+        </button>
+      `).join("");
+
+      const svg = document.getElementById("radarSvg");
+      const legend = document.getElementById("radarLegend");
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const palette = isDark ? RADAR_COLORS_DARK : RADAR_COLORS;
+      const gridColor = isDark ? "rgba(226,236,248,0.14)" : "rgba(15,23,42,0.11)";
+      const labelColor = isDark ? "#b5c2d1" : "#3b4858";
+
+      const cx = 190, cy = 168, R = 108;
+      const N = RADAR_AXES.length;
+
+      const polar = (idx, radius) => {
+        const angle = (Math.PI * 2 * idx) / N - Math.PI / 2;
+        return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+      };
+
+      let parts = [];
+      [0.25, 0.5, 0.75, 1.0].forEach(frac => {
+        const pts = RADAR_AXES.map((_, i) => polar(i, R * frac).map(n => n.toFixed(1)).join(",")).join(" ");
+        parts.push(`<polygon points="${pts}" fill="none" stroke="${gridColor}" stroke-width="1" />`);
+      });
+
+      RADAR_AXES.forEach((ax, i) => {
+        const [x2, y2] = polar(i, R);
+        const [lx, ly] = polar(i, R + 26);
+        parts.push(`<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${gridColor}" stroke-width="1" />`);
+        parts.push(`<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="${labelColor}">${ax.label}</text>`);
+      });
+
+      const selected = comparedIds.map(id => IDEAS.find(x => x.id === id)).filter(Boolean);
+      selected.forEach((idea, idx) => {
+        const col = palette[idx % palette.length];
+        const pts = RADAR_AXES.map((ax, i) => {
+          const val = idea.scores[ax.key];
+          const norm = Math.max(0.15, Math.min(1, (val - 60) / 40));
+          return polar(i, R * norm);
+        });
+        const polyStr = pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+        parts.push(`<polygon points="${polyStr}" fill="${col.fill}" stroke="${col.stroke}" stroke-width="2.2" stroke-linejoin="round" />`);
+        pts.forEach(p => {
+          parts.push(`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.4" fill="${col.stroke}" />`);
+        });
+      });
+
+      svg.innerHTML = parts.join("");
+
+      legend.innerHTML = selected.map((idea, idx) => {
+        const col = palette[idx % palette.length];
+        return `
+          <span class="legend-item">
+            <span class="legend-swatch" style="background:${col.stroke}"></span>
+            #${idea.id} ${idea.codename} (${computeOverall(idea.scores)})
+          </span>
+        `;
+      }).join("");
+    }
+
+    function toggleCompare(id) {
+      if (comparedIds.includes(id)) {
+        if (comparedIds.length > 1) {
+          comparedIds = comparedIds.filter(x => x !== id);
+        }
+      } else {
+        if (comparedIds.length >= 3) {
+          comparedIds.shift();
+        }
+        comparedIds.push(id);
+      }
+      renderIdeas();
+      renderRadar();
+    }
+
+    /* =====================================================================
+       Team Fit Interactive Recommender
+       ===================================================================== */
+    function renderTeamFit() {
+      const grid = document.getElementById("traitGrid");
+      grid.innerHTML = TRAITS.map(t => `
+        <button type="button" class="trait-btn ${activeTraits.has(t.id) ? "is-active" : ""}" data-trait="${t.id}">
+          ${activeTraits.has(t.id) ? "✓ " : "+ "}${t.label}
+        </button>
+      `).join("");
+
+      const scored = IDEAS.map(item => {
+        let bonus = 0;
+        let matched = [];
+        item.traits.forEach(tr => {
+          if (activeTraits.has(tr)) {
+            bonus += 9;
+            const found = TRAITS.find(x => x.id === tr);
+            if (found) matched.push(found.label.slice(0, 14));
+          }
+        });
+        const base = computeOverall(item.scores);
+        const fitScore = Math.min(99, Math.round(base * 0.72 + bonus + 8));
+        return { item, fitScore, matched };
+      }).sort((a, b) => b.fitScore - a.fitScore).slice(0, 4);
+
+      const recList = document.getElementById("recList");
+      recList.innerHTML = scored.map((entry, idx) => `
+        <div class="rec-item">
+          <span class="rec-rank">0${idx + 1}</span>
+          <div class="rec-body">
+            <strong><a href="#idea-${entry.item.id}" style="border:none;">#${entry.item.id} ${entry.item.codename} · ${entry.item.title.split("：")[0]}</a></strong>
+            <span>${entry.item.dirLabel} · ${entry.matched.length ? "命中：" + entry.matched.slice(0, 2).join(" + ") : "通用跨端方案"}</span>
+          </div>
+          <span class="rec-score">${entry.fitScore}%</span>
+        </div>
+      `).join("");
+    }
+
+    /* =====================================================================
+       Event Wiring
+       ===================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      updateCountdown();
+      setInterval(updateCountdown, 60000);
+
+      renderRubric("prelim");
+      renderIdeas();
+      renderRadar();
+      renderTeamFit();
+
+      document.querySelectorAll("[data-rubric]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-rubric]").forEach(b => {
+            b.classList.remove("is-active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("is-active");
+          btn.setAttribute("aria-selected", "true");
+          renderRubric(btn.dataset.rubric);
+        });
+      });
+
+      document.querySelectorAll("[data-upgrade]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-upgrade]").forEach(b => b.classList.remove("is-active"));
+          document.querySelectorAll(".upgrade-pane").forEach(p => p.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          document.getElementById("upgrade-" + btn.dataset.upgrade).classList.add("is-active");
+        });
+      });
+
+      document.getElementById("directionFilters").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-filter]");
+        if (!btn) return;
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll("#directionFilters .filter-btn").forEach(b => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        renderIdeas();
+      });
+
+      document.getElementById("ideaSearch").addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderIdeas();
+      });
+      document.getElementById("ideaSort").addEventListener("change", (e) => {
+        currentSort = e.target.value;
+        renderIdeas();
+      });
+
+      const expandAllBtn = document.getElementById("expandAllBtn");
+      expandAllBtn.addEventListener("click", () => {
+        allExpanded = !allExpanded;
+        expandAllBtn.textContent = allExpanded ? "收起全部蓝图" : "展开全部蓝图";
+        renderIdeas();
+      });
+
+      document.getElementById("ideasContainer").addEventListener("click", (e) => {
+        const detailBtn = e.target.closest("[data-toggle-detail]");
+        if (detailBtn) {
+          const card = detailBtn.closest(".idea-card");
+          const isOpen = card.classList.toggle("is-open");
+          detailBtn.textContent = isOpen ? "收起完整蓝图 ▲" : "展开完整技术与落地蓝图 ▼";
+          return;
+        }
+        const cmpBtn = e.target.closest("[data-toggle-compare]");
+        if (cmpBtn) {
+          toggleCompare(cmpBtn.dataset.toggleCompare);
+        }
+      });
+
+      document.getElementById("comparePicker").addEventListener("click", (e) => {
+        const chip = e.target.closest("[data-picker-id]");
+        if (!chip) return;
+        toggleCompare(chip.dataset.pickerId);
+      });
+
+      document.getElementById("traitGrid").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-trait]");
+        if (!btn) return;
+        const id = btn.dataset.trait;
+        if (activeTraits.has(id)) {
+          activeTraits.delete(id);
+        } else {
+          activeTraits.add(id);
+        }
+        renderTeamFit();
+      });
+
+      document.getElementById("recList").addEventListener("click", (e) => {
+        const link = e.target.closest("a[href^='#idea-']");
+        if (!link) return;
+        const targetId = link.getAttribute("href").replace("#idea-", "");
+        if (currentFilter !== "all" || searchQuery.trim() !== "") {
+          currentFilter = "all";
+          searchQuery = "";
+          document.getElementById("ideaSearch").value = "";
+          document.querySelectorAll("#directionFilters .filter-btn").forEach(b => {
+            b.classList.toggle("is-active", b.dataset.filter === "all");
+          });
+          renderIdeas();
+        }
+        const card = document.getElementById("idea-" + targetId);
+        if (card) {
+          card.classList.add("is-open");
+          const btn = card.querySelector("[data-toggle-detail]");
+          if (btn) btn.textContent = "收起完整蓝图 ▲";
+        }
+      });
+
+      const themeToggle = document.getElementById("themeToggle");
+      themeToggle.addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          document.documentElement.removeAttribute("data-theme");
+          themeToggle.textContent = "深色模式";
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+          themeToggle.textContent = "浅色模式";
+        }
+        renderRadar();
+      });
+
+      const mobileTocBtn = document.getElementById("mobileTocToggle");
+      const tocRail = document.getElementById("tocRail");
+      mobileTocBtn.addEventListener("click", () => {
+        tocRail.classList.toggle("is-mobile-open");
+      });
+      tocRail.addEventListener("click", (e) => {
+        if (e.target.closest(".toc-link")) {
+          tocRail.classList.remove("is-mobile-open");
+        }
+      });
+
+      const progressFill = document.getElementById("progressFill");
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const sections = tocLinks
+        .map(link => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+      window.addEventListener("scroll", () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        progressFill.style.width = pct.toFixed(1) + "%";
+
+        let currentId = sections[0]?.id;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= 130) {
+            currentId = sec.id;
+          }
+        }
+        tocLinks.forEach(link => {
+          link.classList.toggle("is-active", link.getAttribute("href") === "#" + currentId);
+        });
+      }, { passive: true });
+    });
+  </script>
+</body>
+</html>
