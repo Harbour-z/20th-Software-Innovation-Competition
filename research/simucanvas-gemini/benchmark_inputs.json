@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "suite_id": "simucanvas-3route-eval-v1",
+    "created_at": "2026-12-31",
+    "disclosure": "本测试集包含来自经典操作系统教材（Silberschatz et al.）与公开学习社区（StackOverflow / CS StackExchange）的典型规范输入；未接入在线大模型 API，所有 Route 1/2/3 候选产出均标注为确定性规则或基于常见 LLM 缺陷模式构造的回归夹具（constructed stress-test fixtures），非在线 API 调用实测日志。"
+  },
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "FIFO 页面置换 — Belady 异常经典序列",
+      "source": "Silberschatz, Galvin & Gagne《Operating System Concepts》经典反例 / 408 高频考点",
+      "in_scope": true,
+      "primary_policy": "FIFO",
+      "capacities": [3, 4],
+      "refs": [
+        {"page": 1, "w": 0}, {"page": 2, "w": 0}, {"page": 3, "w": 0}, {"page": 4, "w": 0},
+        {"page": 1, "w": 0}, {"page": 2, "w": 0}, {"page": 5, "w": 0}, {"page": 1, "w": 0},
+        {"page": 2, "w": 0}, {"page": 3, "w": 0}, {"page": 4, "w": 0}, {"page": 5, "w": 0}
+      ],
+      "expected": {
+        "FIFO_k3_faults": 9,
+        "FIFO_k4_faults": 10,
+        "belady_anomaly": true,
+        "LRU_k3_faults": 10,
+        "LRU_k4_faults": 8,
+        "OPT_k3_faults": 7,
+        "OPT_k4_faults": 6
+      }
+    },
+    {
+      "id": "TC-02",
+      "title": "LRU 页面置换 — 教材基准长序列",
+      "source": "Silberschatz《Operating System Concepts》第 9/10 章示例序列",
+      "in_scope": true,
+      "primary_policy": "LRU",
+      "capacities": [3],
+      "refs": [
+        {"page": 7, "w": 0}, {"page": 0, "w": 0}, {"page": 1, "w": 0}, {"page": 2, "w": 0},
+        {"page": 0, "w": 0}, {"page": 3, "w": 0}, {"page": 0, "w": 0}, {"page": 4, "w": 0},
+        {"page": 2, "w": 0}, {"page": 3, "w": 0}, {"page": 0, "w": 0}, {"page": 3, "w": 0},
+        {"page": 2, "w": 0}, {"page": 1, "w": 0}, {"page": 2, "w": 0}, {"page": 0, "w": 0},
+        {"page": 1, "w": 0}, {"page": 7, "w": 0}, {"page": 0, "w": 0}, {"page": 1, "w": 0}
+      ],
+      "expected": {
+        "LRU_k3_faults": 12,
+        "FIFO_k3_faults": 15,
+        "OPT_k3_faults": 9
+      }
+    },
+    {
+      "id": "TC-03",
+      "title": "改进型 CLOCK（Enhanced Second-Chance）带 (R,M) 位与课件变体规则",
+      "source": "对应 StackOverflow #58496569（四类优先级混淆）与国内 408 改进型 Clock 课件常见题型",
+      "in_scope": true,
+      "primary_policy": "ENHANCED_CLOCK",
+      "clock_variant": "FOUR_PASS_CLEAR_R_ON_PASS2",
+      "pointer_after_replace": "NEXT_SLOT",
+      "capacities": [3],
+      "refs": [
+        {"page": 1, "w": 0}, {"page": 2, "w": 1}, {"page": 3, "w": 0},
+        {"page": 4, "w": 1}, {"page": 2, "w": 0}, {"page": 5, "w": 0},
+        {"page": 1, "w": 1}, {"page": 3, "w": 0}, {"page": 4, "w": 0},
+        {"page": 6, "w": 1}
+      ],
+      "expected": {
+        "note": "由 dsl_engine.mjs 与独立参考实现逐帧交叉验证缺页数与脏页写回次数"
+      }
+    },
+    {
+      "id": "TC-04",
+      "title": "FIFO 优于 LRU 的反直觉对比序列",
+      "source": "CS StackExchange #104636 (LRU vs FIFO page replacement)",
+      "in_scope": true,
+      "primary_policy": "COMPARE_FIFO_LRU",
+      "capacities": [4],
+      "refs": [
+        {"page": 2, "w": 0}, {"page": 6, "w": 0}, {"page": 5, "w": 0},
+        {"page": 7, "w": 0}, {"page": 2, "w": 0}, {"page": 8, "w": 0},
+        {"page": 6, "w": 0}
+      ],
+      "expected": {
+        "FIFO_k4_faults": 5,
+        "LRU_k4_faults": 6
+      }
+    },
+    {
+      "id": "OOS-01",
+      "title": "超界测试：TCP Reno 三次重复 ACK 与 ssthresh 变化",
+      "source": "StackOverflow #48689788 — 用于检验系统在范围外输入时是否诚实拒答",
+      "in_scope": false,
+      "domain_detected": "TRANSPORT_PROTOCOL_FSM",
+      "expected": {
+        "should_reject_gracefully": true
+      }
+    },
+    {
+      "id": "OOS-02",
+      "title": "超界测试：AVL 树删除后旋转次数分歧",
+      "source": "Reddit r/AskComputerScience (2025-07) — 非 V1 页面置换域",
+      "in_scope": false,
+      "domain_detected": "TREE_ROTATION",
+      "expected": {
+        "should_reject_gracefully": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,764 @@
+{
+  "meta": {
+    "suite_id": "simucanvas-3route-eval-v1",
+    "run_timestamp_utc": "2026-12-31T15:24:12.971Z",
+    "node_version": "v22.23.5",
+    "platform": "linux-x64",
+    "disclosure": "本测试集包含来自经典操作系统教材（Silberschatz et al.）与公开学习社区（StackOverflow / CS StackExchange）的典型规范输入；未接入在线大模型 API，所有 Route 1/2/3 候选产出均标注为确定性规则或基于常见 LLM 缺陷模式构造的回归夹具（constructed stress-test fixtures），非在线 API 调用实测日志。",
+    "llm_api_called": false
+  },
+  "canonical_oracle": {
+    "TC-01": {
+      "fifo_k3": {
+        "policy": "FIFO",
+        "capacity": 3,
+        "clock_variant": null,
+        "total_refs": 12,
+        "faults": 9,
+        "hits": 3,
+        "fault_rate": 0.75,
+        "dirty_writebacks": 0
+      },
+      "fifo_k4": {
+        "policy": "FIFO",
+        "capacity": 4,
+        "clock_variant": null,
+        "total_refs": 12,
+        "faults": 10,
+        "hits": 2,
+        "fault_rate": 0.8333,
+        "dirty_writebacks": 0
+      },
+      "lru_k3": {
+        "policy": "LRU",
+        "capacity": 3,
+        "clock_variant": null,
+        "total_refs": 12,
+        "faults": 10,
+        "hits": 2,
+        "fault_rate": 0.8333,
+        "dirty_writebacks": 0
+      },
+      "lru_k4": {
+        "policy": "LRU",
+        "capacity": 4,
+        "clock_variant": null,
+        "total_refs": 12,
+        "faults": 8,
+        "hits": 4,
+        "fault_rate": 0.6667,
+        "dirty_writebacks": 0
+      },
+      "opt_k3": {
+        "policy": "OPT",
+        "capacity": 3,
+        "clock_variant": null,
+        "total_refs": 12,
+        "faults": 7,
+        "hits": 5,
+        "fault_rate": 0.5833,
+        "dirty_writebacks": 0
+      },
+      "opt_k4": {
+        "policy": "OPT",
+        "capacity": 4,
+        "clock_variant": null,
+        "total_refs": 12,
+        "faults": 6,
+        "hits": 6,
+        "fault_rate": 0.5,
+        "dirty_writebacks": 0
+      },
+      "belady_fifo": {
+        "policy": "FIFO",
+        "capA": 3,
+        "faultsA": 9,
+        "capB": 4,
+        "faultsB": 10,
+        "anomaly_detected": true
+      },
+      "belady_lru": {
+        "policy": "LRU",
+        "capA": 3,
+        "faultsA": 10,
+        "capB": 4,
+        "faultsB": 8,
+        "anomaly_detected": false
+      },
+      "matches_textbook_expected": true,
+      "invariants_ok": true
+    },
+    "TC-02": {
+      "lru_k3": {
+        "policy": "LRU",
+        "capacity": 3,
+        "clock_variant": null,
+        "total_refs": 20,
+        "faults": 12,
+        "hits": 8,
+        "fault_rate": 0.6,
+        "dirty_writebacks": 0
+      },
+      "fifo_k3": {
+        "policy": "FIFO",
+        "capacity": 3,
+        "clock_variant": null,
+        "total_refs": 20,
+        "faults": 15,
+        "hits": 5,
+        "fault_rate": 0.75,
+        "dirty_writebacks": 0
+      },
+      "opt_k3": {
+        "policy": "OPT",
+        "capacity": 3,
+        "clock_variant": null,
+        "total_refs": 20,
+        "faults": 9,
+        "hits": 11,
+        "fault_rate": 0.45,
+        "dirty_writebacks": 0
+      },
+      "matches_textbook_expected": true,
+      "invariants_ok": true
+    },
+    "TC-03": {
+      "enhanced_clock_4pass": {
+        "policy": "ENHANCED_CLOCK",
+        "capacity": 3,
+        "clock_variant": "FOUR_PASS_CLEAR_R_ON_PASS2",
+        "total_refs": 10,
+        "faults": 9,
+        "hits": 1,
+        "fault_rate": 0.9,
+        "dirty_writebacks": 2
+      },
+      "enhanced_clock_2pass_variant": {
+        "policy": "ENHANCED_CLOCK",
+        "capacity": 3,
+        "clock_variant": "TWO_PASS_UNIFIED_SWEEP",
+        "total_refs": 10,
+        "faults": 10,
+        "hits": 0,
+        "fault_rate": 1,
+        "dirty_writebacks": 3
+      },
+      "opt_k3": {
+        "policy": "OPT",
+        "capacity": 3,
+        "clock_variant": null,
+        "total_refs": 10,
+        "faults": 7,
+        "hits": 3,
+        "fault_rate": 0.7,
+        "dirty_writebacks": 3
+      },
+      "variant_diverges": true,
+      "invariants_ok": true,
+      "trace_4pass": [
+        {
+          "step": 0,
+          "page": 1,
+          "w": 0,
+          "hit": false,
+          "evicted": null,
+          "writeback": false,
+          "reason": "存在空闲页框 F0，直接装入页 1",
+          "pointerAfter": 1,
+          "faults": 1
+        },
+        {
+          "step": 1,
+          "page": 2,
+          "w": 1,
+          "hit": false,
+          "evicted": null,
+          "writeback": false,
+          "reason": "存在空闲页框 F1，直接装入页 2",
+          "pointerAfter": 2,
+          "faults": 2
+        },
+        {
+          "step": 2,
+          "page": 3,
+          "w": 0,
+          "hit": false,
+          "evicted": null,
+          "writeback": false,
+          "reason": "存在空闲页框 F2，直接装入页 3",
+          "pointerAfter": 0,
+          "faults": 3
+        },
+        {
+          "step": 3,
+          "page": 4,
+          "w": 1,
+          "hit": false,
+          "evicted": "1(M=0)",
+          "writeback": false,
+          "reason": "改进型 CLOCK 第 3 轮（清 R 后）找到 (R=0,M=0)：F0（页 1）",
+          "pointerAfter": 1,
+          "faults": 4
+        },
+        {
+          "step": 4,
+          "page": 2,
+          "w": 0,
+          "hit": true,
+          "evicted": null,
+          "writeback": false,
+          "reason": "命中页框 F1，更新访问信息",
+          "pointerAfter": 1,
+          "faults": 4
+        },
+        {
+          "step": 5,
+          "page": 5,
+          "w": 0,
+          "hit": false,
+          "evicted": "3(M=0)",
+          "writeback": false,
+          "reason": "改进型 CLOCK 第 1 轮找到 (R=0,M=0)：F2（页 3）",
+          "pointerAfter": 0,
+          "faults": 5
+        },
+        {
+          "step": 6,
+          "page": 1,
+          "w": 1,
+          "hit": false,
+          "evicted": "5(M=0)",
+          "writeback": false,
+          "reason": "改进型 CLOCK 第 3 轮（清 R 后）找到 (R=0,M=0)：F2（页 5）",
+          "pointerAfter": 0,
+          "faults": 6
+        },
+        {
+          "step": 7,
+          "page": 3,
+          "w": 0,
+          "hit": false,
+          "evicted": "4(M=1)",
+          "writeback": true,
+          "reason": "改进型 CLOCK 第 2 轮找到 (R=0,M=1)：F0（页 4）",
+          "pointerAfter": 1,
+          "faults": 7
+        },
+        {
+          "step": 8,
+          "page": 4,
+          "w": 0,
+          "hit": false,
+          "evicted": "2(M=1)",
+          "writeback": true,
+          "reason": "改进型 CLOCK 第 2 轮找到 (R=0,M=1)：F1（页 2）",
+          "pointerAfter": 2,
+          "faults": 8
+        },
+        {
+          "step": 9,
+          "page": 6,
+          "w": 1,
+          "hit": false,
+          "evicted": "3(M=0)",
+          "writeback": false,
+          "reason": "改进型 CLOCK 第 3 轮（清 R 后）找到 (R=0,M=0)：F0（页 3）",
+          "pointerAfter": 1,
+          "faults": 9
+        }
+      ]
+    },
+    "TC-04": {
+      "capacity": 4,
+      "fifo": {
+        "policy": "FIFO",
+        "capacity": 4,
+        "clock_variant": null,
+        "total_refs": 7,
+        "faults": 5,
+        "hits": 2,
+        "fault_rate": 0.7143,
+        "dirty_writebacks": 0
+      },
+      "lru": {
+        "policy": "LRU",
+        "capacity": 4,
+        "clock_variant": null,
+        "total_refs": 7,
+        "faults": 6,
+        "hits": 1,
+        "fault_rate": 0.8571,
+        "dirty_writebacks": 0
+      },
+      "fifo_beats_lru": true,
+      "matches_textbook_expected": true,
+      "invariants_ok": true
+    }
+  },
+  "route1_direct_js": {
+    "summary": {
+      "total_fixtures": 6,
+      "syntax_errors": 1,
+      "runtime_or_timeout_errors": 2,
+      "silent_semantic_bugs": 2,
+      "exact_matches": 1
+    },
+    "fixtures": [
+      {
+        "id": "R1-GOOD-FIFO",
+        "case_id": "TC-01",
+        "policy": "FIFO",
+        "label": "正确基线：标准 FIFO JS 实现",
+        "pattern": "baseline_correct",
+        "code_bytes": 631,
+        "elapsed_ms": 1.0525,
+        "syntax_ok": true,
+        "runtime_ok": true,
+        "oracle_match": true,
+        "silent_semantic_bug": false,
+        "error_type": null,
+        "error_message": null,
+        "diff": null,
+        "detection_layer": "通过"
+      },
+      {
+        "id": "R1-FAIL-SYNTAX",
+        "case_id": "TC-01",
+        "policy": "FIFO",
+        "label": "失败模式 A：截断/语法错误（SyntaxError）",
+        "pattern": "syntax_truncation",
+        "code_bytes": 261,
+        "elapsed_ms": 0.5214,
+        "syntax_ok": false,
+        "runtime_ok": false,
+        "oracle_match": false,
+        "silent_semantic_bug": false,
+        "error_type": "SyntaxError",
+        "error_message": "Unexpected end of input",
+        "diff": null,
+        "detection_layer": "语法解析层 (SyntaxError)"
+      },
+      {
+        "id": "R1-FAIL-INFINITE-LOOP",
+        "case_id": "TC-03",
+        "policy": "ENHANCED_CLOCK",
+        "label": "失败模式 B：指针回绕死循环（Timeout）",
+        "pattern": "infinite_loop",
+        "code_bytes": 417,
+        "elapsed_ms": 101.0654,
+        "syntax_ok": true,
+        "runtime_ok": false,
+        "oracle_match": false,
+        "silent_semantic_bug": false,
+        "error_type": "TIMEOUT_100MS",
+        "error_message": "Script execution timed out after 100ms",
+        "diff": null,
+        "detection_layer": "沙箱超时熔断 (100ms)"
+      },
+      {
+        "id": "R1-FAIL-SILENT-LRU-BUG",
+        "case_id": "TC-02",
+        "policy": "LRU",
+        "label": "失败模式 C：静默语义错误（LRU 命中未更新时间戳）",
+        "pattern": "silent_semantic_bug",
+        "code_bytes": 855,
+        "elapsed_ms": 0.7279,
+        "syntax_ok": true,
+        "runtime_ok": true,
+        "oracle_match": false,
+        "silent_semantic_bug": true,
+        "error_type": null,
+        "error_message": null,
+        "diff": {
+          "expected_faults": 12,
+          "actual_faults": 15,
+          "expected_dirty_writebacks": 0,
+          "actual_dirty_writebacks": 0,
+          "note": "语法与运行均无报错，但命中未更新时间戳，实际结果退化为 FIFO（15 次缺页而非 LRU 的 12 次）"
+        },
+        "detection_layer": "仅数学 Oracle/不变量校验层可检出（普通运行检查完全放过！）"
+      },
+      {
+        "id": "R1-FAIL-IGNORE-DIRTY-BIT",
+        "case_id": "TC-03",
+        "policy": "ENHANCED_CLOCK",
+        "label": "失败模式 D：静默漏掉修改位 M（错算写回次数与换出页）",
+        "pattern": "missing_policy_feature",
+        "code_bytes": 1169,
+        "elapsed_ms": 0.8763,
+        "syntax_ok": true,
+        "runtime_ok": true,
+        "oracle_match": false,
+        "silent_semantic_bug": true,
+        "error_type": null,
+        "error_message": null,
+        "diff": {
+          "expected_faults": 9,
+          "actual_faults": 9,
+          "expected_dirty_writebacks": 2,
+          "actual_dirty_writebacks": 0,
+          "note": "语法与运行均无报错，但忽略修改位 M，脏页写回次数与换出策略偏离标准结果"
+        },
+        "detection_layer": "仅数学 Oracle/不变量校验层可检出（普通运行检查完全放过！）"
+      },
+      {
+        "id": "R1-FAIL-SANDBOX-PROBE",
+        "case_id": "TC-01",
+        "policy": "FIFO",
+        "label": "失败模式 E：越权访问宿主环境 / 外网 API 探测",
+        "pattern": "unsafe_api_access",
+        "code_bytes": 193,
+        "elapsed_ms": 0.5149,
+        "syntax_ok": true,
+        "runtime_ok": false,
+        "oracle_match": false,
+        "silent_semantic_bug": false,
+        "error_type": "ReferenceError",
+        "error_message": "fetch is not defined",
+        "diff": null,
+        "detection_layer": "沙箱隔离拦截 (ReferenceError)"
+      }
+    ]
+  },
+  "route2_fixed_template": {
+    "summary": {
+      "total_cases": 6,
+      "in_scope_total": 4,
+      "in_scope_supported": 3,
+      "in_scope_gaps": 1,
+      "out_of_scope_rejected": 2
+    },
+    "cases": [
+      {
+        "id": "R2-TC-01",
+        "case_id": "TC-01",
+        "title": "FIFO 页面置换 — Belady 异常经典序列",
+        "status": "SUPPORTED_EXACT",
+        "supported": true,
+        "faults": 9,
+        "elapsed_ms": 0.9687,
+        "detail": "精确命中模板枚举，零幻觉输出（k=3 缺页=9）"
+      },
+      {
+        "id": "R2-TC-02",
+        "case_id": "TC-02",
+        "title": "LRU 页面置换 — 教材基准长序列",
+        "status": "SUPPORTED_EXACT",
+        "supported": true,
+        "faults": 12,
+        "elapsed_ms": 0.255,
+        "detail": "精确命中模板枚举，零幻觉输出（k=3 缺页=12）"
+      },
+      {
+        "id": "R2-TC-03",
+        "case_id": "TC-03",
+        "title": "改进型 CLOCK（Enhanced Second-Chance）带 (R,M) 位与课件变体规则",
+        "status": "MISSING_VARIANT_COVERAGE",
+        "supported": false,
+        "faults": null,
+        "elapsed_ms": 0.0095,
+        "detail": "模板枚举不含 \"ENHANCED_CLOCK\" 及课件变体（R,M 位/指针推进规则），若强行降级为 FIFO 将产生错误教学结果"
+      },
+      {
+        "id": "R2-TC-04",
+        "case_id": "TC-04",
+        "title": "FIFO 优于 LRU 的反直觉对比序列",
+        "status": "SUPPORTED_EXACT",
+        "supported": true,
+        "faults": 5,
+        "elapsed_ms": 0.066,
+        "detail": "精确命中模板枚举，零幻觉输出（k=4 缺页=5）"
+      },
+      {
+        "id": "R2-OOS-01",
+        "case_id": "OOS-01",
+        "title": "超界测试：TCP Reno 三次重复 ACK 与 ssthresh 变化",
+        "status": "UNSUPPORTED_DOMAIN",
+        "supported": false,
+        "faults": null,
+        "elapsed_ms": 0.0047,
+        "detail": "固定模板仅覆盖 OS 页面置换（FIFO/LRU/OPT），无法渲染 TRANSPORT_PROTOCOL_FSM"
+      },
+      {
+        "id": "R2-OOS-02",
+        "case_id": "OOS-02",
+        "title": "超界测试：AVL 树删除后旋转次数分歧",
+        "status": "UNSUPPORTED_DOMAIN",
+        "supported": false,
+        "faults": null,
+        "elapsed_ms": 0.004,
+        "detail": "固定模板仅覆盖 OS 页面置换（FIFO/LRU/OPT），无法渲染 TREE_ROTATION"
+      }
+    ]
+  },
+  "route3_constrained_dsl": {
+    "summary": {
+      "total_cases": 6,
+      "in_scope_verified_pass": 4,
+      "in_scope_total": 4,
+      "out_of_scope_graceful_refusal": 2,
+      "stress_fixtures_total": 7,
+      "stress_fixtures_rejected_cleanly": 7,
+      "silent_semantic_bugs": 0
+    },
+    "cases": [
+      {
+        "id": "R3-TC-01",
+        "case_id": "TC-01",
+        "title": "FIFO 页面置换 — Belady 异常经典序列",
+        "in_scope": true,
+        "outcome": "VERIFIED_PASS",
+        "ok": true,
+        "spec_bytes": 297,
+        "summary": {
+          "policy": "FIFO",
+          "capacity": 3,
+          "clock_variant": null,
+          "total_refs": 12,
+          "faults": 9,
+          "hits": 3,
+          "fault_rate": 0.75,
+          "dirty_writebacks": 0
+        },
+        "invariants_passed": 7,
+        "invariants_total": 7,
+        "elapsed_ms": 0.2467
+      },
+      {
+        "id": "R3-TC-02",
+        "case_id": "TC-02",
+        "title": "LRU 页面置换 — 教材基准长序列",
+        "in_scope": true,
+        "outcome": "VERIFIED_PASS",
+        "ok": true,
+        "spec_bytes": 432,
+        "summary": {
+          "policy": "LRU",
+          "capacity": 3,
+          "clock_variant": null,
+          "total_refs": 20,
+          "faults": 12,
+          "hits": 8,
+          "fault_rate": 0.6,
+          "dirty_writebacks": 0
+        },
+        "invariants_passed": 7,
+        "invariants_total": 7,
+        "elapsed_ms": 0.1723
+      },
+      {
+        "id": "R3-TC-03",
+        "case_id": "TC-03",
+        "title": "改进型 CLOCK（Enhanced Second-Chance）带 (R,M) 位与课件变体规则",
+        "in_scope": true,
+        "outcome": "VERIFIED_PASS",
+        "ok": true,
+        "spec_bytes": 354,
+        "summary": {
+          "policy": "ENHANCED_CLOCK",
+          "capacity": 3,
+          "clock_variant": "FOUR_PASS_CLEAR_R_ON_PASS2",
+          "total_refs": 10,
+          "faults": 9,
+          "hits": 1,
+          "fault_rate": 0.9,
+          "dirty_writebacks": 2
+        },
+        "invariants_passed": 7,
+        "invariants_total": 7,
+        "elapsed_ms": 0.0971
+      },
+      {
+        "id": "R3-TC-04",
+        "case_id": "TC-04",
+        "title": "FIFO 优于 LRU 的反直觉对比序列",
+        "in_scope": true,
+        "outcome": "VERIFIED_PASS",
+        "ok": true,
+        "spec_bytes": 212,
+        "summary": {
+          "policy": "FIFO",
+          "capacity": 4,
+          "clock_variant": null,
+          "total_refs": 7,
+          "faults": 5,
+          "hits": 2,
+          "fault_rate": 0.7143,
+          "dirty_writebacks": 0
+        },
+        "invariants_passed": 7,
+        "invariants_total": 7,
+        "elapsed_ms": 0.0662
+      },
+      {
+        "id": "R3-OOS-01",
+        "case_id": "OOS-01",
+        "title": "超界测试：TCP Reno 三次重复 ACK 与 ssthresh 变化",
+        "in_scope": false,
+        "outcome": "GRACEFUL_REFUSAL",
+        "ok": true,
+        "diagnostics": [
+          {
+            "path": "$.domain",
+            "code": "OUT_OF_SCOPE_DOMAIN",
+            "message": "当前 V1 内核仅支持 \"OS_PAGE_REPLACEMENT\"，收到 \"TRANSPORT_PROTOCOL_FSM\"",
+            "hint": "超界题目应进入诚实拒答/降级提示，而不是强行套用错误模板。"
+          }
+        ],
+        "elapsed_ms": 0.0717
+      },
+      {
+        "id": "R3-OOS-02",
+        "case_id": "OOS-02",
+        "title": "超界测试：AVL 树删除后旋转次数分歧",
+        "in_scope": false,
+        "outcome": "GRACEFUL_REFUSAL",
+        "ok": true,
+        "diagnostics": [
+          {
+            "path": "$.domain",
+            "code": "OUT_OF_SCOPE_DOMAIN",
+            "message": "当前 V1 内核仅支持 \"OS_PAGE_REPLACEMENT\"，收到 \"TREE_ROTATION\"",
+            "hint": "超界题目应进入诚实拒答/降级提示，而不是强行套用错误模板。"
+          }
+        ],
+        "elapsed_ms": 0.1164
+      }
+    ],
+    "stress_tests": [
+      {
+        "id": "R3-FAIL-NEG-CAP",
+        "label": "幻觉参数：物理页框数 capacity = -2",
+        "rejected_cleanly": true,
+        "errors": [
+          {
+            "path": "$.capacity",
+            "code": "INVALID_CAPACITY",
+            "message": "物理页框数 capacity 必须是 1~12 之间的整数，收到 -2",
+            "hint": "典型教学示例通常为 3 或 4 个页框。"
+          }
+        ],
+        "elapsed_ms": 0.0209
+      },
+      {
+        "id": "R3-FAIL-UNKNOWN-POLICY",
+        "label": "幻觉策略名：policy = \"QUANTUM_LRU\"",
+        "rejected_cleanly": true,
+        "errors": [
+          {
+            "path": "$.policy",
+            "code": "UNSUPPORTED_POLICY",
+            "message": "不支持的置换策略 \"QUANTUM_LRU\"",
+            "hint": "允许的枚举值：FIFO | LRU | OPT | CLOCK | ENHANCED_CLOCK"
+          }
+        ],
+        "elapsed_ms": 0.0162
+      },
+      {
+        "id": "R3-FAIL-MISSING-VARIANT",
+        "label": "教材口径歧义：ENHANCED_CLOCK 未指定 clock_variant",
+        "rejected_cleanly": true,
+        "errors": [
+          {
+            "path": "$.clock_variant",
+            "code": "AMBIGUOUS_VARIANT_REQUIRED",
+            "message": "改进型 CLOCK 存在多种教材扫描口径，必须显式指定 clock_variant 并经用户确认",
+            "hint": "请选择：FOUR_PASS_CLEAR_R_ON_PASS2 | TWO_PASS_UNIFIED_SWEEP"
+          }
+        ],
+        "elapsed_ms": 0.0123
+      },
+      {
+        "id": "R3-FAIL-BAD-DIRTY-BIT",
+        "label": "OCR 解析错误：读写标记 w = 2 及页号 \"O\"",
+        "rejected_cleanly": true,
+        "errors": [
+          {
+            "path": "$.refs[0].page",
+            "code": "INVALID_PAGE_ID",
+            "message": "refs[0].page 必须为非负整数，收到 \"O\"",
+            "hint": "检查截图 OCR 是否把数字误识别为字母（如 O 与 0）。"
+          },
+          {
+            "path": "$.refs[1].w",
+            "code": "INVALID_WRITE_BIT",
+            "message": "读写标记 w 必须为 0（读）或 1（写），收到 2",
+            "hint": "只有写操作会将修改位 M 置 1。"
+          }
+        ],
+        "elapsed_ms": 0.0263
+      },
+      {
+        "id": "R3-FAIL-EMPTY-REFS",
+        "label": "框选遗漏：访问序列为空数组",
+        "rejected_cleanly": true,
+        "errors": [
+          {
+            "path": "$.refs",
+            "code": "EMPTY_REFS",
+            "message": "页面访问序列 refs 必须为非空数组",
+            "hint": "示例：[{\"page\":1,\"w\":0},{\"page\":2,\"w\":1}]"
+          }
+        ],
+        "elapsed_ms": 0.0059
+      },
+      {
+        "id": "R3-FAIL-OOS-TCP",
+        "label": "超界拒答：TCP Reno 状态机（非 V1 支持域）",
+        "rejected_cleanly": true,
+        "errors": [
+          {
+            "path": "$.domain",
+            "code": "OUT_OF_SCOPE_DOMAIN",
+            "message": "当前 V1 内核仅支持 \"OS_PAGE_REPLACEMENT\"，收到 \"TRANSPORT_PROTOCOL_FSM\"",
+            "hint": "超界题目应进入诚实拒答/降级提示，而不是强行套用错误模板。"
+          },
+          {
+            "path": "$.policy",
+            "code": "UNSUPPORTED_POLICY",
+            "message": "不支持的置换策略 \"TCP_RENO\"",
+            "hint": "允许的枚举值：FIFO | LRU | OPT | CLOCK | ENHANCED_CLOCK"
+          }
+        ],
+        "elapsed_ms": 0.0076
+      },
+      {
+        "id": "R3-FAIL-OOS-AVL",
+        "label": "超界拒答：AVL 树删除旋转（非 V1 支持域）",
+        "rejected_cleanly": true,
+        "errors": [
+          {
+            "path": "$.domain",
+            "code": "OUT_OF_SCOPE_DOMAIN",
+            "message": "当前 V1 内核仅支持 \"OS_PAGE_REPLACEMENT\"，收到 \"TREE_ROTATION\"",
+            "hint": "超界题目应进入诚实拒答/降级提示，而不是强行套用错误模板。"
+          },
+          {
+            "path": "$.policy",
+            "code": "UNSUPPORTED_POLICY",
+            "message": "不支持的置换策略 \"AVL_DELETE\"",
+            "hint": "允许的枚举值：FIFO | LRU | OPT | CLOCK | ENHANCED_CLOCK"
+          }
+        ],
+        "elapsed_ms": 0.0054
+      }
+    ]
+  },
+  "local_microbenchmark_ms": {
+    "note": "仅测量本地确定性执行/沙箱运行开销，不包含任何云端大模型推理网络延迟（TTFT / 生成耗时需后续接入真实 API 实测）。",
+    "route3_dsl_validate_simulate_verify_1000runs": {
+      "runs": 1000,
+      "mean_ms": 0.0791,
+      "median_ms": 0.0547,
+      "p95_ms": 0.1713,
+      "max_ms": 2.4367
+    },
+    "route1_vm_context_plus_exec_1000runs": {
+      "runs": 1000,
+      "mean_ms": 0.4792,
+      "median_ms": 0.4069,
+      "p95_ms": 0.8332,
+      "max_ms": 4.8847
+    }
+  }
+}

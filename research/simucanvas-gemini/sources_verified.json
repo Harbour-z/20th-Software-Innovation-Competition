@@ -1,0 +1,254 @@
+{
+  "verified_date": "2026-12-31",
+  "note": "所有 URL、许可、星标与更新时间为 2026-12-31 核查快照；明确区分「官方 PDF 原文 / gh api 仓库核查 / 学术论文与社区一手帖 / 本地代码实测 / 文档描述」。",
+  "competition_official": [
+    {
+      "title": "第二十届全国大学生软件创新大赛主通知 PDF",
+      "url": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf",
+      "verification": "PDF原文核查 (2026-12-31)",
+      "key_clause": "§5.2.3 软件作品如在手机端展示须基于Android平台进行开发；全国决赛提供OPPO移动终端支持；其他硬件可自由选择。"
+    },
+    {
+      "title": "西北赛区官方通知 PDF（西北大学承办）",
+      "url": "https://staticfile.eduplus.net/athena/richText/6cca98d671884a8b8054425fa421f5b6.pdf",
+      "verification": "PDF原文核查 (2026-12-31)",
+      "key_clause": "报名与初赛提交截止 2027-01-15 18:00；复赛截止 2027-03-26 18:00；西北决赛 2027-04-12~04-15；匿名评审要求。"
+    },
+    {
+      "title": "赛题详情页（AI赋能学习生产力——面向移动终端的场景创新）",
+      "url": "https://www.swcontest.com.cn/topic/questionDetails?id=ee57468966e045b58eea31bd856e6e76",
+      "verification": "附件包 PDF 原文核查 (2026-12-31)",
+      "key_clause": "附件1 赛题详情、附件2 可支持能力清单、附件8 评分标准（初赛创新40/技术25/价值20/工程15；复决赛价值30/技术30/工程20/创新20）。"
+    },
+    {
+      "title": "第20届大赛官方附件 ZIP（含附件1/2/8）",
+      "url": "https://staticfile.eduplus.net/athena/richText/2951f216ba31472fa9a603d8d7273cf1.zip",
+      "verification": "PDF原文核查 (2026-12-31)",
+      "key_clause": "不限定具体产品形态、功能组合和技术路线；五项通用要求：完整闭环、数据诚实、AI贡献清晰、真实验证、用户可控。"
+    }
+  ],
+  "competitors_and_oss": [
+    {
+      "name": "Augmented Algorithm (ASU, ACM IUI 2027)",
+      "category": "直接学术竞品",
+      "url": "https://www.researchgate.net/publication/418511516_Augmented_Algorithm_Generating_Interactive_Algorithm_Visualizations_from_Static_Textbook_Pseudocode",
+      "supplement": "https://osf.io/5xrmy",
+      "license": "CC BY 4.0（ResearchGate 页面标注；arXiv:2611.35634）",
+      "mode": "文档与论文检索描述（arXiv 原文站点在本环境中无法直连浏览）",
+      "reusable": "教材伪代码解析思路、学生可用性评估设计 (N=15) 与教师访谈框架 (N=6)",
+      "limitation": "聚焦扫描教材伪代码动画，未见面向 408/OS 变体规则的形式化不变量校验与强制 POE 纠偏闭环"
+    },
+    {
+      "name": "Augmented Physics (UIST '24 Best Paper)",
+      "category": "直接学术竞品",
+      "url": "https://github.com/adigunturu/AugmentedPhysics",
+      "paper_url": "https://ryosuzuki.org/static/publications/uist-2024-augmented-physics.pdf",
+      "license": "MIT (gh api 核查)",
+      "stars": 32,
+      "pushed_at": "2025-03-18",
+      "mode": "仓库与论文核查",
+      "reusable": "SAM + MLLM 静态教材插图抽取思路、四类增强范式（增强实验/动态图/双向绑定/参数可视化）",
+      "limitation": "面向物理光学/电路/运动学图，依赖重 CV 模型部署；对离散计算机系统状态机覆盖有限"
+    },
+    {
+      "name": "Google Gemini Notebook Interactive Sites",
+      "category": "直接产品竞品",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/interactive-sites/",
+      "license": "闭源商业服务",
+      "mode": "文档描述（需账号登录，本沙箱未实测）",
+      "reusable": "源文档锚定、交互式卡片/时间线/小测 UX 参考",
+      "limitation": "无源码直编（需对话重生成）、易产生事实错误、Web 限 18+ 且受 5 小时/周额度限制、分享整本笔记本有隐私外泄顾虑"
+    },
+    {
+      "name": "Claude Artifacts",
+      "category": "AI 编程/生成竞品",
+      "url": "https://claude.ai/",
+      "license": "闭源商业服务",
+      "mode": "文档描述（需账号登录，本沙箱未实测）",
+      "reusable": "分屏实时预览交互体验",
+      "limitation": "直接生成前端代码易产生静默语义错漏；iframe 沙箱限制外网与部分浏览器 API；依赖云端账号且无法直接局部改状态机规则"
+    },
+    {
+      "name": "OpenAI ChatGPT Canvas / Projects",
+      "category": "AI 编程/生成竞品",
+      "url": "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
+      "license": "闭源商业服务",
+      "mode": "文档描述（需账号登录，本沙箱未实测）",
+      "reusable": "文档/代码协同微调与内联批注交互",
+      "limitation": "通用代码工作台，缺乏领域约束 DSL、形式化不变量校验与课程变体显式确认机制"
+    },
+    {
+      "name": "EE-Eval (NYU Shanghai, arXiv:2606.31012)",
+      "category": "评测/验证参考",
+      "url": "https://arxiv.org/abs/2606.31012",
+      "license": "学术论文",
+      "mode": "论文摘要检索描述",
+      "reusable": "从生成 HTML 提取有限状态机 (FSM) 与理想教学 FSM 比对的自动评测思想",
+      "limitation": "偏事后评测基准，本身不提供学生端在线纠错交互产品"
+    },
+    {
+      "name": "EduVisAgent / EduVisBench (ICLR '26)",
+      "category": "直接学术竞品",
+      "url": "https://github.com/aiming-lab/EduVisAgent",
+      "license": "NONE（GitHub 未声明开源协议，谨慎复用！）",
+      "stars": 32,
+      "pushed_at": "2025-08-05",
+      "mode": "gh api 元数据核查",
+      "reusable": "仅可参考论文多智能体教学可视化评测维度，不宜直接拷入代码",
+      "limitation": "无明确 LICENSE 文件；自 2025-08 后未再推送更新"
+    },
+    {
+      "name": "TheoremExplainAgent (ACL '25 Oral)",
+      "category": "AI 讲解生成竞品",
+      "url": "https://github.com/TIGER-AI-Lab/TheoremExplainAgent",
+      "license": "MIT (gh api 核查)",
+      "stars": 1534,
+      "pushed_at": "2025-07-27",
+      "mode": "gh api 元数据核查",
+      "reusable": "MIT 协议，可借鉴讲解脚本规划流程",
+      "limitation": "输出为 Manim 离线视频，无法单步调参、无法学生先预测再验证"
+    },
+    {
+      "name": "VisuAlgo",
+      "category": "固定算法可视化",
+      "url": "https://visualgo.net/en/",
+      "license": "闭源在线教学站点（非 MIT 开源）",
+      "mode": "HTTP 可达性核查 + 公开课程评价检索（未自动化操作登录态）",
+      "reusable": "优秀的分步伪代码高亮与测验节奏设计参考",
+      "limitation": "仅覆盖固定 DSA 主题，不支持导入学生课件/OS 页面置换与自定义变体"
+    },
+    {
+      "name": "algorithm-visualizer",
+      "category": "开源算法可视化",
+      "url": "https://github.com/algorithm-visualizer/algorithm-visualizer",
+      "license": "MIT (gh api 核查；注：tracers.py 无协议!)",
+      "stars": 49930,
+      "pushed_at": "2024-06-09",
+      "mode": "gh api 元数据核查",
+      "reusable": "MIT 协议的前端追踪器与布局设计思路",
+      "limitation": "主仓自 2024-06 停更，tracers.py 缺少开源协议，需手写代码而非课件导入"
+    },
+    {
+      "name": "JSAV & OpenDSA",
+      "category": "开源教材可视化框架",
+      "url": "https://github.com/OpenDSA/OpenDSA",
+      "license": "MIT (直接读取 MIT-license.txt 核查)",
+      "stars": 388,
+      "pushed_at": "2026-12-30",
+      "mode": "gh api + MIT-license.txt 原文核查",
+      "reusable": "vkaravir/JSAV (MIT, 2026-12-01 仍有提交) 活跃度高，可复用单步状态控件理念",
+      "limitation": "面向预设电子教材模块，无 AI 课件解析与任意题面口径切换"
+    },
+    {
+      "name": "PhET / SceneryStack",
+      "category": "虚拟实验室",
+      "url": "https://github.com/scenerystack/scenerystack",
+      "license": "公共源码 MIT；部分仿真源码 GPLv3；HTML 文件 CC BY 4.0；PhET-iO 商用另授",
+      "stars": 11,
+      "pushed_at": "2026-12-30",
+      "mode": "官网许可页 + README 核查",
+      "reusable": "无障碍与参数滑块交互规范极佳",
+      "limitation": "人工精雕成本极高，主要面向物理化学连续系统，不解决 CS 课件变体问题"
+    },
+    {
+      "name": "Transformer Explainer (CHI '26)",
+      "category": "固定专题可视化",
+      "url": "https://github.com/poloclub/transformer-explainer",
+      "license": "MIT (gh api 核查)",
+      "stars": 9343,
+      "pushed_at": "2026-06-06",
+      "mode": "gh api 元数据核查",
+      "reusable": "MIT 协议，纯浏览器交互式视觉层次设计标杆",
+      "limitation": "单一专题精雕，非通用课件生成工具"
+    },
+    {
+      "name": "ManimCommunity/manim",
+      "category": "代码驱动渲染引擎",
+      "url": "https://github.com/ManimCommunity/manim",
+      "license": "MIT (gh api 核查)",
+      "stars": 45257,
+      "pushed_at": "2026-12-30",
+      "mode": "gh api 元数据核查",
+      "reusable": "适合赛后宣传片/原理短片制作，MIT 协议",
+      "limitation": "离线渲染视频（非浏览器实时单步可交互实验）"
+    },
+    {
+      "name": "Penrose / Bluefish",
+      "category": "声明式绘图引擎",
+      "url": "https://github.com/penrose/penrose",
+      "license": "MIT (gh api 核查；bluefish 亦为 MIT)",
+      "stars": 8039,
+      "pushed_at": "2026-11-06",
+      "mode": "gh api 元数据核查",
+      "reusable": "声明式约束→图解思路高度契合 SimuCanvas IR/DSL 设计",
+      "limitation": "面向静态几何/关系图，不自带离散状态机单步仿真内核与 POE 闭环"
+    },
+    {
+      "name": "Mermaid.js",
+      "category": "文本转图表引擎",
+      "url": "https://github.com/mermaid-js/mermaid",
+      "license": "MIT (gh api 核查)",
+      "stars": 91726,
+      "pushed_at": "2026-12-30",
+      "mode": "gh api 元数据核查",
+      "reusable": "MIT 协议，可做辅助架构/状态流示意图渲染",
+      "limitation": "静态图，无法执行步进运算与不变量校验"
+    }
+  ],
+  "learner_and_pedagogy_evidence": [
+    {
+      "title": "Enhanced Second-Chance (R,M) 四类优先级混淆",
+      "url": "https://stackoverflow.com/questions/58496569/how-does-the-enhanced-second-chance-algorithm-has-a-preference-to-the-changes-th",
+      "type": "英文一手学习者提问 (2019-10)",
+      "summary": "学习者读《Operating System Concepts》时对改进型 Clock 中 (0,1) 与 (1,0) 优先级与降低 I/O 的逻辑产生困惑。"
+    },
+    {
+      "title": "请求分页中有效位/无效位与页框术语混淆",
+      "url": "https://cs.stackexchange.com/questions/142086/how-could-a-page-be-invalid-in-demand-paging",
+      "type": "英文一手学习者提问 (2021-07)",
+      "summary": "混淆虚拟页与物理页框、缺页中断触发与 Second-Chance 清位机制。"
+    },
+    {
+      "title": "FIFO 与 LRU 缺页数反直觉对比",
+      "url": "https://cs.stackexchange.com/questions/104636/lru-vs-fifo-page-replacement",
+      "type": "英文一手学习者提问 (2019-02)",
+      "summary": "具体序列 [2,6,5,7,2,8,6] 下 FIFO 缺页数少于 LRU（本实验 TC-04 直接采用该真实序列）。"
+    },
+    {
+      "title": "TCP Reno 快恢复 ssthresh 状态转移困惑",
+      "url": "https://stackoverflow.com/questions/48689788/where-is-the-slow-start-threshhold-value-set-by-tcp-reno-fast-recovery-used",
+      "type": "英文一手学习者提问 (2018-02)",
+      "summary": "困惑三次重复 ACK 后的 ssthresh 设定到底在后续超时还是恢复阶段起作用。"
+    },
+    {
+      "title": "红黑树纸面插入口径差异影响考试评分",
+      "url": "https://stackoverflow.com/questions/78966828/is-there-only-one-way-to-create-rbt-on-a-paper-with-a-given-sequence-of-numbers",
+      "type": "英文一手学习者提问 (2024-09)",
+      "summary": "直接印证“通用工具若不能对齐课程/教材特定变体口径，反而增加备考风险”。"
+    },
+    {
+      "title": "AVL 删除与教授旋转计数不一致",
+      "url": "https://www.reddit.com/r/AskComputerScience/comments/1mbzljd/avl_tree_deletion_disagreement_with_professor/",
+      "type": "英文一手学习者讨论 (2025-07)",
+      "summary": "教材/教师变体分歧真实存在，工具必须显式暴露规则口径。"
+    },
+    {
+      "title": "408 操作系统页面置换与改进型 CLOCK 复习痛点",
+      "url": "https://blog.csdn.net/weixin_32183107/article/details/166801488",
+      "type": "中文公开备考资料 (2026-09)",
+      "summary": "手算 OPT/FIFO/LRU/CLOCK/改进型 CLOCK 推演规则易错；需注明属博客汇总（弱于论坛原帖与学术实验，待校内访谈补强）。"
+    },
+    {
+      "title": "Banerjee, Murthy & Iyer (2015) — Prediction vs Viewing",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6302837/",
+      "type": "同行评议教学实验 (RPTEL, N=78)",
+      "summary": "纯观看动画效果有限；Responding（预测）显著提高主动投入与感知学习效果，但在学生缺少主动学习训练或题面允许盲试博弈时收益会打折扣。"
+    },
+    {
+      "title": "Hundhausen et al. (2002) & Naps et al. (2002) Engagement Taxonomy",
+      "url": "https://en.wikipedia.org/wiki/Algorithm_visualization",
+      "type": "经典 CS 教育学综述索引",
+      "summary": "Viewing < Responding < Changing < Constructing；只看不练是算法可视化几十年来课堂转化率低的根源之一。"
+    }
+  ]
+}
