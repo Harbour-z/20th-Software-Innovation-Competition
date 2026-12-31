@@ -1,0 +1,208 @@
+{
+ "prototypes": {
+  "FIFO": "先进先出 FIFO，内存满时淘汰最早装入的页，访问命中时不改变排队顺序。",
+  "LRU": "最近最久未使用 LRU，内存满时淘汰距离上次访问时间最久的页，命中更新访问时间。"
+ },
+ "cases": [
+  {
+   "text": "按 FIFO 画出缺页过程",
+   "target": "FIFO",
+   "literal": "FIFO",
+   "dense": "FIFO",
+   "cosine": [
+    0.56526,
+    0.51889
+   ]
+  },
+  {
+   "text": "用先进先出处理该页号串",
+   "target": "FIFO",
+   "literal": "FIFO",
+   "dense": "FIFO",
+   "cosine": [
+    0.63311,
+    0.48148
+   ]
+  },
+  {
+   "text": "最先搬进内存的那一页先出去",
+   "target": "FIFO",
+   "literal": "ASK",
+   "dense": "FIFO",
+   "cosine": [
+    0.75246,
+    0.64496
+   ]
+  },
+  {
+   "text": "命中不插队，新来的放队尾，满了从头丢一个",
+   "target": "FIFO",
+   "literal": "ASK",
+   "dense": "FIFO",
+   "cosine": [
+    0.57521,
+    0.47053
+   ]
+  },
+  {
+   "text": "谁在里面待的时间最长，就请谁离开",
+   "target": "FIFO",
+   "literal": "ASK",
+   "dense": "LRU",
+   "cosine": [
+    0.4413,
+    0.50608
+   ]
+  },
+  {
+   "text": "只看调入时刻，选择最小的那项",
+   "target": "FIFO",
+   "literal": "ASK",
+   "dense": "FIFO",
+   "cosine": [
+    0.60123,
+    0.58786
+   ]
+  },
+  {
+   "text": "LRU 有几次缺页",
+   "target": "LRU",
+   "literal": "LRU",
+   "dense": "LRU",
+   "cosine": [
+    0.62928,
+    0.67131
+   ]
+  },
+  {
+   "text": "用最近最久未使用置换算法推一遍",
+   "target": "LRU",
+   "literal": "LRU",
+   "dense": "LRU",
+   "cosine": [
+    0.58104,
+    0.66614
+   ]
+  },
+  {
+   "text": "留下近来碰过的页，赶走最久没碰过的",
+   "target": "LRU",
+   "literal": "ASK",
+   "dense": "LRU",
+   "cosine": [
+    0.55833,
+    0.66772
+   ]
+  },
+  {
+   "text": "哪页上一次被用到的时刻最靠前就换哪页",
+   "target": "LRU",
+   "literal": "ASK",
+   "dense": "LRU",
+   "cosine": [
+    0.58678,
+    0.63015
+   ]
+  },
+  {
+   "text": "每次读到就移到队尾，挤满就删队首",
+   "target": "LRU",
+   "literal": "ASK",
+   "dense": "FIFO",
+   "cosine": [
+    0.59051,
+    0.47742
+   ]
+  },
+  {
+   "text": "按最后访问时间升序排列，换掉第一项",
+   "target": "LRU",
+   "literal": "ASK",
+   "dense": "FIFO",
+   "cosine": [
+    0.72703,
+    0.67191
+   ]
+  },
+  {
+   "text": "内存有 3 帧，序列为 1 2 3 1 4，请算缺页次数",
+   "target": "ASK",
+   "literal": "ASK",
+   "dense": "FIFO",
+   "cosine": [
+    0.67023,
+    0.63627
+   ]
+  },
+  {
+   "text": "比较 FIFO 和 LRU 的结果",
+   "target": "ASK",
+   "literal": "ASK",
+   "dense": "FIFO",
+   "cosine": [
+    0.51076,
+    0.47926
+   ]
+  },
+  {
+   "text": "用访问次数最少的那一页做牺牲页",
+   "target": "ASK",
+   "literal": "ASK",
+   "dense": "LRU",
+   "cosine": [
+    0.57881,
+    0.62533
+   ]
+  },
+  {
+   "text": "牺牲下一次访问离现在最远的页",
+   "target": "ASK",
+   "literal": "ASK",
+   "dense": "LRU",
+   "cosine": [
+    0.54871,
+    0.63953
+   ]
+  },
+  {
+   "text": "按 FIFO 处理，每次命中还得移到队尾",
+   "target": "ASK",
+   "literal": "FIFO",
+   "dense": "FIFO",
+   "cosine": [
+    0.61975,
+    0.51946
+   ]
+  },
+  {
+   "text": "先不要按 LRU 算",
+   "target": "ASK",
+   "literal": "LRU",
+   "dense": "FIFO",
+   "cosine": [
+    0.59596,
+    0.48126
+   ]
+  },
+  {
+   "text": "使用时钟页面置换，访问位为一",
+   "target": "ASK",
+   "literal": "ASK",
+   "dense": "LRU",
+   "cosine": [
+    0.67033,
+    0.70226
+   ]
+  },
+  {
+   "text": "用上一页讲的方案算一遍",
+   "target": "ASK",
+   "literal": "ASK",
+   "dense": "FIFO",
+   "cosine": [
+    0.51298,
+    0.45972
+   ]
+  }
+ ]
+}

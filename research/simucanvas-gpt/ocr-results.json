@@ -1,0 +1,624 @@
+{
+ "browser": "156.0.8078.79",
+ "samples": [
+  {
+   "family": "dejavu/DejaVuSansMono",
+   "px": 16,
+   "truth": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "regular": true,
+   "pp": "123412512345",
+   "pp_ms": 91.5,
+   "browser": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "browser_ms": 412.8,
+   "alerts": []
+  },
+  {
+   "family": "dejavu/DejaVuSansMono",
+   "px": 16,
+   "truth": "0 9 6 8 0 9 3 4",
+   "regular": true,
+   "pp": "0９680934",
+   "pp_ms": 61.833,
+   "browser": "0 9 6 8 0 9 3 4",
+   "browser_ms": 7.9,
+   "alerts": []
+  },
+  {
+   "family": "dejavu/DejaVuSansMono",
+   "px": 16,
+   "truth": "7 7 1 7 5 9 0 8 6 3",
+   "regular": true,
+   "pp": "7717590863",
+   "pp_ms": 47.09,
+   "browser": "7 7 1 7 5 9 0 8 6 3",
+   "browser_ms": 8.6,
+   "alerts": []
+  },
+  {
+   "family": "dejavu/DejaVuSansMono",
+   "px": 16,
+   "truth": "12 13 15 12 16 13 17",
+   "regular": false,
+   "pp": "12 13 15 12 16 13 17",
+   "pp_ms": 44.912,
+   "browser": "1 2 1 3 1 5 1 2 1 6 1 3 1 7",
+   "browser_ms": 4.8,
+   "alerts": [
+    "可能有多位数或粘连"
+   ]
+  },
+  {
+   "family": "dejavu/DejaVuSansMono",
+   "px": 27,
+   "truth": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "regular": true,
+   "pp": "123412512345",
+   "pp_ms": 78.543,
+   "browser": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "browser_ms": 3.8,
+   "alerts": []
+  },
+  {
+   "family": "dejavu/DejaVuSansMono",
+   "px": 27,
+   "truth": "0 9 6 8 0 9 3 4",
+   "regular": true,
+   "pp": "0９680934",
+   "pp_ms": 98.944,
+   "browser": "0 9 6 8 0 9 3 4",
+   "browser_ms": 7,
+   "alerts": []
+  },
+  {
+   "family": "dejavu/DejaVuSansMono",
+   "px": 27,
+   "truth": "7 7 1 7 5 9 0 8 6 3",
+   "regular": true,
+   "pp": "7717590863",
+   "pp_ms": 45.484,
+   "browser": "7 7 1 7 5 9 0 8 6 3",
+   "browser_ms": 2.3,
+   "alerts": []
+  },
+  {
+   "family": "dejavu/DejaVuSansMono",
+   "px": 27,
+   "truth": "12 13 15 12 16 13 17",
+   "regular": false,
+   "pp": "12 13 15 12 16 13 17",
+   "pp_ms": 82.801,
+   "browser": "1 2 1 3 1 5 1 2 1 6 1 3 1 7",
+   "browser_ms": 7.7,
+   "alerts": [
+    "可能有多位数或粘连"
+   ]
+  },
+  {
+   "family": "dejavu/DejaVuSerif",
+   "px": 16,
+   "truth": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "regular": true,
+   "pp": "123412512345",
+   "pp_ms": 58.791,
+   "browser": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "browser_ms": 8.8,
+   "alerts": []
+  },
+  {
+   "family": "dejavu/DejaVuSerif",
+   "px": 16,
+   "truth": "0 9 6 8 0 9 3 4",
+   "regular": true,
+   "pp": "09680934",
+   "pp_ms": 30.821,
+   "browser": "0 9 6 8 0 9 3 4",
+   "browser_ms": 5,
+   "alerts": []
+  },
+  {
+   "family": "dejavu/DejaVuSerif",
+   "px": 16,
+   "truth": "7 7 1 7 5 9 0 8 6 3",
+   "regular": true,
+   "pp": "7717590863",
+   "pp_ms": 41.102,
+   "browser": "7 7 1 7 5 9 0 8 6 3",
+   "browser_ms": 2.2,
+   "alerts": []
+  },
+  {
+   "family": "dejavu/DejaVuSerif",
+   "px": 16,
+   "truth": "12 13 15 12 16 13 17",
+   "regular": false,
+   "pp": "12 13 15 12 16 13 17",
+   "pp_ms": 46.729,
+   "browser": "1 2 1 3 1 5 1 2 1 6 1 3 1 7",
+   "browser_ms": 3.6,
+   "alerts": []
+  },
+  {
+   "family": "dejavu/DejaVuSerif",
+   "px": 27,
+   "truth": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "regular": true,
+   "pp": "123412512345",
+   "pp_ms": 46.59,
+   "browser": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "browser_ms": 4.4,
+   "alerts": []
+  },
+  {
+   "family": "dejavu/DejaVuSerif",
+   "px": 27,
+   "truth": "0 9 6 8 0 9 3 4",
+   "regular": true,
+   "pp": "0９680934",
+   "pp_ms": 71.308,
+   "browser": "0 9 6 8 0 9 3 4",
+   "browser_ms": 4.1,
+   "alerts": []
+  },
+  {
+   "family": "dejavu/DejaVuSerif",
+   "px": 27,
+   "truth": "7 7 1 7 5 9 0 8 6 3",
+   "regular": true,
+   "pp": "7717590863",
+   "pp_ms": 47.098,
+   "browser": "7 7 1 7 5 9 0 8 6 3",
+   "browser_ms": 2.9,
+   "alerts": []
+  },
+  {
+   "family": "dejavu/DejaVuSerif",
+   "px": 27,
+   "truth": "12 13 15 12 16 13 17",
+   "regular": false,
+   "pp": "12 13 15 12 16 13 17",
+   "pp_ms": 77.961,
+   "browser": "1 2 1 3 1 5 1 2 1 6 1 3 1 7",
+   "browser_ms": 4.9,
+   "alerts": []
+  },
+  {
+   "family": "liberation/LiberationMono-Regular",
+   "px": 16,
+   "truth": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "regular": true,
+   "pp": "123412512345",
+   "pp_ms": 67.501,
+   "browser": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "browser_ms": 3.8,
+   "alerts": []
+  },
+  {
+   "family": "liberation/LiberationMono-Regular",
+   "px": 16,
+   "truth": "0 9 6 8 0 9 3 4",
+   "regular": true,
+   "pp": "0９680934",
+   "pp_ms": 39.125,
+   "browser": "0 9 6 8 0 9 3 4",
+   "browser_ms": 2.5,
+   "alerts": []
+  },
+  {
+   "family": "liberation/LiberationMono-Regular",
+   "px": 16,
+   "truth": "7 7 1 7 5 9 0 8 6 3",
+   "regular": true,
+   "pp": "7717590863",
+   "pp_ms": 55.773,
+   "browser": "7 7 1 7 5 9 0 8 6 3",
+   "browser_ms": 2.6,
+   "alerts": []
+  },
+  {
+   "family": "liberation/LiberationMono-Regular",
+   "px": 16,
+   "truth": "12 13 15 12 16 13 17",
+   "regular": false,
+   "pp": "12 13 15 12 16 13 17",
+   "pp_ms": 52.945,
+   "browser": "1 2 1 3 1 5 1 2 1 6 1 3 1 7",
+   "browser_ms": 3,
+   "alerts": [
+    "可能有多位数或粘连"
+   ]
+  },
+  {
+   "family": "liberation/LiberationMono-Regular",
+   "px": 27,
+   "truth": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "regular": true,
+   "pp": "12 3 4 125 123 45",
+   "pp_ms": 72.837,
+   "browser": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "browser_ms": 4.9,
+   "alerts": []
+  },
+  {
+   "family": "liberation/LiberationMono-Regular",
+   "px": 27,
+   "truth": "0 9 6 8 0 9 3 4",
+   "regular": true,
+   "pp": "0９6８0934",
+   "pp_ms": 50.954,
+   "browser": "0 9 6 8 0 9 3 4",
+   "browser_ms": 2.1,
+   "alerts": []
+  },
+  {
+   "family": "liberation/LiberationMono-Regular",
+   "px": 27,
+   "truth": "7 7 1 7 5 9 0 8 6 3",
+   "regular": true,
+   "pp": "7717590 863",
+   "pp_ms": 119.612,
+   "browser": "7 7 1 7 5 9 0 8 6 3",
+   "browser_ms": 7.2,
+   "alerts": []
+  },
+  {
+   "family": "liberation/LiberationMono-Regular",
+   "px": 27,
+   "truth": "12 13 15 12 16 13 17",
+   "regular": false,
+   "pp": "12 13 15 12 16 13 17",
+   "pp_ms": 140.782,
+   "browser": "1 2 1 3 1 5 1 2 1 6 1 3 1 7",
+   "browser_ms": 11,
+   "alerts": [
+    "可能有多位数或粘连"
+   ]
+  },
+  {
+   "family": "liberation/LiberationSerif-Italic",
+   "px": 16,
+   "truth": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "regular": true,
+   "pp": "123412512345",
+   "pp_ms": 99.894,
+   "browser": "? 2 ? ? ? 2 ? ? 2 ? ? ?",
+   "browser_ms": 25.7,
+   "alerts": [
+    "第 1 个字符不确定",
+    "第 3 个字符不确定",
+    "第 4 个字符不确定",
+    "第 5 个字符不确定",
+    "第 7 个字符不确定",
+    "第 8 个字符不确定",
+    "第 10 个字符不确定",
+    "第 11 个字符不确定",
+    "第 12 个字符不确定"
+   ]
+  },
+  {
+   "family": "liberation/LiberationSerif-Italic",
+   "px": 16,
+   "truth": "0 9 6 8 0 9 3 4",
+   "regular": true,
+   "pp": "09680934",
+   "pp_ms": 46.51,
+   "browser": "? 9 ? ? ? 9 ? ?",
+   "browser_ms": 5.8,
+   "alerts": [
+    "第 1 个字符不确定",
+    "第 3 个字符不确定",
+    "第 4 个字符不确定",
+    "第 5 个字符不确定",
+    "第 7 个字符不确定",
+    "第 8 个字符不确定"
+   ]
+  },
+  {
+   "family": "liberation/LiberationSerif-Italic",
+   "px": 16,
+   "truth": "7 7 1 7 5 9 0 8 6 3",
+   "regular": true,
+   "pp": "7717590863",
+   "pp_ms": 38.945,
+   "browser": "7 7 ? 7 ? 9 ? ? ? ?",
+   "browser_ms": 11.9,
+   "alerts": [
+    "第 3 个字符不确定",
+    "第 5 个字符不确定",
+    "第 7 个字符不确定",
+    "第 8 个字符不确定",
+    "第 9 个字符不确定",
+    "第 10 个字符不确定"
+   ]
+  },
+  {
+   "family": "liberation/LiberationSerif-Italic",
+   "px": 16,
+   "truth": "12 13 15 12 16 13 17",
+   "regular": false,
+   "pp": "12 13 15 12 16 13 17",
+   "pp_ms": 71.557,
+   "browser": "? 2 ? ? ? ? ? 2 ? ? ? ? ? 7",
+   "browser_ms": 8.7,
+   "alerts": [
+    "第 1 个字符不确定",
+    "可能有多位数或粘连",
+    "第 3 个字符不确定",
+    "第 4 个字符不确定",
+    "第 5 个字符不确定",
+    "第 6 个字符不确定",
+    "第 7 个字符不确定",
+    "第 9 个字符不确定",
+    "第 10 个字符不确定",
+    "第 11 个字符不确定",
+    "第 12 个字符不确定",
+    "第 13 个字符不确定"
+   ]
+  },
+  {
+   "family": "liberation/LiberationSerif-Italic",
+   "px": 27,
+   "truth": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "regular": true,
+   "pp": "123412512345",
+   "pp_ms": 62.641,
+   "browser": "? 2 3 4 ? 2 ? ? 2 3 4 ?",
+   "browser_ms": 4.3,
+   "alerts": [
+    "第 1 个字符不确定",
+    "第 5 个字符不确定",
+    "第 7 个字符不确定",
+    "第 8 个字符不确定",
+    "第 12 个字符不确定"
+   ]
+  },
+  {
+   "family": "liberation/LiberationSerif-Italic",
+   "px": 27,
+   "truth": "0 9 6 8 0 9 3 4",
+   "regular": true,
+   "pp": "09680934",
+   "pp_ms": 69.001,
+   "browser": "? ? ? ? ? ? 3 4",
+   "browser_ms": 7.5,
+   "alerts": [
+    "第 1 个字符不确定",
+    "第 2 个字符不确定",
+    "第 3 个字符不确定",
+    "第 4 个字符不确定",
+    "第 5 个字符不确定",
+    "第 6 个字符不确定"
+   ]
+  },
+  {
+   "family": "liberation/LiberationSerif-Italic",
+   "px": 27,
+   "truth": "7 7 1 7 5 9 0 8 6 3",
+   "regular": true,
+   "pp": "7717590863",
+   "pp_ms": 52.84,
+   "browser": "? ? ? ? ? ? ? ? ? 3",
+   "browser_ms": 1.8,
+   "alerts": [
+    "第 1 个字符不确定",
+    "第 2 个字符不确定",
+    "第 3 个字符不确定",
+    "第 4 个字符不确定",
+    "第 5 个字符不确定",
+    "第 6 个字符不确定",
+    "第 7 个字符不确定",
+    "第 8 个字符不确定",
+    "第 9 个字符不确定"
+   ]
+  },
+  {
+   "family": "liberation/LiberationSerif-Italic",
+   "px": 27,
+   "truth": "12 13 15 12 16 13 17",
+   "regular": false,
+   "pp": "12 13 15 12 16 13 17",
+   "pp_ms": 123.176,
+   "browser": "? 2 ? 3 ? ? ? 2 ? ? ? 3 ? ?",
+   "browser_ms": 5.1,
+   "alerts": [
+    "第 1 个字符不确定",
+    "第 3 个字符不确定",
+    "可能有多位数或粘连",
+    "第 5 个字符不确定",
+    "第 6 个字符不确定",
+    "第 7 个字符不确定",
+    "第 9 个字符不确定",
+    "第 10 个字符不确定",
+    "第 11 个字符不确定",
+    "第 13 个字符不确定",
+    "第 14 个字符不确定"
+   ]
+  },
+  {
+   "family": "liberation/LiberationSans-Regular",
+   "px": 16,
+   "truth": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "regular": true,
+   "pp": "123412512345",
+   "pp_ms": 44.081,
+   "browser": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "browser_ms": 5.3,
+   "alerts": []
+  },
+  {
+   "family": "liberation/LiberationSans-Regular",
+   "px": 16,
+   "truth": "0 9 6 8 0 9 3 4",
+   "regular": true,
+   "pp": "09680934",
+   "pp_ms": 65.885,
+   "browser": "0 9 6 8 0 9 3 4",
+   "browser_ms": 2.3,
+   "alerts": []
+  },
+  {
+   "family": "liberation/LiberationSans-Regular",
+   "px": 16,
+   "truth": "7 7 1 7 5 9 0 8 6 3",
+   "regular": true,
+   "pp": "7717590863",
+   "pp_ms": 41.468,
+   "browser": "7 7 1 7 5 9 0 8 6 3",
+   "browser_ms": 3.9,
+   "alerts": []
+  },
+  {
+   "family": "liberation/LiberationSans-Regular",
+   "px": 16,
+   "truth": "12 13 15 12 16 13 17",
+   "regular": false,
+   "pp": "12 13 15 12 16 13 17",
+   "pp_ms": 67.217,
+   "browser": "1 2 1 3 1 5 1 2 1 6 1 3 1 7",
+   "browser_ms": 5.2,
+   "alerts": [
+    "可能有多位数或粘连"
+   ]
+  },
+  {
+   "family": "liberation/LiberationSans-Regular",
+   "px": 27,
+   "truth": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "regular": true,
+   "pp": "123412512345",
+   "pp_ms": 83.813,
+   "browser": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "browser_ms": 5.1,
+   "alerts": []
+  },
+  {
+   "family": "liberation/LiberationSans-Regular",
+   "px": 27,
+   "truth": "0 9 6 8 0 9 3 4",
+   "regular": true,
+   "pp": "09680934",
+   "pp_ms": 33.815,
+   "browser": "0 9 6 8 0 9 3 4",
+   "browser_ms": 4.3,
+   "alerts": []
+  },
+  {
+   "family": "liberation/LiberationSans-Regular",
+   "px": 27,
+   "truth": "7 7 1 7 5 9 0 8 6 3",
+   "regular": true,
+   "pp": "7717590863",
+   "pp_ms": 51.666,
+   "browser": "7 7 1 7 5 9 0 8 6 3",
+   "browser_ms": 4.4,
+   "alerts": []
+  },
+  {
+   "family": "liberation/LiberationSans-Regular",
+   "px": 27,
+   "truth": "12 13 15 12 16 13 17",
+   "regular": false,
+   "pp": "12 13 15 12 16 13 17",
+   "pp_ms": 42.817,
+   "browser": "1 2 1 3 1 5 1 2 1 6 1 3 1 7",
+   "browser_ms": 3.2,
+   "alerts": [
+    "可能有多位数或粘连"
+   ]
+  },
+  {
+   "family": "liberation/LiberationSans-Bold",
+   "px": 16,
+   "truth": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "regular": true,
+   "pp": "123412512345",
+   "pp_ms": 39.082,
+   "browser": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "browser_ms": 2.1,
+   "alerts": []
+  },
+  {
+   "family": "liberation/LiberationSans-Bold",
+   "px": 16,
+   "truth": "0 9 6 8 0 9 3 4",
+   "regular": true,
+   "pp": "09680934",
+   "pp_ms": 33.205,
+   "browser": "0 9 6 8 0 9 3 4",
+   "browser_ms": 1.7,
+   "alerts": []
+  },
+  {
+   "family": "liberation/LiberationSans-Bold",
+   "px": 16,
+   "truth": "7 7 1 7 5 9 0 8 6 3",
+   "regular": true,
+   "pp": "7717590863",
+   "pp_ms": 32.33,
+   "browser": "7 7 1 7 5 9 0 8 6 3",
+   "browser_ms": 4,
+   "alerts": []
+  },
+  {
+   "family": "liberation/LiberationSans-Bold",
+   "px": 16,
+   "truth": "12 13 15 12 16 13 17",
+   "regular": false,
+   "pp": "12 13 15 12 16 13 17",
+   "pp_ms": 45.27,
+   "browser": "? 1 3 ? ? 1 6 1 3 1 7",
+   "browser_ms": 2.8,
+   "alerts": [
+    "第 1 个字符不确定",
+    "可能有多位数或粘连",
+    "第 4 个字符不确定",
+    "第 5 个字符不确定"
+   ]
+  },
+  {
+   "family": "liberation/LiberationSans-Bold",
+   "px": 27,
+   "truth": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "regular": true,
+   "pp": "123 412512 3 4 5",
+   "pp_ms": 66.896,
+   "browser": "1 2 3 4 1 2 5 1 2 3 4 5",
+   "browser_ms": 3.8,
+   "alerts": []
+  },
+  {
+   "family": "liberation/LiberationSans-Bold",
+   "px": 27,
+   "truth": "0 9 6 8 0 9 3 4",
+   "regular": true,
+   "pp": "0９6８0934",
+   "pp_ms": 60.213,
+   "browser": "0 9 6 8 0 9 3 4",
+   "browser_ms": 2.4,
+   "alerts": []
+  },
+  {
+   "family": "liberation/LiberationSans-Bold",
+   "px": 27,
+   "truth": "7 7 1 7 5 9 0 8 6 3",
+   "regular": true,
+   "pp": "7717590863",
+   "pp_ms": 48.009,
+   "browser": "7 7 1 7 5 9 0 8 6 3",
+   "browser_ms": 2.6,
+   "alerts": []
+  },
+  {
+   "family": "liberation/LiberationSans-Bold",
+   "px": 27,
+   "truth": "12 13 15 12 16 13 17",
+   "regular": false,
+   "pp": "12 13 15 12 16 13 17",
+   "pp_ms": 57.881,
+   "browser": "1 2 1 3 1 5 1 2 1 6 1 3 1 7",
+   "browser_ms": 3.2,
+   "alerts": [
+    "可能有多位数或粘连"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SimuCanvas 万物皆可推演 · 选题研究与交互原型</title>
+<style>:root{--paper:#f4f5f7;--ink:#172139;--dim:#495973;--line:#d7dce6;--blue:#294fbb;--night:#10182c;--lime:#c0faa8;--sky:#9bbffa;--apricot:#ffb481;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{scroll-padding-top:82px}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.83 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}button,input,select{font:inherit;color:inherit;min-width:0}button,select,summary,.file{cursor:pointer}a{color:var(--blue);text-underline-offset:4px}a:hover{color:#b5441d}button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f3914e;outline-offset:3px}button{background:transparent;border:1px solid var(--line);border-radius:7px;font-size:14px;line-height:1.5;padding:10px 15px;font-weight:600}button:hover{background:#e4ebf7}button:disabled{opacity:.45;cursor:default}
+figure,h1,h2,h3,p{margin:0}p{color:#394962;overflow-wrap:anywhere}p+p,*+p{margin-top:10px}h1,h2,h3{line-height:1.34;letter-spacing:-.035em}h2{font-size:clamp(26px,3.1vw,40px)}h3{font-size:21px}small,.hint,.footnote,.edition{color:var(--dim);font-size:14px}b,strong{font-weight:700}strong{color:#193fa3}.wrap{width:min(1140px,91%);margin:auto}.nav,nav,.word,.tag,.actions,.filters,#tabs,.edge,.bar,.bar>div,.imgtools,.modes,.lanehead,.rack,.controller,.controller>div,.options,.extra,.jumps,.prediction,footer .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.word,.nav,.edge,.bar,.lanehead,.prediction,footer .wrap{justify-content:space-between}
+header,.hero,footer{background:var(--night);color:white}header{position:sticky;top:0;z-index:9;border-bottom:1px solid #ffffff1f}.nav{min-height:69px}.word,nav a,.go,.more{text-decoration:none;color:inherit}.word{font-size:21px;letter-spacing:-.04em;font-weight:800;gap:9px}.nav nav{gap:clamp(16px,2.6vw,34px);color:#d2dbf0;font-size:14px}.nav a:hover,.more:hover,footer a:hover{color:var(--lime)}
+.intro{display:grid;grid-template-columns:1.12fr 1fr;gap:5%;padding-block:56px 62px;align-items:center}.tag,.sectionname{font-weight:700;letter-spacing:.07em;font-size:13px}.tag{color:#bdccea}.tag i,.bar i{display:inline-block;width:9px;height:9px;background:var(--lime);border-radius:50%}h1{font-size:clamp(44px,4.85vw,66px);line-height:1.22;margin:19px 0}h1 span{display:block;color:var(--lime)}.hero p{color:#d5def1;max-width:29em;font-size:18px}.actions{margin-top:28px;gap:24px}.go,.more{font-size:15px;font-weight:bold}.go{background:var(--lime);color:#172d2c;border-radius:9px;padding:12px 19px}.go:hover{background:#d4ffc1;color:#192334}.edition{margin-top:18px;font-size:12px;color:#a0b0cf}.visual svg{display:block;width:100%}figcaption{text-align:center;font-size:14px;color:#becce7;margin-top:13px}
+.decision{display:grid;grid-template-columns:15% 1fr;gap:18px;align-items:baseline;border-bottom:1px solid var(--line);padding:28px 0}.decision b,.sectionname,.cards small,.three small,.storymenu small,.osslist small{color:var(--blue);font-weight:bold}.decision p{margin:0;font-size:17px}.part{padding:58px 0 62px;border-bottom:1px solid #ccd3e1}.part:last-child{border-bottom:0}.sectionname{font:700 14px/1.65 var(--mono);margin-bottom:11px}.lead{font-size:17px;max-width:60em;margin:14px 0 25px}.sub{font-size:24px;margin:30px 0 17px}.three,.cards,.steps,.two,.osslist,.sources,.flowgrid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.three article,.cards article,.steps article,.osslist article,.story{background:white;border:1px solid var(--line);padding:24px;border-radius:13px}.three article:first-child{background:#eaf0ff;border-color:#b3c7fb}.three h3,.cards h3,.osslist h3{margin:7px 0 10px}.three article>b,.cards article>b,.osslist article>b,.flowgrid b,.steps b{display:block;font-size:16px;margin:15px 0 4px}.three p,.steps p,.cards p,.osslist p{font-size:15px;line-height:1.75;margin-top:5px}
+.pull{margin:24px 0;padding:20px 25px;background:#e5ecf8;border-left:4px solid #6386d5}.pull p{margin:5px 0 0}.table{margin:18px 0;overflow:hidden;border-radius:12px;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;background:white;text-align:left;font-size:15px}th,td{padding:15px 19px;vertical-align:top}th{background:#e6ebf3}td{border-top:1px solid var(--line);color:#35455e}td:first-child{font-weight:700;color:var(--ink);width:23%}td:nth-child(2){width:39%}.ref{font:600 12px var(--mono);display:inline-block;vertical-align:super;padding:2px 4px;border-radius:4px;text-decoration:none;margin-left:4px;background:#e6edff;color:var(--blue)}.hint{margin:13px 0}.story{padding:0;overflow:hidden}.storymenu{background:#1e2942;padding:19px 25px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.storymenu small{color:#adc3ee}.storymenu button{border-color:#526282;color:#e8eefa}.storymenu button[aria-pressed=true],.storymenu button:hover{color:var(--night);background:var(--lime)}.scenarios{padding:26px}.scenarios h3{font-size:25px}.flowgrid{margin-top:20px}.flowgrid>div{border-top:2px solid #9cb5ed;padding:0 8px 8px 0}.flowgrid b{color:var(--blue)}.steps{grid-template-columns:repeat(4,minmax(0,1fr))}.steps i{font:700 25px var(--mono);color:var(--blue)}.steps b{font-size:17px}.two,.cards,.sources{grid-template-columns:repeat(2,minmax(0,1fr))}.notes{margin:28px 0 0;gap:5%}.notes p{font-size:15px}
+details{background:white;border:1px solid var(--line);border-radius:11px;margin:15px 0}summary{padding:16px 20px;font-weight:650;color:#203e83}summary:hover{color:var(--blue)}.inside{padding:2px 22px 23px}.inside ol{padding-left:19px}blockquote{background:#eff3fa;margin:17px 0;padding:20px;border-radius:9px}
+.arch{background:#17213a;color:white;padding:25px;border-radius:15px}.edge{padding:13px 17px;border-radius:8px;background:#283553}.edge b{color:#dae7ff}.edge span{color:#bbc9e0;font-size:14px}.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:19px 0}.chain>div{background:#202c48;border:1px solid #4a5873;border-radius:8px;padding:18px;position:relative}.chain>div:not(:last-child):after{content:'→';color:#9bbff8;position:absolute;top:35%;right:-17px;font:16px var(--mono)}.chain p{color:#cfdaed;font-size:14px;margin-top:6px}.chain .keybox{border-color:var(--lime);color:var(--lime)}
+.filters{margin-bottom:18px;gap:9px}.filters button{background:white}.filters button[aria-pressed=true]{color:white;background:#253f81}.osslist{gap:13px}.osslist h3 a{font:700 15px/1.5 var(--mono);overflow-wrap:anywhere;text-decoration:none;color:#213864}.osslist h3{line-height:1.1}.osslist small a{font-weight:500;color:var(--dim)}.osslist article{padding:19px 21px}.road>div{display:grid;grid-template-columns:175px 1fr;gap:24px;border-top:1px solid var(--line);padding:21px 0}.road>div>b{font-family:var(--mono);color:var(--blue)}.sources{gap:0 35px}.sources a{padding:9px 0;border-top:1px solid var(--line);text-decoration:none;font-size:14px;color:#32476c}.sources a:hover{text-decoration:underline}.sources small{font:13px var(--mono);margin-right:7px}footer .wrap{padding:28px 0;font-size:14px}footer a{color:white}
+.lab h2{font-size:28px}.work{background:var(--night);border-radius:16px;color:white;overflow:hidden;--line:#435270}.bar{background:#1d2a45;padding:15px 24px}.bar i{margin-right:8px}.work button,.work input,.work select,.file{border-radius:7px;padding:8px 12px;color:#f2f6ff;border:1px solid #4d6082;font-size:14px;background:#23324f}.work button:hover,.file:hover{background:#354a73}.work .good,.work button[aria-pressed=true]{background:var(--lime);color:#162b31;border-color:var(--lime)}.work .good:hover{background:#8fdf82}.panel,#crop{padding:20px 24px}.work p,.work small,#caption,.footnote,#readout{color:#c0cfe7;font-size:14px}#err{color:#ffcca4;font-size:14px}.modes{margin-bottom:15px}.modes button{font-size:13px;border-radius:30px}.panel form{display:grid;grid-template-columns:1fr 96px 78px auto;gap:10px;align-items:end;margin-bottom:13px}.panel label{font-size:13px;color:var(--sky)}.panel label input,.panel label select{width:100%;display:block;min-height:43px;font:15px var(--mono);margin-top:3px}.panel form button{min-height:43px}#experiment.stale{opacity:.35}#strip{display:flex;gap:6px;margin:15px 0;overflow:auto;padding-bottom:5px}#strip button{flex:1;min-width:36px;padding:5px}#strip b,#strip small{display:block}#strip small{font:11px var(--mono)}#strip b{font:700 19px var(--mono);margin-top:5px}#strip .used{color:var(--sky);background:#17243d}#strip .pending{outline:2px solid var(--lime);outline-offset:-2px;color:var(--lime)}
+#board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.lane,.prediction{border:1px solid #3f5279;padding:17px;background:#192742;border-radius:12px;min-width:0}.lane{--accent:var(--sky)}.amber{--accent:var(--apricot);background:#30252d;border-color:#715244}.lanehead{font-size:14px;gap:5px}.lanehead>b,.count strong{color:var(--accent)}.count strong{font:700 22px var(--mono)}.hit{color:var(--lime)}.miss{color:#ffb990}.rack{margin:14px 0;gap:7px}.slot{border-radius:8px;background:#0e1830;font:700 19px var(--mono);border:1px solid var(--accent);text-align:center;min-width:36px;padding:11px 4px;color:var(--accent)}.slot.fresh{background:var(--accent);color:#142139;animation:pop .24s ease}.incoming{border:1px dashed #b4ceee}.track{overflow:auto;display:grid;grid-template-columns:repeat(var(--steps),minmax(26px,1fr));gap:3px;padding-bottom:6px}.track button{background:#111b2e;border:none;padding:4px 0;color:#ecf2fb;font:13px/1.6 var(--mono)}.track button.here{outline:1px solid var(--accent);outline-offset:-1px}.track span,.track i{display:block;min-height:21px}.track i{font:12px/20px sans-serif}.track .diff{background:#573f37}.prediction{background:#203339;border-color:#47665f;justify-content:center;align-content:center;text-align:center;gap:18px;padding:20px}.prediction h3{margin-top:8px}.key{font:600 14px var(--mono);color:var(--lime)}.options{justify-content:center}.options button{background:#b6ecaa;color:#142a25;min-width:54px;font:700 23px var(--mono);padding:13px}.options button:hover{background:white}.controller{margin:16px 0;gap:10px}.controller>div{gap:6px}#seek{flex:1;padding:0;min-width:90px;accent-color:var(--lime)}#progress{font:14px var(--mono)}#info,#probe{padding:16px;background:#1d2b46;border-radius:9px;color:#dce6fb;font-size:15px}#probe,.jumps,.extra{margin-top:12px}.extra,.jumps{gap:7px}.extra button,.jumps button{font-size:13px}.footnote{color:var(--dim);margin-top:14px}.file{cursor:pointer}.file input{width:1px;opacity:0;position:absolute}.file:focus-within{outline:2px solid var(--lime)}#sheet{width:100%;max-height:480px;height:auto;display:block;touch-action:none;cursor:crosshair}.croparea{margin:12px 0;max-width:800px}#crop{border-bottom:1px solid var(--line)}@keyframes pop{from{transform:translateY(-4px);opacity:.6}to{transform:translateY(0);opacity:1}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:980px){.wrap{width:93%}.three,.steps,.osslist{grid-template-columns:repeat(2,minmax(0,1fr))}.three article:first-child{grid-column:1/-1}.chain{gap:10px}.chain>div{padding:12px}.chain>div:not(:last-child):after{content:''}.intro{gap:3%}.hero p{font-size:16px}.lanehead>b{width:100%}#board{grid-template-columns:minmax(0,1fr)}.lanehead>b{width:auto}.road>div{grid-template-columns:143px 1fr}.inside{padding-inline:15px}.panel,#crop,.bar{padding:13px}.nav nav{gap:16px}}
+@media(max-width:760px){html{scroll-padding-top:100px}.nav{padding:9px 0 10px;gap:5px}.nav nav{width:100%;justify-content:space-between;font-size:13px;gap:6px}.word{font-size:18px}.word svg{width:28px;height:27px}.intro,.decision,.two,.three,.steps,.osslist,.sources,.cards,.road>div,.flowgrid,.chain{grid-template-columns:minmax(0,1fr);gap:12px}.intro{padding:32px 0;gap:24px}.visual{max-width:440px;width:100%;margin:auto}.tag{font-size:12px}h1{font-size:clamp(35px,9vw,48px);margin:13px 0}.actions{margin-top:18px}.edition{font-size:12px}.decision{gap:4px}.decision p,.lead{font-size:16px}.part{padding:31px 0}.lead{margin:10px 0 19px}.three article,.cards article,.steps article,.osslist article,.scenarios,.arch,.storymenu{padding:17px}.scenarios h3{font-size:20px}.steps b{display:inline-block;margin:0 0 5px 12px}.steps i{font-size:17px}.notes{gap:18px}.pull{padding:15px}.chain p{margin:2px 0}.edge{gap:5px}.filters,#tabs{gap:6px}.filters button,#tabs button{font-size:13px;padding:8px 10px}table,tbody,td,tr{display:block}th,thead{display:none}tr{padding:15px;border-top:1px solid #d3d9e5}td,td:first-child,td:nth-child(2){width:100%;border:0;padding:3px 0}td:first-child{font-size:16px}td:last-child{color:#214791}summary{padding:14px 13px}.inside{padding:0 12px 16px}.panel form{grid-template-columns:1fr 1fr auto}.panel form label:first-child{grid-column:1/-1}.lane,.prediction{padding:12px}.panel .rack{gap:5px}.slot{min-width:29px;font-size:16px}.bar>div,.modes,.imgtools{gap:6px}.work button,.file{padding:8px 9px}.controller{gap:6px}#seek{order:3;flex:0 0 100%;min-height:28px}.options button{min-width:42px}.lanehead>b{width:100%}.footnote{font-size:13px}.lab h2{font-size:23px}.sources{gap:0}.bar>div button{font-size:13px}}
+@media(max-width:390px){.nav nav{font-size:12px}.panel form{grid-template-columns:1fr 1fr}.panel form button{grid-column:1/-1}.track{grid-template-columns:repeat(var(--steps),minmax(24px,1fr))}.wrap{width:92%}.controller>div{gap:3px}#progress{font-size:12px}.panel,#crop,.bar{padding:10px}.inside{padding-inline:9px}.tag{letter-spacing:0}#tabs button{font-size:12px;padding:8px}}
+@media print{body{background:white;font-size:10pt}header,footer,button,.visual,.actions,.filters,.work{display:none!important}.intro,.decision,.three,.steps,.table,.arch,.two,.road>div{display:block;overflow:visible}.hero,.arch,.chain>div,.edge,.storymenu{background:white;color:black}.hero *,.chain p,.edge *,.chain .keybox,.storymenu small{color:black}.part,.intro{padding:12px 0}.scenarios [hidden],.osslist [hidden]{display:block!important}tr,article,.pull,.chain>div{break-inside:avoid}.chain{grid-template-columns:repeat(3,1fr)}.chain>div{border:0}.wrap{width:100%}h2,h3{break-after:avoid}}
+</style></head>
+<body id="home">
+<header><div class="wrap nav"><a href="#home" class="word"><svg viewBox="0 0 38 36" width="36" height="34" aria-hidden="true"><path d="M5 18H12Q17 18 21 10T31 4M13 18Q18 19 21 26T32 31" fill="none" stroke="#adf7ac" stroke-width="3"/><circle cx="6" cy="18" r="4" fill="#b8f794"/><circle cx="31" cy="5" r="4" fill="#99c6ff"/><circle cx="31" cy="31" r="4" fill="#ffad78"/></svg>SimuCanvas</a>
+<nav><a href="#needs">需求</a><a href="#experience">构想</a><a href="#market">竞品</a><a href="#architecture">架构</a><a href="#oss">开源</a><a href="#scope">范围</a><a href="#appendix">样例</a></nav></div></header><main><div class="hero"><div class="wrap intro">
+<div><div class="tag"><i></i> 西北区域赛　/　AI 赋能学习生产力</div>
+<h1>万物皆可推演<span>把课件变成实验。</span></h1>
+<p>看到一个结论，想知道换个条件还成不成立？圈出课件中的原文，改变一个条件，对照两次结果，找出变化的原因。</p>
+<div class="actions"><a class="go" href="#experience">看产品构想　↗</a><a class="more" href="#architecture">看系统架构 ↓</a></div>
+<div class="edition">SimuCanvas　·　产品立项研究　·　2026.12.31</div></div>
+<figure class="visual">
+<svg viewBox="0 0 540 360" role="img" aria-label="一页课件经过框选，右侧生成可比较原始条件和修改条件的实验，示意图不代表实测。">
+<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#414d6b"/></pattern></defs>
+<rect width="540" height="360" fill="url(#dots)" rx="18"/>
+<g transform="translate(14 54) rotate(-5 100 120)"><rect width="211" height="250" fill="#e6edf7" rx="12"/>
+<text x="19" y="34" font-size="15" font-weight="700" fill="#41506c">01　课堂讲义</text>
+<g stroke="#a8b5c8" stroke-width="6" stroke-linecap="round"><path d="M22 53H186M22 68H109M22 201H184M22 218H126"/></g>
+<rect x="17" y="84" width="178" height="98" rx="4" fill="#c6ddfc" stroke="#4b75ce" stroke-dasharray="6 3"/>
+<path d="M32 163 Q106 39 178 163" fill="none" stroke="#375aca" stroke-width="4"/>
+<g fill="#4165d8"><rect width="8" height="8" x="13" y="80"/><rect width="8" height="8" x="191" y="178"/></g></g>
+<rect x="238" y="70" width="292" height="253" rx="18" fill="#1e2942" stroke="#536380"/>
+<text x="263" y="107" fill="#f3f7ff" font-size="16" font-weight="700">02　改变条件</text>
+<g fill="none" stroke="#43506c"><path d="M265 132V241H503M265 207H503M265 172H503" stroke-dasharray="4 4"/></g>
+<path d="M265 241Q350 101 436 241" stroke="#8db5ff" stroke-width="3.5" stroke-dasharray="7 5" fill="none"/>
+<path d="M265 241Q382 24 501 241" stroke="#b5f791" stroke-width="4" fill="none"/>
+<circle cx="384" cy="133" r="6" fill="#baff9f"/><circle cx="351" cy="171" r="6" fill="#93bfff"/>
+<path d="M267 284H502" stroke="#69748b" stroke-width="6" stroke-linecap="round"/><path d="M267 284H411" stroke="#b5f791" stroke-width="6" stroke-linecap="round"/>
+<circle cx="411" cy="284" r="10" fill="#f4ffef"/>
+<circle cx="220" cy="182" r="24" fill="#c5ffa7"/><path d="M208 182H231M222 173L231 182 222 191" fill="none" stroke="#1a2b35" stroke-width="3" stroke-linecap="round"/>
+</svg><figcaption>原始条件与新条件同屏比较　/　概念示意</figcaption></figure></div></div>
+<div class="wrap">
+<div class="decision"><b>决策摘要</b><p>建议验证一件事。<strong>学生能否把正在看的材料，低成本地变成一次自己能解释的对照实验？</strong>第一入口选大学生课后自学，助教参与校验。首版只交付一条完整学习流程，暂不承诺任何课程都能自动生成仿真。以下是待验证的产品决策，原型与工程数据另放附录。</p></div>
+<section class="part" id="needs">
+<div class="sectionname">01　/　需求与用户</div><h2>先决定，我们在帮谁省哪一步</h2>
+<p class="lead">学生有一个“如果”，教师要准备一段演示，课堂要收回几十个人的反馈。三者都用得上交互图，真正愿意付出的时间和要交付的成果却不同。</p>
+<div class="three"><article><small>第一入口　/　学生自学</small><h3>从“看过”到“能解释”</h3><p>复习时看到只讲一种条件的例题。现在会回看视频、问 AI、找现成演示或自己写小程序。每换一次条件都要重新表达问题。</p><b>最小成果</b><p>保留当前题目，改一次条件，亲自说明为什么变了。</p><b>关键指标</b><p>首次有效对比用时、陌生变式的解释质量。</p></article>
+<article><small>供给伙伴　/　教师与助教</small><h3>从一页讲义到可复用教具</h3><p>备课时要把难点改成演示。通用代码生成很快，但校验、改条件、下学期再用都要花时间。</p><b>最小成果</b><p>预览并核准一个学生可自主修改的实验，原始版本可随时还原。</p><b>关键指标</b><p>含核验的备课总耗时、是否带入下一次教学。</p></article>
+<article><small>暂缓　/　课堂互动</small><h3>从投影展示到发现分歧</h3><p>讲到关键处，教师想先收集大家的判断，再决定讲哪条误解。现成投票工具已经能收答案。</p><b>最小成果</b><p>同一道实验匿名作答、比较两种解释并重新作答。</p><b>关键指标</b><p>接入耗时、参与覆盖、教师据此改变讲解的次数。</p></article></div>
+<div class="pull"><b>为什么先验证学生端</b><p>大学生学习任务与赛题直接对应，单人就能试用，不依赖教师改课、学校采购或课堂网络。最大的反证是学生只想要答案，或者只肯打开老师发来的现成演示。若观测到后者，优先验证助教创作、学生使用的分发方式。</p></div>
+<h3 class="sub">哪些已有依据，哪些还只是设想</h3>
+<div class="table"><table><thead><tr><th>证据</th><th>能支持的判断</th><th>仍不能回答</th></tr></thead><tbody>
+<tr><td>学习材料与环境 <a class="ref" href="https://digitalinsights.jisc.ac.uk/reports-and-briefings/our-reports/2024-25-uk-higher-education-students-digital-experience-insights-survey-findings/" title="Jisc · 英国高校学生数字体验调查 2024/25" target="_blank" rel="noopener noreferrer">01</a><a class="ref" href="https://digitalinsights.jisc.ac.uk/reports-and-briefings/our-reports/2024-25-uk-higher-education-teaching-staff-digital-experience-insights-survey-findings/" title="Jisc · 高校教学人员调查 2024/25" target="_blank" rel="noopener noreferrer">02</a></td><td>Jisc 2024/25 英国高校调查覆盖 15,398 名学生、1,765 名教学人员。学生提到录播及自主学习便利，教师反馈工作负担和连接问题。</td><td>英国样本不能代替本校学生。尚不清楚学生愿意花多久导入材料，教师是否愿意审核。</td></tr>
+<tr><td>主动学习 <a class="ref" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4060654/" title="Freeman 等 · 本科 STEM 主动学习综述" target="_blank" rel="noopener noreferrer">03</a><a class="ref" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6765278/" title="Deslauriers 等 · 大学物理课堂实验" target="_blank" rel="noopener noreferrer">04</a></td><td>Freeman 等综合 225 项本科 STEM 研究。Deslauriers 等的大学物理课堂研究提示，感觉学得好和实际测验成绩可能不一致。</td><td>不能把现场掌声、观看时长或其他干预的效果直接当作本产品的学习增益。</td></tr>
+<tr><td>探究中的引导 <a class="ref" href="https://doi.org/10.3102/0034654315627366" title="Lazonder 与 Harmsen · 探究学习引导的元分析" target="_blank" rel="noopener noreferrer">05</a></td><td>Lazonder 与 Harmsen 综合 72 项研究，发现引导有助于探究学习。设计上先给一个可试的问题，再逐步开放参数。</td><td>预测是否要强制、提示多大合适，仍须让用户选择和试验。</td></tr>
+<tr><td>从资料变成学习活动 <a class="ref" href="https://research.google/blog/learn-your-way-reimagining-textbooks-with-generative-ai/" title="Google Research · Learn Your Way 研究" target="_blank" rel="noopener noreferrer">06</a></td><td>Google Learn Your Way 曾用 60 名 15–18 岁学生做随机研究，把教材 PDF 转成多种学习材料，也测延迟保持。</td><td>年龄、科目和干预方式不同。无法将整套材料的效果单独归因于交互仿真。</td></tr>
+<tr><td>具体学习者问答 <a class="ref" href="https://api.stackexchange.com/2.3/search/advanced?site=stackoverflow&amp;title=page%20replacement&amp;pagesize=100&amp;sort=votes&amp;order=desc&amp;filter=withbody" title="Stack Overflow · 公开检索 API" target="_blank" rel="noopener noreferrer">07</a><a class="ref" href="https://api.stackexchange.com/2.3/search/advanced?site=cs&amp;title=page%20replacement&amp;pagesize=100&amp;sort=votes&amp;order=desc&amp;filter=withbody" title="Computer Science · 公开检索 API" target="_blank" rel="noopener noreferrer">08</a></td><td>一个课程样本里可以观察到三种行为，追问某一步、比较两个结果、构造反例。原帖与选样方法见附录。</td><td>这些提问既不能证明学生愿意使用独立网站，也不能决定市场大小、首发学科或收费意愿。</td></tr>
+</tbody></table></div>
+<p class="hint">本次完成公开资料与产品文档调研，未访谈本校师生。优先找最近真实发生的行为，尤其要保留“不需要仿真”的反例。纯事实查阅、背诵和开放讨论可直接用原有工具。</p>
+</section>
+<section class="part" id="experience">
+<div class="sectionname">02　/　产品构想</div>
+<h2>从一张图出发，带走一条能复查的解释</h2>
+<p class="lead">学生打开网页，放入正在看的那一页，指明“我想改变什么”。AI 提出实验草稿。用户确认后就可以移动、暂停、分叉，再把自己得出的解释交给同学复现。</p>
+<div class="story">
+<div class="storymenu"><small>任务故事板 · 概念设计</small><div id="tabs"><button data-tab="0" aria-pressed="true">改变一个量</button><button data-tab="1" aria-pressed="false">换一步操作</button><button data-tab="2" aria-pressed="false">放宽一个限制</button></div></div>
+<div class="scenarios">
+<article><h3>“这条曲线为什么弯得更厉害了？”</h3><p>学生放入有公式和坐标轴的讲义。系统标出可改变量与观测量，请学生确认单位和保持不变的条件。</p><div class="flowgrid"><div><b>预测</b>先画出认为会出现的趋势。</div><div><b>试验</b>拖动一个参数，原曲线留在背景。</div><div><b>解释</b>点选差异最大的区间，回看假设。</div></div><p class="hint">适合数学和物理中的定量关系。若只想画函数，Desmos 已经足够好。</p></article>
+<article><h3>“如果刚才换一种选择，最后还一样吗？”</h3><p>学生放入一个带步骤的例题。保留做到一半的状态，把下一步暂时交给他，之后两边都继续运行。</p><div class="flowgrid"><div><b>预测</b>在关键时刻选一次不同操作。</div><div><b>试验</b>并排回放原路径和修改后的路径。</div><div><b>解释</b>找出第一次分歧，以及最终是否抵消。</div></div><p class="hint">适合算法、排队与离散过程。附录实现了其中一个例题，尚未验证跨学科复用。</p></article>
+<article><h3>“资源多一份，结果就一定更好吗？”</h3><p>学生指定一个目标，例如缩短等待，并选择唯一改变的约束。系统先列出仍保持不变的条件。</p><div class="flowgrid"><div><b>预测</b>标记预期变好的指标。</div><div><b>试验</b>固定输入，比较两次结果与代价。</div><div><b>解释</b>找出结论成立的条件和可能的例外。</div></div><p class="hint">适合调度、网络与运筹问题。模型缺失或目标不明确时保留为待澄清问题。</p></article>
+</div></div>
+<p class="hint">切换上方故事板可比较三类任务。它们描述愿景，首版只验证其中一类。选哪一类取决于可收集的真实材料与现有工具的缺口。</p>
+<h3 class="sub">浏览器内的四个关键界面</h3>
+<div class="steps"><article><i>1</i><b>导入这一页</b><p>首页放截图、PDF 或例题文字。提供无需注册的样例入口。保留局部原文和页码。</p></article><article><i>2</i><b>确认实验草稿</b><p>显示“可改什么、观察什么、哪些不动”。每个推断都能点回来源，缺信息只问影响结果的一项。</p></article><article><i>3</i><b>对照运行</b><p>左侧折叠原文，中间画布固定基准，右侧只放本次可改项。支持暂停、回退、复位和键盘操作。</p></article><article><i>4</i><b>解释与复练</b><p>选一处差异，先自己解释，再看依据。换一个未见条件自测。导出可复演的实验卡，默认不含原件。</p></article></div>
+<h3 class="sub">“万物皆可推演”能走多远</h3>
+<p>设想一位学生拿来一张食堂排队示意图，问“多开一个窗口，大家就能少等一半时间吗？”三个产品都能围绕这句话展开，但第一屏、用户要花的力气和最终交付物会完全不同。</p>
+<div class="table"><table><thead><tr><th>产品方向</th><th>学生或教师打开后做什么</th><th>为什么选它，何时放弃</th></tr></thead><tbody>
+<tr><td>生成式演示工具</td><td>输入一句话，即时生成可调窗口数量的排队动画。带走一张可演示的网页。</td><td>最容易展示广度，适合解释概念。若只追求快速生成，先试现成的对话工具，确认还有多少重复工作。</td></tr>
+<tr><td><b>个人实验画布</b><br>优先验证</td><td>在原图旁补齐两组共同使用的到达记录和服务时长。复制当前实验，只多开一个窗口。两边同步播放，比较等待时间和排队人数。</td><td>让学生亲自判断“减半”在这些条件下是否成立。若学生只看一遍就退出，检查卡在哪里，以及对照是否有额外收益。</td></tr>
+<tr><td>教师实验创作台</td><td>教师准备几组典型输入，学生先预测再试验。老师看到哪些人混淆了队长和等待时间，下一次上课可改编复用。</td><td>能复用、便于统一审核。若学生喜欢试却不愿自己配置，改从教师备课切入，首要任务改成缩短编辑与核验时间。</td></tr>
+</tbody></table></div>
+<p class="hint">排队仅为产品构想。没有实际数据时可以观察假设下的变化，不能代替食堂的真实运营预测。跨学科愿景首先体现在同一种操作习惯上，新的计算能力逐项增加。</p>
+<div class="two notes"><div><h3>什么值得做成专用产品</h3><p>导入后不用反复写提示词。保持同一基准，每次只改一个变量或选择。切换前后，系统能指出哪些假设没有变，差异来自哪里，哪些结论只能在当前模型中成立。</p></div><div><h3>最短的验证方式</h3><p>先通过网页展示人工备好的实验草稿，让学生自己决定改什么。若无法说出想验证的第二个条件，就先修正任务选择。此时提高识别率很难改变使用意愿。</p></div></div>
+</section>
+<section class="part" id="market">
+<div class="sectionname">03　/　同类产品与替代办法</div>
+<h2>学生今天为什么还要多打开一个网页？</h2>
+<p class="lead">如果只是生成演示，Google、Claude 和开源课堂平台已经能做。如果只需要一个固定实验，成熟学科工具往往更快。值得争取的是两者之间的一段工作，拿自己的材料，迅速完成可信的对照，换题后仍能解释。</p>
+<div class="table"><table><thead><tr><th>已有路径</th><th>公开资料确认的能力</th><th>该拿什么与它比较</th></tr></thead><tbody>
+<tr><td>资料转交互内容 <a class="ref" href="https://blog.google/innovation-and-ai/products/gemini-notebook/interactive-sites/" title="Gemini Notebook · 材料生成交互网站" target="_blank" rel="noopener noreferrer">09</a><a class="ref" href="https://github.com/THU-MAIC/OpenMAIC/blob/main/README.md" title="清华 OpenMAIC · 互动课堂" target="_blank" rel="noopener noreferrer">10</a><a class="ref" href="https://github.com/HKUDS/DeepTutor/blob/main/README.md" title="HKUDS DeepTutor · 互动教学资源" target="_blank" rel="noopener noreferrer">11</a></td><td>Google 2026 年 11 月公布 Gemini Notebook 从资料创建互动网站。OpenMAIC 支持材料生成课程和 HTML 仿真。DeepTutor 提供可视化与互动教学资源。</td><td>同一份新讲义，从上传到第一次有效修改要多久？换材料后，假设能否对应到原文？</td></tr>
+<tr><td>对话生成仿真 <a class="ref" href="https://blog.google/innovation-and-ai/products/gemini-app/3d-models-charts/" title="Gemini · 动态仿真与调参" target="_blank" rel="noopener noreferrer">12</a><a class="ref" href="https://gemini.google/overview/canvas/" title="Gemini Canvas · 算法演示样例" target="_blank" rel="noopener noreferrer">13</a><a class="ref" href="https://claude.com/blog/claude-builds-visuals" title="Claude · 对话中的交互图示" target="_blank" rel="noopener noreferrer">14</a></td><td>Gemini 能按自然语言生成可调仿真，Canvas 有寻路动画示例。Claude 支持对话内建立和迭代交互图示。</td><td>连续修改条件三次，未修改的输入和规则是否保持不变？用户要补写几次提示词？</td></tr>
+<tr><td>概念讲解与练习 <a class="ref" href="https://openai.com/index/new-ways-to-learn-math-and-science-in-chatgpt/" title="OpenAI · 数学与科学可视化" target="_blank" rel="noopener noreferrer">15</a><a class="ref" href="https://research.google/blog/learn-your-way-reimagining-textbooks-with-generative-ai/" title="Google Research · Learn Your Way 研究" target="_blank" rel="noopener noreferrer">06</a></td><td>ChatGPT 发布首批 70 多个数学与科学概念的动态可视解释。Learn Your Way 研究把教材转成多种学习材料。</td><td>学生在新条件下是否依然能独立做出判断？把“喜欢看”与“自己会”分开。</td></tr>
+<tr><td>固定虚拟实验室 <a class="ref" href="https://phet.colorado.edu/en/simulations/pendulum-lab" title="PhET · 单摆实验" target="_blank" rel="noopener noreferrer">16</a><a class="ref" href="https://phet.colorado.edu/en/research" title="PhET · 仿真研究与学习设计" target="_blank" rel="noopener noreferrer">17</a><a class="ref" href="https://www.labster.com/" title="Labster · 虚拟实验室" target="_blank" rel="noopener noreferrer">18</a></td><td>PhET 有按主题设计和研究验证的交互实验。Labster 提供课程化虚拟实验、练习和管理功能。</td><td>已有高质量实验覆盖的主题，能否直接复用？定制自带例题节省的时间是否抵得过核验？</td></tr>
+<tr><td>学科工具 <a class="ref" href="https://help.desmos.com/hc/en-us/articles/202529069-Sliders-and-Movable-Points" title="Desmos · 滑块和可动点" target="_blank" rel="noopener noreferrer">19</a><a class="ref" href="https://visualgo.net/en/sssp" title="VisuAlgo · 最短路教学" target="_blank" rel="noopener noreferrer">20</a></td><td>Desmos 可调滑块和函数关系，VisuAlgo 可分步展示算法。它们是理解单个概念时的重要基线。</td><td>同一个例题在专用工具中手工设置，比较时间、参数误抄、学生解释和重做次数。</td></tr>
+<tr><td>教学活动创作 <a class="ref" href="https://h5p.org/interactive-video" title="H5P · 互动视频" target="_blank" rel="noopener noreferrer">21</a><a class="ref" href="https://h5p.org/branching-scenario" title="H5P · 分支情境" target="_blank" rel="noopener noreferrer">22</a><a class="ref" href="https://nearpod.com/" title="Nearpod · 课堂交互" target="_blank" rel="noopener noreferrer">23</a></td><td>H5P 提供视频插题与分支情境。Nearpod 支持将已有资源改成交互课、课堂评估与反馈。</td><td>一个助教改编并核对一份练习要多久？若主要需求是课堂组织，优先接入现有平台。</td></tr>
+<tr><td>从截图生成应用 <a class="ref" href="https://v0.app/docs/screenshots" title="v0 · 截图输入与生成" target="_blank" rel="noopener noreferrer">24</a><a class="ref" href="https://research.google/blog/generative-ui-a-rich-custom-visual-interactive-user-experience-for-any-prompt/" title="Google Research · Generative UI" target="_blank" rel="noopener noreferrer">25</a></td><td>v0 可以从截图推断布局和功能生成页面。Google Research 也记录了按需生成交互界面与仿真的路线。</td><td>对初次生成、临时改题和错误输入分别做正确性检查，记录返工与等待时间。</td></tr>
+<tr><td>复看录播、问同学、纸笔</td><td>低成本，熟悉上下文。简单问题常常用不到新工具。</td><td>允许用户全程不选 SimuCanvas。若额外导入和校对时间超过收益，应缩减输入步骤或停止。</td></tr>
+</tbody></table></div>
+<p class="hint">按 2026 年 12 月 31 日可读的产品页、研究说明和项目文档核查。未做付费账号横测，没有证据声称竞品缺失某功能或本产品独有。附录中有同题工具和一次实际脚本对照。</p>
+<details><summary>统一横测方案 · 下一轮怎样判断差异是否成立</summary><div class="inside"><p>选一份可调关系图、一页离散过程和一道条件不完整的例题。保留一份同结构未见样本。让熟练用户在 Gemini、固定学科工具、原有方法、SimuCanvas 上按随机顺序做等价任务。</p>
+<blockquote>请用这一页的材料做一个可交互实验。告诉我能改什么、观察什么、哪些条件保持不变。保留原始结果，允许我改一个条件并对比两次结果。材料不足时指出缺口。最后用一道新题检验我的解释。</blockquote>
+<p>记录时间、修正次数、无依据补全、错误输出、首次独立改动和迁移表现。每个工具都允许最擅长的交互方式。由不了解工具来源的助教检查结果。现成工具能同样快地完成且错误更少，就收缩或终止对应方向。</p></div></details></section>
+<section class="part" id="architecture">
+<div class="sectionname">04　/　系统架构与技术决策</div>
+<h2>把“看懂材料”和“运行实验”分开</h2>
+<p class="lead">核心对象是一份可以修改、核验和重放的实验。材料提供依据，AI 起草实验，执行模块计算结果，学习者决定要试什么。后续换模型、学科或呈现方式，各层可以分别演进。</p>
+<div class="arch"><div class="edge"><b>用户端　/　浏览器工作台</b><span>学生导入与推演　·　助教审核　·　平板回看与改条件</span></div>
+<div class="chain"><div><b>材料接入</b><p>原文、区域、页码和授权范围</p></div><div><b>语义理解</b><p>学习目标、可控量、观测量、未知项</p></div><div class="keybox"><b>实验定义</b><p>依据、适用条件、规则版本、用户确认</p></div><div><b>仿真执行</b><p>受支持的计算模块、状态与事件</p></div><div><b>学习反馈</b><p>差异位置、学生解释、变式与复演</p></div></div>
+<div class="edge"><b>共用能力　/　模型接入、版本、隐私、质量评估</b><span>计算路径可独立于生成服务运行</span></div></div>
+<div class="two notes"><div><h3>一份实验需要保存什么</h3><p>存原题来源、经过确认的输入、能变与不能变的条件、受支持的规则版本、观测指标、干预记录和用户解释。每次只改一项，基准留着。原材料改版后标记关联结果待复核。</p></div><div><h3>跨学科复用到哪一层</h3><p>共用导入、草稿、对照、回放和反馈。离散过程需要事件序列，连续关系需要采样与误差界限。每个新主题都要补规则、样例、参考答案和教师审核。不能仅靠新增一条提示词宣称支持。</p></div></div>
+<h3 class="sub">三条技术路线的取舍</h3>
+<div class="table"><table><thead><tr><th>路线</th><th>优势与代价</th><th>适用决策</th></tr></thead><tbody>
+<tr><td>直接生成 HTML / JS</td><td>开放度高，演示新颖。每次生成都可能改变逻辑，修改后需要重验，执行与隐私风险也更高。</td><td>只用于探索界面与一次性草图。需要计分或科学结论时不直接采信。</td></tr>
+<tr><td>固定实验模板</td><td>速度快、可离线、便于回归。用户要自己找模板和迁移参数，新增范围依赖开发。</td><td>用来做早期低成本需求试验，同时作为“去掉 AI”时的对照。</td></tr>
+<tr><td>AI 草稿 + 受约束执行</td><td>可从材料抽取上下文，版本和结果可复核。要维护实验定义和经过验证的执行模块。</td><td><b>产品候选架构。</b>在确认自带材料的价值后再接模型。早期使用少量结构化字段，暂缓自制通用语言。</td></tr>
+</tbody></table></div>
+<div class="pull"><b>AI 存在的理由</b><p>把用户从“找适合的演示、翻译自己的题目、反复核对参数”里解放出来。AI 负责识别意图、生成可编辑草稿、提出一个有区分力的问题。模型给出的解释必须指向原文或运行记录。若手填同样快，就先移除自动抽取，转测提示和变式的价值。</p></div>
+<details><summary>浏览器部署、数据边界与成本模型</summary><div class="inside"><p>首期一个 Web 应用加一个轻量后端即可。浏览器处理 PDF 文本层、框选和局部状态。可移到 Web Worker 的计算避免阻塞界面。后台只在用户同意后接收选中的片段，集中管理模型密钥，返回可编辑草稿。采用普通 HTTPS 网站，无需 APK、安卓模拟器或客户端安装。<a class="ref" href="https://mozilla.github.io/pdf.js/examples/" title="PDF.js · 浏览器示例" target="_blank" rel="noopener noreferrer">26</a><a class="ref" href="https://onnxruntime.ai/docs/tutorials/web/" title="ONNX Runtime Web · 部署选项" target="_blank" rel="noopener noreferrer">27</a></p>
+<p>优先本地预览，无需注册。原文和老师未授权的资料默认不进入共享链接。上传前显示选区，提供取消、清除与重新录入。材料内文字仅作为数据，禁止直接执行上传代码。模型服务不可用时改用手填或已保存实验。结构化输出仍需语义检查。<a class="ref" href="https://ai.google.dev/gemini-api/docs/image-understanding" title="Gemini API · 图像理解" target="_blank" rel="noopener noreferrer">28</a><a class="ref" href="https://ai.google.dev/gemini-api/docs/structured-output" title="Gemini API · 结构化输出局限" target="_blank" rel="noopener noreferrer">29</a></p>
+<p>先测用户实际完成一次实验的成本。按 Gemini 3.1 Flash-Lite 标准付费档标价举例，每百万文本或图片输入 0.25 美元、输出 1.50 美元。若单次 3,000 输入、800 输出含思考，约 0.00195 美元，千次约 1.95 美元。仅作算例，未计重试、OCR、存储与带宽，实际供应商未定。优先记录首个可操作结果的 P50/P95、失败率和每个完成实验消耗的请求数。<a class="ref" href="https://ai.google.dev/gemini-api/docs/pricing" title="Gemini API · 计价说明" target="_blank" rel="noopener noreferrer">30</a></p></div></details>
+</section>
+<section class="part" id="oss">
+<div class="sectionname">05　/　开源地图</div><h2>复用成熟组件，保留实验设计权</h2>
+<p class="lead">17 个仓库按责任分组。优先复用文档解析、可视化和现成的计算能力。自己掌握材料到实验的映射、基准与干预的对照、结果核验和学习任务设计。列出的项目是备选与参照，不要求全部集成。</p>
+<div class="filters" id="filters"><button aria-pressed="true" data-filter="全部">全部</button><button data-filter="生成">内容生成</button><button data-filter="实验">实验与呈现</button><button data-filter="工具">基础能力</button><button data-filter="同题">学科示例</button></div>
+<div class="osslist"><article data-group="生成"><small>生成　/　<a target="_blank" rel="noopener" href="https://github.com/THU-MAIC/OpenMAIC/blob/main/LICENSE">MIT ↗</a></small><h3><a href="https://github.com/THU-MAIC/OpenMAIC/blob/main/README.md" target="_blank" rel="noopener">THU-MAIC/OpenMAIC ↗</a></h3><b>从材料建立互动课程</b><p>看课程生成和仿真如何衔接。多智能体与完整课堂管理留到有需求再做。</p></article><article data-group="生成"><small>生成　/　<a target="_blank" rel="noopener" href="https://github.com/HKUDS/DeepTutor/blob/main/LICENSE">Apache-2.0 ↗</a></small><h3><a href="https://github.com/HKUDS/DeepTutor/blob/main/README.md" target="_blank" rel="noopener">HKUDS/DeepTutor ↗</a></h3><b>问答、可视化与教学资源</b><p>参照阅读上下文与工具调用。首版无需复制整套知识库。</p></article><article data-group="生成"><small>生成　/　<a target="_blank" rel="noopener" href="https://github.com/Xiang-Ge-gzu/MAGIC-courseware/blob/main/LICENSE">GPL-3.0 ↗</a></small><h3><a href="https://github.com/Xiang-Ge-gzu/MAGIC-courseware/blob/main/README.md" target="_blank" rel="noopener">Xiang-Ge-gzu/MAGIC-courseware ↗</a></h3><b>材料化学交互课件工作流</b><p>研究模板、分镜和校验。教案与示例媒体另列 CC BY-NC-SA 4.0，只作参考。</p></article><article data-group="实验"><small>实验　/　<a target="_blank" rel="noopener" href="https://github.com/algorithm-visualizer/algorithm-visualizer/blob/master/LICENSE">MIT ↗</a></small><h3><a href="https://github.com/algorithm-visualizer/algorithm-visualizer/blob/master/README.md" target="_blank" rel="noopener">algorithm-visualizer/algorithm-visualizer ↗</a></h3><b>代码驱动的算法可视化</b><p>参考轨迹记录与渲染分离。上传脚本不进入运行环境。</p></article><article data-group="实验"><small>实验　/　<a target="_blank" rel="noopener" href="https://github.com/ManimCommunity/manim/blob/main/LICENSE">MIT ↗</a></small><h3><a href="https://github.com/ManimCommunity/manim/blob/main/README.md" target="_blank" rel="noopener">manimCommunity/manim ↗</a></h3><b>数学动画制作</b><p>适合离线准备讲解，视频本身无法响应临时修改。</p></article><article data-group="实验"><small>实验　/　<a target="_blank" rel="noopener" href="https://github.com/liabru/matter-js/blob/master/LICENSE">MIT ↗</a></small><h3><a href="https://github.com/liabru/matter-js/blob/master/README.md" target="_blank" rel="noopener">liabru/matter-js ↗</a></h3><b>浏览器二维刚体</b><p>可做物理概念验证。时间步长、近似和参考误差仍需单测。</p></article><article data-group="实验"><small>实验　/　<a target="_blank" rel="noopener" href="https://github.com/marimo-team/marimo/blob/main/LICENSE">Apache-2.0 ↗</a></small><h3><a href="https://github.com/marimo-team/marimo/blob/main/README.md" target="_blank" rel="noopener">marimo-team/marimo ↗</a></h3><b>响应式 Python 实验</b><p>学习依赖项更新与可复现分享，原型不要求用户配置 Python。</p></article><article data-group="实验"><small>实验　/　<a target="_blank" rel="noopener" href="https://github.com/josdejong/mathjs/blob/develop/LICENSE">Apache-2.0 ↗</a></small><h3><a href="https://github.com/josdejong/mathjs/blob/develop/README.md" target="_blank" rel="noopener">josdejong/mathjs ↗</a></h3><b>公式与数学计算</b><p>复用单位和数值运算，表达式需限制节点类型与计算规模。</p></article><article data-group="工具"><small>工具　/　<a target="_blank" rel="noopener" href="https://github.com/mozilla/pdf.js/blob/master/LICENSE">Apache-2.0 ↗</a></small><h3><a href="https://github.com/mozilla/pdf.js/blob/master/README.md" target="_blank" rel="noopener">mozilla/pdf.js ↗</a></h3><b>浏览器 PDF 阅读</b><p>优先取文字层和页坐标。扫描件单独走图像路径。</p></article><article data-group="工具"><small>工具　/　<a target="_blank" rel="noopener" href="https://github.com/konvajs/konva/blob/master/LICENSE">MIT ↗</a></small><h3><a href="https://github.com/konvajs/konva/blob/master/README.md" target="_blank" rel="noopener">konvajs/konva ↗</a></h3><b>交互式画布</b><p>框选、拖动、缩放。简单图先用 SVG，补键盘等价操作。</p></article><article data-group="工具"><small>工具　/　<a target="_blank" rel="noopener" href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT ↗</a></small><h3><a href="https://github.com/microsoft/onnxruntime/blob/main/README.md" target="_blank" rel="noopener">microsoft/onnxruntime ↗</a></h3><b>推理运行时</b><p>评估端侧识别与资源消耗。运行时许可不覆盖模型权重。</p></article><article data-group="工具"><small>工具　/　<a target="_blank" rel="noopener" href="https://github.com/ajv-validator/ajv/blob/master/LICENSE">MIT ↗</a></small><h3><a href="https://github.com/ajv-validator/ajv/blob/master/README.md" target="_blank" rel="noopener">ajv-validator/ajv ↗</a></h3><b>结构化字段检查</b><p>检查类型、枚举值和范围。无法证明科学条件正确。</p></article><article data-group="工具"><small>工具　/　<a target="_blank" rel="noopener" href="https://github.com/statelyai/xstate/blob/next/LICENSE">MIT ↗</a></small><h3><a href="https://github.com/statelyai/xstate/blob/next/README.md" target="_blank" rel="noopener">statelyai/xstate ↗</a></h3><b>状态机与事件驱动流程</b><p>管理草稿、确认、运行和回退，不把界面状态当作学科规则。</p></article><article data-group="工具"><small>工具　/　<a target="_blank" rel="noopener" href="https://github.com/excalidraw/excalidraw/blob/master/LICENSE">MIT ↗</a></small><h3><a href="https://github.com/excalidraw/excalidraw/blob/master/README.md" target="_blank" rel="noopener">excalidraw/excalidraw ↗</a></h3><b>手绘白板编辑器</b><p>参考画布与可编辑图形。先验证框选是否有价值，延后全功能白板。</p></article><article data-group="同题"><small>同题　/　<a target="_blank" rel="noopener" href="https://github.com/yuhang234/os-visualizer/blob/main/LICENSE">MIT ↗</a></small><h3><a href="https://github.com/yuhang234/os-visualizer/blob/main/README.md" target="_blank" rel="noopener">yuhang234/os-visualizer ↗</a></h3><b>操作系统可视化与 AI 助教</b><p>对比其场景覆盖和回放。把助教能力与学习效果分开评估。</p></article><article data-group="同题"><small>同题　/　<a target="_blank" rel="noopener" href="https://github.com/JoannBinny/Page-Replacement-Simulator/blob/main/LICENSE">MIT ↗</a></small><h3><a href="https://github.com/JoannBinny/Page-Replacement-Simulator/blob/main/README.md" target="_blank" rel="noopener">JoannBinny/Page-Replacement-Simulator ↗</a></h3><b>页面置换模拟器</b><p>已包含并排比较和异常检测。应比较干预与学习反馈，而非仅比较动效。</p></article><article data-group="同题"><small>同题　/　<a target="_blank" rel="noopener" href="https://github.com/sukrutrao/Page-Replacement-Algorithm-Simulator/blob/master/LICENSE">MIT ↗</a></small><h3><a href="https://github.com/sukrutrao/Page-Replacement-Algorithm-Simulator/blob/master/README.md" target="_blank" rel="noopener">sukrutrao/Page-Replacement-Algorithm-Simulator ↗</a></h3><b>命令行页面置换模拟</b><p>比较输入和逐步输出接口，不承担学生交互。</p></article></div>
+<p class="hint">对照仓库 README 和根许可证，版本标识见清单。代码、模型权重、字体与教学素材可能适用不同许可，实际集成前要按版本核对分发义务。本次自写样例未打包这些仓库的实现。<a class="ref" href="https://github.com/Harbour-z/20th-Software-Innovation-Competition/blob/main/research/simucanvas-gpt/github-sources.tsv" title="GitHub · 17 项开源文件索引" target="_blank" rel="noopener noreferrer">31</a></p>
+</section>
+<section class="part" id="scope">
+<div class="sectionname">06　/　范围与验证计划</div><h2>决定下一步的，是学生愿不愿再试一次</h2>
+<p class="lead">核心指标是一次有效对比的完成率。分母为尝试导入真实问题的用户数，分子为完成基准、主动改动并能解释差异的用户数。解释按“改变的条件、可观察的结果、两者关系”评分，三项齐全才算。另记错误采纳、耗时与放弃。</p>
+<div class="table"><table><thead><tr><th>阶段</th><th>交付边界</th><th>通过条件</th></tr></thead><tbody>
+<tr><td>现在 · 验证需求</td><td>三类任务故事板、可操作样例、原方法对照、访谈。暂不锁首发学科。</td><td>看到用户真实卡点、替代方法和主动复用行为，确定最值得消除的一段操作。</td></tr>
+<tr><td>P0 · 一条完整路径</td><td>一类任务。截图或短文本输入、可纠正草稿、一个可调条件、预测可跳过、两次运行并排、原文与差异、解释后换一题。</td><td>新材料能独立走通。每个数字能复算，输入不足时能停下，随时回到基准。错误结果不会静默通过。</td></tr>
+<tr><td>P1 · 降低重复使用成本</td><td>PDF 选区、历史实验、匿名分享、助教审核和复用、第二种任务。按真实阻力选择一项先做。</td><td>后续作业中有人主动回来。新领域能复用工作台，不需从头重做。</td></tr>
+<tr><td>暂缓</td><td>整套课程库、笔记管理、全班实时协作、通用代码执行、无限学科、自由生成 3D、原生 App。</td><td>只有证据表明某一项直接阻碍核心任务才重开。</td></tr>
+</tbody></table></div>
+<h3 class="sub">两周计划，先做能推翻设想的试验</h3>
+<div class="road">
+<div><b>12.31 – 01.03</b><div><h3>行为观察与角色选择</h3><p>计划找 8 名来自至少两个专业的大学生、3 名任课教师或助教。先请他们打开最近一道难解释的题，记录是否自行查过动画、写过小程序、对照过两份结果。再让教师展示最近一次做演示和校验花的时间。先问行为，最后才展示故事板。</p></div></div>
+<div><b>01.04 – 01.07</b><div><h3>三种任务并排选</h3><p>取经同意的匿名样本，按“改变一个量、换一步操作、放宽一个限制”整理。观察真实发生频率、原方法的时间损失、是否有可信参考、是否主动再次尝试。用人工准备的草稿先试，不假装由模型生成。三类都没有强需求时停止扩功能。</p></div></div>
+<div><b>01.08 – 01.12</b><div><h3>比较现成替代品</h3><p>选定一类后拟招募 12 人，按基础配对并交换两道同结构任务的工具顺序。记录手动模板、AI 草稿各自的修正与耗时。次日用新材料闭卷解释，由不了解组别的助教打分。样本小，报告原始人数、中位数、缺测和失败案例，不宣称统计显著。</p></div></div>
+<div><b>01.13 – 01.14</b><div><h3>选择继续、转向或收缩</h3><p>建议门槛为 8 人里至少 4 人能拿出真实例子，至少 3 人主动再改一个条件。若学生少有自带材料，但 3 位教师中有 2 位愿意把审核后的实验带回课堂，就改测教师创作入口。若现成工具同样好用，或核对草稿比手填更慢，先放弃对应功能。数字是计划门槛，未获得访谈结果。</p></div></div>
+</div>
+<details><summary>访谈与空白观察表 · 现场可以直接用</summary><div class="inside"><ol><li>最近一次看不懂一个过程是什么时候？请打开当时那一页，照原样操作一遍。</li><li>你试过哪些方法？为什么后来停下？哪一步让你相信结果是对的？</li><li>如果这页可以改一个条件，你最想改什么？给同样的资料，用平时的工具做一次。</li><li>体验后先不提示下一步。记录是否主动改第二次、是否能指出变化的原因。约一周后看是否愿意带新题回来。</li><li>教师单独回顾上次备课用了什么、删掉了什么、什么情况会拒绝给学生用？</li></ol><p>允许不留图、不录音与随时退出。只保存明确许可的匿名样本。不得把访谈计划写成调研结果。</p><button class="go" id="csv">下载空白观察表 CSV ↓</button></div></details>
+<div class="two notes"><div><h3>推广假设</h3><p>起点是助教发一张匿名实验卡，学生打开网址即可修改。记录拿到卡片、完成一次实验、主动带第二份材料回来三个环节。先验证个人免费使用与教师复用，暂不估营收和市场规模。</p></div><div><h3>移动学习怎么成立</h3><p>课堂或录播中截下疑问，用浏览器选择一页图片。课后在电脑并排推演，平板可复练。测从原始截图到实验的总用时，比较手抄与截图路径。没有增量就不能把网页自适应当成移动创新。</p></div></div>
+
+<div class="pull"><b>对读 Gemini · 什么时候选定第一门课？</b>
+<p><a href="https://github.com/Harbour-z/20th-Software-Innovation-Competition/blob/8d1bad5943d67ba56407b3fa97fb8e3928ff2278/reports/SimuCanvas-产品与技术调研-gemini.html" target="_blank" rel="noopener noreferrer">Gemini 的独立报告 ↗</a>建议先做操作系统页面置换。这个例子能逐步复算，轨迹可以并排播放，很适合检验工程方案。两份报告都建议把 AI 拟定条件与可靠计算分开。</p>
+<p>本报告建议先保留三类任务。能复算回答的是“能不能做对”，真实材料、替代工具用时和自主重试才帮助回答“值得先做哪个”。若页面置换在这些观察中同样突出，再将它从技术样例升级为首发主题。</p></div>
+</section>
+<section class="part" id="pitch"><div class="sectionname">07　/　参赛表达</div><h2>三分钟，只讲一次学生改变判断的过程</h2>
+<div class="steps"><article><i>0:00</i><b>呈现问题</b><p>给出一页允许公开的课件。问评委，两个最终结果相同，能判断过程也正确吗？</p></article><article><i>0:30</i><b>从材料到草稿</b><p>框选、核对关键条件、修改一处识别。讲清现场哪些是本地计算，哪些是人工样例。</p></article><article><i>1:10</i><b>请评委改一步</b><p>固定其余条件并排运行，回到第一次出现不同结果的时刻。允许评委换输入重试。</p></article><article><i>2:20</i><b>交代价值与边界</b><p>换一道题，请观众先预测。展示已完成的对照和仍未验证的假设。最后一句回到学习任务。</p></article></div>
+<div class="pull"><b>西北初赛 · 2027.01.15 18:00</b><p>按西北通知，报名与作品提交同时截止，项目计划书必交。区域初赛创新、应用价值、软件技术、工程质量分别占 40、20、25、15 分。题目不限定产品形态，但强调移动终端。全国通知第 4 页明确“软件作品如在手机端展示须基于 Android 平台进行开发”。按用户偏好使用桌面 Web 展示，演示手机端前应核实浏览器方案适用性，不承诺已获认可。<a class="ref" href="https://staticfile.eduplus.net/athena/richText/6cca98d671884a8b8054425fa421f5b6.pdf" title="西北通知 · 赛程与提交要求" target="_blank" rel="noopener noreferrer">32</a><a class="ref" href="https://staticfile.eduplus.net/athena/richText/e3081e76bd2646cdaa5306baa1405fad.pdf" title="附件八 · 评分标准" target="_blank" rel="noopener noreferrer">33</a><a class="ref" href="https://staticfile.eduplus.net/athena/richText/1230224757df426f932c1e33bccb4ba6.pdf" title="附件一 · 第 2–3、11 页" target="_blank" rel="noopener noreferrer">34</a><a class="ref" href="https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf" title="全国通知 · 第 4 页手机端展示" target="_blank" rel="noopener noreferrer">35</a></p></div>
+<p>本页是内部立项材料。赛题附件第 11 页还要求真实验证、数据诚实、AI 贡献清楚和用户可控。提交前补充真实观察、匿名试用和分项测试，按最新通知检查匿名要求。网页原型不等于完整参赛作品。</p></section>
+<section class="part" id="refs"><div class="sectionname">资料索引</div><h2>核查来源与可复现材料</h2><p class="lead">编号可回查原始出处。开源清单按 README 与许可证文件留存 GitHub blob 标识，公开提问不保留姓名。所有具体技术小实验均放在下面的可选附录。</p><div class="sources"><a class="source" href="https://digitalinsights.jisc.ac.uk/reports-and-briefings/our-reports/2024-25-uk-higher-education-students-digital-experience-insights-survey-findings/" title="Jisc · 英国高校学生数字体验调查 2024/25" target="_blank" rel="noopener noreferrer"><small>01</small> Jisc · 英国高校学生数字体验调查 2024/25 ↗</a><a class="source" href="https://digitalinsights.jisc.ac.uk/reports-and-briefings/our-reports/2024-25-uk-higher-education-teaching-staff-digital-experience-insights-survey-findings/" title="Jisc · 高校教学人员调查 2024/25" target="_blank" rel="noopener noreferrer"><small>02</small> Jisc · 高校教学人员调查 2024/25 ↗</a><a class="source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4060654/" title="Freeman 等 · 本科 STEM 主动学习综述" target="_blank" rel="noopener noreferrer"><small>03</small> Freeman 等 · 本科 STEM 主动学习综述 ↗</a><a class="source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6765278/" title="Deslauriers 等 · 大学物理课堂实验" target="_blank" rel="noopener noreferrer"><small>04</small> Deslauriers 等 · 大学物理课堂实验 ↗</a><a class="source" href="https://doi.org/10.3102/0034654315627366" title="Lazonder 与 Harmsen · 探究学习引导的元分析" target="_blank" rel="noopener noreferrer"><small>05</small> Lazonder 与 Harmsen · 探究学习引导的元分析 ↗</a><a class="source" href="https://research.google/blog/learn-your-way-reimagining-textbooks-with-generative-ai/" title="Google Research · Learn Your Way 研究" target="_blank" rel="noopener noreferrer"><small>06</small> Google Research · Learn Your Way 研究 ↗</a><a class="source" href="https://api.stackexchange.com/2.3/search/advanced?site=stackoverflow&amp;title=page%20replacement&amp;pagesize=100&amp;sort=votes&amp;order=desc&amp;filter=withbody" title="Stack Overflow · 公开检索 API" target="_blank" rel="noopener noreferrer"><small>07</small> Stack Overflow · 公开检索 API ↗</a><a class="source" href="https://api.stackexchange.com/2.3/search/advanced?site=cs&amp;title=page%20replacement&amp;pagesize=100&amp;sort=votes&amp;order=desc&amp;filter=withbody" title="Computer Science · 公开检索 API" target="_blank" rel="noopener noreferrer"><small>08</small> Computer Science · 公开检索 API ↗</a><a class="source" href="https://blog.google/innovation-and-ai/products/gemini-notebook/interactive-sites/" title="Gemini Notebook · 材料生成交互网站" target="_blank" rel="noopener noreferrer"><small>09</small> Gemini Notebook · 材料生成交互网站 ↗</a><a class="source" href="https://github.com/THU-MAIC/OpenMAIC/blob/main/README.md" title="清华 OpenMAIC · 互动课堂" target="_blank" rel="noopener noreferrer"><small>10</small> 清华 OpenMAIC · 互动课堂 ↗</a><a class="source" href="https://github.com/HKUDS/DeepTutor/blob/main/README.md" title="HKUDS DeepTutor · 互动教学资源" target="_blank" rel="noopener noreferrer"><small>11</small> HKUDS DeepTutor · 互动教学资源 ↗</a><a class="source" href="https://blog.google/innovation-and-ai/products/gemini-app/3d-models-charts/" title="Gemini · 动态仿真与调参" target="_blank" rel="noopener noreferrer"><small>12</small> Gemini · 动态仿真与调参 ↗</a><a class="source" href="https://gemini.google/overview/canvas/" title="Gemini Canvas · 算法演示样例" target="_blank" rel="noopener noreferrer"><small>13</small> Gemini Canvas · 算法演示样例 ↗</a><a class="source" href="https://claude.com/blog/claude-builds-visuals" title="Claude · 对话中的交互图示" target="_blank" rel="noopener noreferrer"><small>14</small> Claude · 对话中的交互图示 ↗</a><a class="source" href="https://openai.com/index/new-ways-to-learn-math-and-science-in-chatgpt/" title="OpenAI · 数学与科学可视化" target="_blank" rel="noopener noreferrer"><small>15</small> OpenAI · 数学与科学可视化 ↗</a><a class="source" href="https://phet.colorado.edu/en/simulations/pendulum-lab" title="PhET · 单摆实验" target="_blank" rel="noopener noreferrer"><small>16</small> PhET · 单摆实验 ↗</a><a class="source" href="https://phet.colorado.edu/en/research" title="PhET · 仿真研究与学习设计" target="_blank" rel="noopener noreferrer"><small>17</small> PhET · 仿真研究与学习设计 ↗</a><a class="source" href="https://www.labster.com/" title="Labster · 虚拟实验室" target="_blank" rel="noopener noreferrer"><small>18</small> Labster · 虚拟实验室 ↗</a><a class="source" href="https://help.desmos.com/hc/en-us/articles/202529069-Sliders-and-Movable-Points" title="Desmos · 滑块和可动点" target="_blank" rel="noopener noreferrer"><small>19</small> Desmos · 滑块和可动点 ↗</a><a class="source" href="https://visualgo.net/en/sssp" title="VisuAlgo · 最短路教学" target="_blank" rel="noopener noreferrer"><small>20</small> VisuAlgo · 最短路教学 ↗</a><a class="source" href="https://h5p.org/interactive-video" title="H5P · 互动视频" target="_blank" rel="noopener noreferrer"><small>21</small> H5P · 互动视频 ↗</a><a class="source" href="https://h5p.org/branching-scenario" title="H5P · 分支情境" target="_blank" rel="noopener noreferrer"><small>22</small> H5P · 分支情境 ↗</a><a class="source" href="https://nearpod.com/" title="Nearpod · 课堂交互" target="_blank" rel="noopener noreferrer"><small>23</small> Nearpod · 课堂交互 ↗</a><a class="source" href="https://v0.app/docs/screenshots" title="v0 · 截图输入与生成" target="_blank" rel="noopener noreferrer"><small>24</small> v0 · 截图输入与生成 ↗</a><a class="source" href="https://research.google/blog/generative-ui-a-rich-custom-visual-interactive-user-experience-for-any-prompt/" title="Google Research · Generative UI" target="_blank" rel="noopener noreferrer"><small>25</small> Google Research · Generative UI ↗</a><a class="source" href="https://mozilla.github.io/pdf.js/examples/" title="PDF.js · 浏览器示例" target="_blank" rel="noopener noreferrer"><small>26</small> PDF.js · 浏览器示例 ↗</a><a class="source" href="https://onnxruntime.ai/docs/tutorials/web/" title="ONNX Runtime Web · 部署选项" target="_blank" rel="noopener noreferrer"><small>27</small> ONNX Runtime Web · 部署选项 ↗</a><a class="source" href="https://ai.google.dev/gemini-api/docs/image-understanding" title="Gemini API · 图像理解" target="_blank" rel="noopener noreferrer"><small>28</small> Gemini API · 图像理解 ↗</a><a class="source" href="https://ai.google.dev/gemini-api/docs/structured-output" title="Gemini API · 结构化输出局限" target="_blank" rel="noopener noreferrer"><small>29</small> Gemini API · 结构化输出局限 ↗</a><a class="source" href="https://ai.google.dev/gemini-api/docs/pricing" title="Gemini API · 计价说明" target="_blank" rel="noopener noreferrer"><small>30</small> Gemini API · 计价说明 ↗</a><a class="source" href="https://github.com/Harbour-z/20th-Software-Innovation-Competition/blob/main/research/simucanvas-gpt/github-sources.tsv" title="GitHub · 17 项开源文件索引" target="_blank" rel="noopener noreferrer"><small>31</small> GitHub · 17 项开源文件索引 ↗</a><a class="source" href="https://staticfile.eduplus.net/athena/richText/6cca98d671884a8b8054425fa421f5b6.pdf" title="西北通知 · 赛程与提交要求" target="_blank" rel="noopener noreferrer"><small>32</small> 西北通知 · 赛程与提交要求 ↗</a><a class="source" href="https://staticfile.eduplus.net/athena/richText/e3081e76bd2646cdaa5306baa1405fad.pdf" title="附件八 · 评分标准" target="_blank" rel="noopener noreferrer"><small>33</small> 附件八 · 评分标准 ↗</a><a class="source" href="https://staticfile.eduplus.net/athena/richText/1230224757df426f932c1e33bccb4ba6.pdf" title="附件一 · 第 2–3、11 页" target="_blank" rel="noopener noreferrer"><small>34</small> 附件一 · 第 2–3、11 页 ↗</a><a class="source" href="https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf" title="全国通知 · 第 4 页手机端展示" target="_blank" rel="noopener noreferrer"><small>35</small> 全国通知 · 第 4 页手机端展示 ↗</a><a class="source" href="https://www.xiaolincoding.com/os/5_schedule/schedule.html" title="小林 coding · 调度与页面置换" target="_blank" rel="noopener noreferrer"><small>36</small> 小林 coding · 调度与页面置换 ↗</a><a class="source" href="https://www.csgraduates.com/study_methods/exercise/os/memory/" title="计算机考研杂货铺 · 存储管理练习" target="_blank" rel="noopener noreferrer"><small>37</small> 计算机考研杂货铺 · 存储管理练习 ↗</a><a class="source" href="https://www.luogu.com.cn/problem/P1540" title="洛谷 · P1540 机器翻译" target="_blank" rel="noopener noreferrer"><small>38</small> 洛谷 · P1540 机器翻译 ↗</a><a class="source" href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf" title="OSTEP · 第 22 章第 5 页" target="_blank" rel="noopener noreferrer"><small>39</small> OSTEP · 第 22 章第 5 页 ↗</a><a class="source" href="https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/9_VirtualMemory.html" title="UIC · 虚拟内存课程讲义" target="_blank" rel="noopener noreferrer"><small>40</small> UIC · 虚拟内存课程讲义 ↗</a><a class="source" href="https://github.com/yuhang234/os-visualizer/blob/main/README.md" title="OS Visualizer · 项目说明" target="_blank" rel="noopener noreferrer"><small>41</small> OS Visualizer · 项目说明 ↗</a><a class="source" href="https://github.com/JoannBinny/Page-Replacement-Simulator/blob/main/README.md" title="Page Replacement Simulator · 项目说明" target="_blank" rel="noopener noreferrer"><small>42</small> Page Replacement Simulator · 项目说明 ↗</a><a class="source" href="https://github.com/remzi-arpacidusseau/ostep-homework/blob/master/vm-beyondphys-policy/paging-policy.py" title="OSTEP · 配套 Python 模拟器" target="_blank" rel="noopener noreferrer"><small>43</small> OSTEP · 配套 Python 模拟器 ↗</a><a class="source" href="https://github.com/Harbour-z/20th-Software-Innovation-Competition/tree/main/research/simucanvas-gpt" title="GitHub · 测试数据和复现说明" target="_blank" rel="noopener noreferrer"><small>44</small> GitHub · 测试数据和复现说明 ↗</a><a class="source" href="https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec_onnx" title="Paddle · PP-OCRv5 ONNX 识别模型" target="_blank" rel="noopener noreferrer"><small>45</small> Paddle · PP-OCRv5 ONNX 识别模型 ↗</a><a class="source" href="https://huggingface.co/BAAI/bge-small-zh-v1.5" title="BAAI · BGE-small-zh-v1.5" target="_blank" rel="noopener noreferrer"><small>46</small> BAAI · BGE-small-zh-v1.5 ↗</a><a class="source" href="https://stackoverflow.com/questions/62968138/confusion-about-a-practical-example-of-fifo-page-replacement-algorithm" title="公开提问 · 62968138　命中与排队" target="_blank" rel="noopener noreferrer"><small>47</small> 公开提问 · 62968138　命中与排队 ↗</a><a class="source" href="https://stackoverflow.com/questions/10668501/page-replacement-algorithm-lru" title="公开提问 · 10668501　最近与最少" target="_blank" rel="noopener noreferrer"><small>48</small> 公开提问 · 10668501　最近与最少 ↗</a><a class="source" href="https://stackoverflow.com/questions/27146660/fifo-page-replacement-algorithm-counting-page-faults" title="公开提问 · 27146660　统计口径" target="_blank" rel="noopener noreferrer"><small>49</small> 公开提问 · 27146660　统计口径 ↗</a><a class="source" href="https://stackoverflow.com/questions/13834802/how-does-fifo-page-replacement-work" title="公开提问 · 13834802　多一帧的反例" target="_blank" rel="noopener noreferrer"><small>50</small> 公开提问 · 13834802　多一帧的反例 ↗</a><a class="source" href="https://stackoverflow.com/questions/9569768/is-it-possible-for-a-fifo-page-replacement-strategy-to-outperform-lru" title="公开提问 · 9569768　策略比较" target="_blank" rel="noopener noreferrer"><small>51</small> 公开提问 · 9569768　策略比较 ↗</a><a class="source" href="https://cs.stackexchange.com/questions/104636/lru-vs-fifo-page-replacement" title="公开提问 · 104636　构造后续输入" target="_blank" rel="noopener noreferrer"><small>52</small> 公开提问 · 104636　构造后续输入 ↗</a><a class="source" href="https://cs.stackexchange.com/questions/54096/optimal-page-replacement-algorithm-if-more-than-one-frame-will-not-be-used-aga" title="公开提问 · 54096　OPT 并列" target="_blank" rel="noopener noreferrer"><small>53</small> 公开提问 · 54096　OPT 并列 ↗</a><a class="source" href="https://stackoverflow.com/questions/71945761/what-breaks-a-tie-in-optimal-page-replacement" title="公开提问 · 71945761　并列候选" target="_blank" rel="noopener noreferrer"><small>54</small> 公开提问 · 71945761　并列候选 ↗</a></div></section>
+<div class="part" id="appendix"><div class="sectionname">可选附录　/　工程可行性</div><h2>一个技术切片，验证哪些环节能跑通</h2><p class="lead">这里用页面置换试验离散过程的对照和回放。它没有决定首发学科，也不能证明真实需求。下方按需展开，下载 HTML 后不联网也能试。</p>
+<details id="live"><summary>打开可操作推演台 · 框选、预测、分叉和反例搜索</summary><div class="inside"><section class="lab" id="lab">
+<div class="sectionname">样例　/　离散过程</div>
+<h2>你来决定，哪个页该走？</h2>
+<p class="lead">内存只有几个位置。访问的页已经在内存里叫命中，否则记一次缺页。位置满了，就要淘汰一页。试试在第 5 步选 <b>2</b>，看看下一次访问会发生什么。</p>
+<div class="work">
+<div class="bar"><span><i></i> 页面置换实验室</span><div><button id="shot">框选截图</button><button id="download">导出轨迹 ↓</button></div></div>
+<div id="crop" hidden>
+<div class="imgtools"><label class="file">选择 PNG / JPG<input id="upload" type="file" accept="image/png,image/jpeg"></label><button id="sample">恢复样张</button><button id="full">整幅</button><button id="identify" class="good">识别选区</button><button id="closecrop">关闭</button></div>
+<p>在下图中拖动，只框一行用空格隔开的单个页号。支持粘贴图片。识别限深色印刷数字、浅底，暂不支持手写、表格线和多位页号。</p>
+<div class="croparea"><canvas id="sheet" aria-label="仅在此画布上拖出识别框，键盘用户可用整幅识别或手输"></canvas></div>
+<div id="readout" role="status">样张初始选区已框好，点击识别。图片只在本机处理。</div>
+</div>
+<div class="panel">
+<div class="modes" id="presets"><button data-pre="0" aria-pressed="true">同分不同路</button><button data-pre="1">多一帧，反而更差？</button><button data-pre="2">同题换策略</button><button data-pre="3">重复命中</button></div>
+<form id="setup">
+<label>访问序列<input id="pages" autocomplete="off" spellcheck="false" value="1 2 3 1 4 2 5 1 2 3 4 5"></label>
+<label>策略<select id="policy"><option>FIFO</option><option>LRU</option></select></label>
+<label>页框<select id="cap"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+<button class="good">确认并推演</button></form>
+<div id="err" role="alert"></div>
+<div id="experiment"><div id="caption"></div><div id="strip"></div>
+<div id="board"></div>
+<div class="controller"><div><button id="prev" aria-label="上一步">←</button><button id="play">播放</button><button id="next" aria-label="下一步">→</button></div>
+<input type="range" min="0" max="12" value="4" aria-label="步骤" id="seek"><output id="progress"></output><button id="restart">重置</button></div>
+<div id="info" aria-live="polite"></div>
+<div class="extra"><button id="other">同一输入换策略</button><button id="bump">比较相邻帧数</button><button id="seekdiff">自动补一段，把差别找出来</button></div>
+<div id="probe" hidden></div>
+</div></div></div>
+<div class="footnote"><b>已实现</b>　自编示例、真实图片框选、浏览器模板识别、手动校正、两种规则逐步计算、单步干预、同步回放、有限反例搜索、JSON 导出。<b>尚未接入</b>　PDF 原生解析、通用图表理解与在线大模型。示例动画和学生答题记录均不代表学习实效。</div>
+<details><summary>怎么读画布？为什么这里需要两条路径？</summary><div class="inside"><p>每条路径从左向右显示淘汰优先级，位置不代表物理页框号。FIFO 淘汰最早进入的页，命中时不重新排队。LRU 淘汰最久没访问的页，命中时将这一页移到右端。两者从空内存开始，首次调入也计缺页。下方格子显示每次访问后的队列，点格子可回到那一步。</p>
+<p>在任意一次满帧缺页之前选一个驻留页。上方按规则走，下方只在这一刻采用你的选择，之后继续按原规则运行。选择一致时两条路径重合。用“同一输入换策略”可以改为比较 FIFO 和 LRU。自动补段仅比较这两种算法，保留当前前缀，替换未执行部分，应用前会显示候选。</p></div></details>
+</section>
+</div></details>
+<details><summary>公开问题样本、选材比较与同题工具</summary><div class="inside"><div class="pull"><b>证据的边界</b><p>2026 年 12 月 31 日，通过 Stack Exchange API 在 Stack Overflow 与 Computer Science 分别按标题检索 <code>page replacement</code>，取得 60 和 16 条记录，含无关的网页替换、编程实现等。按能否复现具体学习行为，选取下列 8 帖作定性分析。英文提问者身份未核实，不用帖子数估算本校需求。<a class="ref" href="https://api.stackexchange.com/2.3/search/advanced?site=stackoverflow&amp;title=page%20replacement&amp;pagesize=100&amp;sort=votes&amp;order=desc&amp;filter=withbody" title="Stack Overflow · 公开检索 API" target="_blank" rel="noopener noreferrer">07</a><a class="ref" href="https://api.stackexchange.com/2.3/search/advanced?site=cs&amp;title=page%20replacement&amp;pagesize=100&amp;sort=votes&amp;order=desc&amp;filter=withbody" title="Computer Science · 公开检索 API" target="_blank" rel="noopener noreferrer">08</a></p></div>
+<div class="cards">
+<article><small>01　命中后顺序变吗</small><h3>“第八步该换 2 还是 3？”</h3><p>有人能手推前七步，却担心之前的命中让 2 重新排队。另有人把最久未用和使用次数最少混在一起。</p><b>界面决定</b><p>把淘汰顺序画出来，同一输入切换 FIFO 与 LRU，点击那次命中看顺序。</p><a class="ref" href="https://stackoverflow.com/questions/62968138/confusion-about-a-practical-example-of-fifo-page-replacement-algorithm" title="公开提问 · 62968138　命中与排队" target="_blank" rel="noopener noreferrer">47</a><a class="ref" href="https://stackoverflow.com/questions/10668501/page-replacement-algorithm-lru" title="公开提问 · 10668501　最近与最少" target="_blank" rel="noopener noreferrer">48</a></article>
+<article><small>02　答案不同，谁算错了</small><h3>为什么缺页数差这么多？</h3><p>有学习者看到同一过程的两个缺页总数，也有人不理解为什么多一个页框会更差。</p><b>界面决定</b><p>先写清是否计算首次装入。逐步区分装入、替换和命中，提供增减一帧的对照。</p><a class="ref" href="https://stackoverflow.com/questions/27146660/fifo-page-replacement-algorithm-counting-page-faults" title="公开提问 · 27146660　统计口径" target="_blank" rel="noopener noreferrer">49</a><a class="ref" href="https://stackoverflow.com/questions/13834802/how-does-fifo-page-replacement-work" title="公开提问 · 13834802　多一帧的反例" target="_blank" rel="noopener noreferrer">50</a></article>
+<article><small>03　能找个相反例子吗</small><h3>FIFO 会比 LRU 少缺页吗？</h3><p>作业里有人算出 FIFO 更好，怀疑自己错了。另有人尝试在给定前缀后补三项，让两者分出优劣。</p><b>界面决定</b><p>允许锁定前缀搜索后续输入。当前原型找命中差异，后续再扩展为指定总数关系。</p><a class="ref" href="https://stackoverflow.com/questions/9569768/is-it-possible-for-a-fifo-page-replacement-strategy-to-outperform-lru" title="公开提问 · 9569768　策略比较" target="_blank" rel="noopener noreferrer">51</a><a class="ref" href="https://cs.stackexchange.com/questions/104636/lru-vs-fifo-page-replacement" title="公开提问 · 104636　构造后续输入" target="_blank" rel="noopener noreferrer">52</a></article>
+<article><small>04　合法答案不止一种</small><h3>两页以后都用不到，换谁？</h3><p>两位提问者独立遇到 OPT 未来访问并列的问题。如果系统只认一种轨迹，可能把正确答案批错。</p><b>范围决定</b><p>当前技术样例只支持规则明确的 FIFO 和 LRU。未来接入 OPT 时，先做可接受答案集合与并列说明。</p><a class="ref" href="https://cs.stackexchange.com/questions/54096/optimal-page-replacement-algorithm-if-more-than-one-frame-will-not-be-used-aga" title="公开提问 · 54096　OPT 并列" target="_blank" rel="noopener noreferrer">53</a><a class="ref" href="https://stackoverflow.com/questions/71945761/what-breaks-a-tie-in-optimal-page-replacement" title="公开提问 · 71945761　并列候选" target="_blank" rel="noopener noreferrer">54</a></article>
+</div>
+<h3 class="sub">三类学科与一个相邻主题 · 工程差异</h3>
+<div class="table"><table><thead><tr><th>候选</th><th>现场变化</th><th>可核对的标准</th><th>收缩理由</th></tr></thead><tbody>
+<tr><td>操作系统 · 页面置换</td><td>多一个页框，缺页从 9 升至 10。一次错误选择也可能同分。</td><td>整数事件、有限状态、教材配套程序和独立时间戳实现。<a class="ref" href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf" title="OSTEP · 第 22 章第 5 页" target="_blank" rel="noopener noreferrer">39</a></td><td><b>原型选例。</b>一行数字足以驱动，正好能验证截图与反例两个难点。</td></tr>
+<tr><td>数据结构 · 最短路</td><td>改一条边的权重，最短路突然改变。</td><td>距离向量易验证，但并列路径、方向和图像连边容易误判。<a class="ref" href="https://visualgo.net/en/sssp" title="VisuAlgo · 最短路教学" target="_blank" rel="noopener noreferrer">20</a></td><td>可选。先支持手画或粘贴边表，限定非负权，再与静态图工具比较。</td></tr>
+<tr><td>大学物理 · 单摆</td><td>改变摆长、重力或初始角，观察周期。</td><td>要明确角度单位、阻尼、近似和数值误差，有成熟 PhET 实验。<a class="ref" href="https://phet.colorado.edu/en/simulations/pendulum-lab" title="PhET · 单摆实验" target="_blank" rel="noopener noreferrer">16</a></td><td>暂缓。要有物理教师核准模型和容差，单纯增加滑块很难超越现成产品。</td></tr>
+<tr><td>操作系统 · CPU 调度</td><td>移动到达时间或时间片，观察等待与抢占。</td><td>甘特图可回放，需规定同时到达、抢占与入队顺序。<a class="ref" href="https://www.xiaolincoding.com/os/5_schedule/schedule.html" title="小林 coding · 调度与页面置换" target="_blank" rel="noopener noreferrer">36</a></td><td>若助教能提供同一课程真实作业，可先于最短路做，复用事件记录。</td></tr></tbody></table></div>
+
+<p>同题工具中，OS Visualizer 已有四种策略与 AI 助教，JoannBinny 的模拟器已提供并排动画、异常检测和导出。单纯播放页面置换缺乏辨识度。待测差异是学生是否愿意自己接管一个决策，再找出两次运行的首次差异。<a class="ref" href="https://github.com/yuhang234/os-visualizer/blob/main/README.md" title="OS Visualizer · 项目说明" target="_blank" rel="noopener noreferrer">41</a><a class="ref" href="https://github.com/JoannBinny/Page-Replacement-Simulator/blob/main/README.md" title="Page Replacement Simulator · 项目说明" target="_blank" rel="noopener noreferrer">42</a></p></div></details>
+<details><summary>试验 A　只核对最终结果，会漏掉什么？</summary><div class="inside">
+<p>经典访问串 1 2 3 4 1 2 5 1 2 3 4 5，FIFO 使用 3 和 4 个页框分别缺页 9 和 10 次。另一个自编示例 1 2 3 1 4 2 5 1 2 3 4 5，在 3 帧 FIFO 的第 5 步应淘汰 1。只把这一步改成淘汰 2，第 6 步从命中变为缺页，最终两路仍都是 10 次。<a class="ref" href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf" title="OSTEP · 第 22 章第 5 页" target="_blank" rel="noopener noreferrer">39</a><a class="ref" href="https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/9_VirtualMemory.html" title="UIC · 虚拟内存课程讲义" target="_blank" rel="noopener noreferrer">40</a></p>
+<p>按页号 0–3、固定 7 步、3 帧穷举 16,384 条访问序列。每种策略有 6,240 条在最后一步之前发生首次满帧淘汰，各尝试其他两种选择，得到 12,480 个干预分支。分支来自同一序列，不能当作独立学生样本。</p>
+<div class="table"><table><thead><tr><th>策略</th><th>命中过程有变化</th><th>最终缺页总数相同</th><th>前两列交集</th></tr></thead><tbody><tr><td>FIFO</td><td>8,544</td><td>4,272</td><td>336</td></tr><tr><td>LRU</td><td>8,544</td><td>4,248</td><td>312</td></tr></tbody></table></div>
+<p>验证只说明总数会掩盖过程差异。两种算法与 OSTEP 配套脚本在 6 组序列 × 4 种容量 × 2 种策略，共 48 例、384 步的命中、换出、顺序与累计值一致。独立时间戳实现另核对 131,064 条标准轨迹与 29,952 个干预分支。均属有限输入域。<a class="ref" href="https://github.com/remzi-arpacidusseau/ostep-homework/blob/master/vm-beyondphys-policy/paging-policy.py" title="OSTEP · 配套 Python 模拟器" target="_blank" rel="noopener noreferrer">43</a><a class="ref" href="https://github.com/Harbour-z/20th-Software-Innovation-Competition/tree/main/research/simucanvas-gpt" title="GitHub · 测试数据和复现说明" target="_blank" rel="noopener noreferrer">44</a></p></div></details>
+<details><summary>试验 B　截图中每个数字读对，整条输入就对吗？</summary><div class="inside">
+<p>将 3 条单数字序列、1 条多位数序列用 6 种字体与 2 种字号生成 48 个预裁切样本。比较 PP-OCRv5 移动版 ONNX 推理和浏览器本地字形匹配。只有分词后页号逐项相同才算成功。<a class="ref" href="https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec_onnx" title="Paddle · PP-OCRv5 ONNX 识别模型" target="_blank" rel="noopener noreferrer">45</a><a class="ref" href="https://github.com/Harbour-z/20th-Software-Innovation-Competition/tree/main/research/simucanvas-gpt" title="GitHub · 测试数据和复现说明" target="_blank" rel="noopener noreferrer">44</a></p>
+<div class="table"><table><thead><tr><th>识别方式</th><th>单数字行</th><th>含多位数行</th><th>观察</th></tr></thead><tbody><tr><td>PP-OCRv5</td><td>0 / 36</td><td>12 / 12</td><td>忽略空格后，单数字行有 30 条字符相同。部分页号连写，分界丢失。</td></tr><tr><td>浏览器字形匹配</td><td>30 / 36</td><td>0 / 12</td><td>斜体失败。多位数超出设计范围，12 例中只有 10 例告警。</td></tr></tbody></table></div>
+<p>例子中 1 2 3 4 被连读，与 12 13 被拆读同样危险。原型全部要求确认。素材均为合成印刷行，只有四种字符串，未测实际截图质量、表格、手写与不同设备。两种方法的适用范围不同，不作通用 OCR 排名。</p></div></details>
+<details><summary>试验 C　规则被改述、缺失或冲突时，能否靠相似度决定？</summary><div class="inside"><p>另写 20 句中文提示。12 句有单一目标，其中 4 句写明算法名。精确关键词识别 4/12，其余放弃。BGE-small-zh-v1.5 量化版以两段描述做强制二选一，命中 9/12。像“按最后访问时间升序排列，换掉第一项”会被错误匹配为 FIFO。</p><p>余下 8 条含缺条件、混写和其他策略，预期均为追问。关键词法有 6 条放弃，二选一没有拒答选项，必然 8 条都给出选择。这个对照暴露的是接口设计问题，无法据此推断所有语义模型的能力。输入、余弦值、标注和测试脚本均在仓库。<a class="ref" href="https://huggingface.co/BAAI/bge-small-zh-v1.5" title="BAAI · BGE-small-zh-v1.5" target="_blank" rel="noopener noreferrer">46</a><a class="ref" href="https://github.com/Harbour-z/20th-Software-Innovation-Competition/tree/main/research/simucanvas-gpt" title="GitHub · 测试数据和复现说明" target="_blank" rel="noopener noreferrer">44</a></p></div></details>
+</div>
+
+</div></main>
+<footer><div class="wrap"><span>SimuCanvas　/　西北赛区研究原型　·　GPT</span><a href="#home">返回顶部 ↑</a></div></footer>
+<script>// SimuCanvas · paging/v1. Order is eviction priority, never physical frame ID.
+const Paging = (() => {
+  function read(text) {
+    const t = text.trim();
+    if (!t || !/^[0-9]{1,2}(?:(?:\s*[,，、;；]\s*|\s+)[0-9]{1,2}){0,31}$/.test(t))
+      throw Error('请输入 1–32 个页号，每个为 0–99 的整数，用空格或逗号隔开。');
+    return t.split(/[\s,，、;；]+/).map(Number);
+  }
+  function validate({pages, capacity, policy}) {
+    if (!Array.isArray(pages) || !pages.length || pages.length > 32 ||
+        !pages.every(x=>Number.isInteger(x) && x>=0 && x<=99) ||
+        ![2,3,4,5].includes(capacity) || !['FIFO','LRU'].includes(policy))
+      throw Error('参数超出允许范围。');
+  }
+  function run(spec, intervention=null) {
+    validate(spec);
+    const {pages,capacity,policy} = spec, q=[], steps=[];
+    let misses=0;
+    if (intervention && (!Number.isInteger(intervention.at) || intervention.at<1 || intervention.at>pages.length))
+      throw Error('没有这一步。');
+    for (const [i,page] of pages.entries()) {
+      const at=i+1, before=[...q], hit=q.includes(page);
+      const forced=intervention?.at===at;
+      if (forced && (hit || q.length!==capacity || !q.includes(intervention.victim)))
+        throw Error('只能在满帧且缺页时改选一个驻留页。');
+      let victim=null;
+      if (!hit) {
+        misses++;
+        if (q.length===capacity) {
+          victim=forced?intervention.victim:q[0];
+          q.splice(q.indexOf(victim),1);
+        }
+        q.push(page);
+      } else if (policy==='LRU') {
+        q.splice(q.indexOf(page),1);
+        q.push(page);
+      }
+      steps.push({at,page,before,hit,victim,after:[...q],misses,forced});
+    }
+    return steps;
+  }
+  function compare(left,right) {
+    if(left.length!==right.length || left.some((a,i)=>a.page!==right[i].page))
+      throw Error('比较必须使用同一页号序列。');
+    const first = test=>left.find((a,i)=>test(a,right[i]))?.at ?? null;
+    return {order:first((a,b)=>a.after.join()!==b.after.join()),
+      victim:first((a,b)=>a.victim!==b.victim),
+      outcome:first((a,b)=>a.hit!==b.hit)};
+  }
+  // Bounded shortest suffix. Use a small alphabet so the page stays responsive.
+  function suffix(spec,at) {
+    validate(spec);
+    if (!Number.isInteger(at)||at<1||at>spec.pages.length) throw Error('请选择已执行的步骤。');
+    const prefix=spec.pages.slice(0,at);
+    const alphabet=Array.from(new Set([...prefix,0,1,2,3,4,5])).slice(0,6);
+    let tried=0;
+    function check(s,left) {
+      if(left) {
+        for (const x of alphabet) {
+          const match=check(s.concat(x),left-1);
+          if(match) return match;
+        }
+        return null;
+      }
+      tried++;
+      const candidate={...spec,pages:prefix.concat(s)};
+      const last=p=>run({...candidate,policy:p})[candidate.pages.length-1];
+      const fifo=last('FIFO'),lru=last('LRU');
+      return fifo.hit!==lru.hit?{suffix:s,fifo,lru}:null;
+    }
+    for(let n=1;n<=Math.min(3,32-at);n++) {
+      const match=check([],n);
+      if (match) return {...match,alphabet,tried};
+    }
+    return {suffix:null,alphabet,tried};
+  }
+  return {read,validate,run,compare,suffix};
+})();
+if(typeof module!=='undefined' && module.exports)module.exports=Paging;
+</script><script>// Small local template reader. Rectified, dark-on-light single rows of separated 0..9 only.
+// This is a preprocessing experiment, not a general document reader.
+const Rows=(()=>{
+  const W=12,H=16;
+  let library;
+  function scan(canvas) {
+    const w=canvas.width,h=canvas.height;
+    if(!w||!h||w*h>6000000)throw Error('图块过大或无内容，请仅框选页号行。');
+    const d=canvas.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+    const ink=new Uint8Array(w*h),occupied=new Set();
+    for(let i=0;i<w*h;i++) {
+      if(d[4*i+3]>170&&d[4*i]*.299+d[4*i+1]*.587+d[4*i+2]*.114<145){
+        ink[i]=1;occupied.add(i%w);
+      }
+    }
+    let blocks=[];
+    for(let i=0;i<w;i++){
+      if(!occupied.has(i))continue;
+      const left=i;let t=h,b=0;
+      while(i<w&&occupied.has(i)){
+        for(let j=0;j<h;j++)if(ink[j*w+i]){t=Math.min(t,j);b=Math.max(b,j)}
+        i++;
+      }
+      blocks.push({left,t,w:i-left,h:b-t+1});
+    }
+    const high=blocks.reduce((a,v)=>Math.max(a,v.h),0);
+    if(high<8||blocks.length>96)throw Error('需要清晰的单行数字，字高至少 8 像素。');
+    blocks=blocks.filter(b=>b.h>.44*high);
+    if(blocks.length>32)throw Error('数字过多，请缩小范围。');
+    for(const g of blocks){
+      g.bits=new Float32Array(W*H);
+      for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+        let v=0;
+        for(const dy of [.25,.75])for(const dx of [.25,.75])
+          v+=ink[(g.t+Math.floor((y+dy)*g.h/H))*w+g.left+Math.floor((x+dx)*g.w/W)];
+        g.bits[y*W+x]=v/4;
+      }
+    }
+    return blocks;
+  }
+  function templates(){
+    const list=[],c=document.createElement('canvas');
+    c.width=70;c.height=75;
+    const ctx=c.getContext('2d',{willReadFrequently:true});
+    for(const f of ['Arial','monospace','serif','sans-serif'])
+      for(const size of [15,23,42]) for(const weight of [400,700]) for(let i=0;i<10;i++){
+        ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);
+        ctx.font=weight+' '+size+'px '+f;ctx.fillStyle='#111';ctx.fillText(String(i),10,55);
+        const block=scan(c)[0];if(block)list.push({...block,label:i});
+      }
+    return list;
+  }
+  function recognize(canvas) {
+    const glyphs=scan(canvas);
+    library??=templates();
+    let alerts=[];
+    const tokens=glyphs.map((g,index)=>{
+      const scores=Array(10).fill(Infinity);
+      for(const model of library){
+        let s=0;
+        for(let i=0;i<W*H;i++)s+=(g.bits[i]-model.bits[i])**2;
+        const dist=s/(W*H)+.15*(g.w/g.h-model.w/model.h)**2;
+        scores[model.label]=Math.min(scores[model.label],dist);
+      }
+      const best=Math.min(...scores),num=scores.indexOf(best);
+      const prev=glyphs[index-1];
+      if(prev&&g.left-prev.left-prev.w<.22*g.h)alerts.push('可能有多位数或粘连');
+      if(g.w/g.h>1.05||g.w/g.h<.18||best>.115||scores.sort((a,b)=>a-b)[1]-best<.009){
+        alerts.push('第 '+(index+1)+' 个字符不确定');return '?';
+      }
+      return num;
+    });
+    return {text:tokens.join(' '),alerts:[...new Set(alerts)]};
+  }
+  return {recognize};
+})();
+</script><script>'use strict';
+const el=id=>document.getElementById(id);
+const examples=[
+  {pages:[1,2,3,1,4,2,5,1,2,3,4,5],capacity:3,policy:'FIFO',mode:'ask',at:4},
+  {pages:[1,2,3,4,1,2,5,1,2,3,4,5],capacity:3,policy:'FIFO',mode:'size',at:6},
+  {pages:[0,1,2,0,1,3,0,3,1,2,1],capacity:3,policy:'FIFO',mode:'rule',at:5},
+  {pages:[3,3,2,1,2,4,3,4],capacity:3,policy:'LRU',mode:'ask',at:5}
+];
+let spec,A,B,mode,pos,pick,timer,source='示例',dirty=false,trial=null;
+const otherPolicy=p=>p==='FIFO'?'LRU':'FIFO';
+function stop(){clearInterval(timer);timer=null;el('play').textContent='播放'}
+function showError(message=''){el('err').textContent=message}
+function clearTrial(){trial=null;el('probe').hidden=true}
+function preset(index){
+ document.querySelectorAll('[data-pre]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.pre===index)));
+}
+function init(s,index=-1,origin='手动核准'){
+ const {pages,capacity,policy}=s;
+ Paging.validate(s);stop();spec={pages:[...pages],capacity,policy};source=origin;
+ A=Paging.run(spec);pos=s.at??Math.max(0,(A.find(t=>t.victim!==null)?.at??1)-1);
+ el('pages').value=pages.join(' ');el('policy').value=policy;el('cap').value=capacity;
+ el('seek').max=pages.length;dirty=false;el('experiment').inert=false;el('download').disabled=false;
+ el('experiment').classList.remove('stale');showError();preset(index);choose(s.mode||'ask');
+}
+function alt(){
+ if(mode==='rule')return {...spec,policy:otherPolicy(spec.policy)};
+ if(mode==='size')return {...spec,capacity:spec.capacity===5?4:spec.capacity+1};
+ return spec;
+}
+function choose(m,intervention=null){
+ stop();clearTrial();mode=m;pick=intervention;
+ B=m==='ask'?null:Paging.run(alt(),pick);
+ render();
+}
+function move(n,byHand=true){
+ if(dirty)return;
+ if(byHand)stop();
+ clearTrial();pos=Math.min(A.length,Math.max(0,n));
+ if(pos===A.length)stop();
+ render();
+}
+const label=s=>s.policy+' · '+s.capacity+' 帧';
+const chip=(t,current=false)=>t?('<b class="'+(t.hit?'hit':'miss')+'">'+(t.hit?'命中':t.victim===null?'装入':'换出 '+t.victim)+'</b>'):'空内存';
+function lane(trace,s,title,col){
+ const t=trace[pos-1],q=t?.after||[],next=trace[pos];
+ const cards=Array.from({length:s.capacity},(_,i)=>{
+  const p=q[i];
+  return '<span class="slot '+(p===undefined?'vacant':t&&p===t.page?'fresh':'')+'">'+(p??'·')+'</span>';
+ }).join('');
+ const tiny=trace.map((step,i)=>{
+   const isOpen=i<pos;
+   const diff=isOpen&&B&&A[i].hit!==B[i].hit;
+   return '<button class="column '+(i+1===pos?'here ':'')+(diff?'diff':'')+'" data-jump="'+(i+1)+'" aria-label="第 '+(i+1)+' 步">'+
+    Array.from({length:s.capacity},(_,j)=>'<span>'+(isOpen?step.after[j]??'·':'')+'</span>').join('')+
+    '<i class="'+(!isOpen?'':step.hit?'hit':'miss')+'">'+(!isOpen?'·':step.hit?'中':'缺')+'</i></button>';
+ }).join('');
+ return '<div class="lane '+col+'"><div class="lanehead"><b>'+title+'</b><span>'+chip(t)+'</span><span class="count">累计缺页 <strong>'+(t?.misses||0)+'</strong></span></div>'+
+ '<div class="rack">'+cards+'<span class="arrow">←</span><span class="slot incoming">'+(next?.page??'✓')+'</span><small>'+(next?'下一页':'结束')+'</small></div>'+
+ '<div class="track" style="--steps:'+trace.length+'">'+tiny+'</div></div>';
+}
+function render(){
+ const n=A[pos],now=A[pos-1],atMiss=n&&n.victim!==null;
+ el('caption').textContent=(spec.policy==='FIFO'?'FIFO 按进入顺序淘汰，命中不改顺序。':'LRU 按最近一次访问排序，命中后移到右端。')+'队列从左到右排列，左端优先淘汰。';
+ const ribbon=el('strip');
+ const ribbonX=ribbon.scrollLeft;
+ ribbon.innerHTML=spec.pages.map((x,i)=>'<button data-jump="'+(i+1)+'" class="'+(i===pos?'pending':i<pos?'used':'')+'"><small>'+(i+1)+'</small><b>'+x+'</b></button>').join('');
+ ribbon.scrollLeft=ribbonX;
+ const cursor=ribbon.querySelector('.pending')||ribbon.lastElementChild;
+ const reveal=(tray,x)=>{if(!x)return;const left=x.getBoundingClientRect().left-tray.getBoundingClientRect().left;
+ if(left<0||left+x.offsetWidth>tray.clientWidth)tray.scrollLeft+=left-tray.clientWidth*.65};
+ reveal(ribbon,cursor);
+ const board=el('board');
+ let tip='',note='';
+ if(n&&atMiss&&!B){
+   tip='<div class="prediction"><div><span class="key">轮到你了　/　第 '+n.at+' 步</span><h3>页 '+n.page+' 要进来，淘汰谁？</h3><p>选一个页号，再比较两条路径。</p></div><div class="options">'+n.before.map(v=>'<button data-pick="'+v+'">'+v+'</button>').join('')+'</div></div>';
+ }else if(!B){
+   tip='<div class="prediction"><div><span class="key">推演提示</span><h3>'+(n?'下一次访问 '+n.page:'已完成 '+A.length+' 次访问')+'</h3><p>'+(n?'播放会在需要淘汰时停下。':'试试改变页框数，或回到前面接管一次淘汰。')+'</p></div></div>';
+ }
+ const Aname='A　'+label(spec);
+ const Bname='B　'+(mode==='fork'?'第 '+pick?.at+' 步选 '+pick?.victim:label(alt()));
+ board.innerHTML=lane(A,spec,Aname,'blue')+(B?lane(B,alt(),Bname,'amber'):tip);
+ board.querySelectorAll('.track').forEach(track=>reveal(track,track.querySelector('.here')));
+ board.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+   const victim=+b.dataset.pick;pos=n.at;choose('fork',{at:n.at,victim})
+ });
+ el('experiment').querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>move(+b.dataset.jump));
+ el('prev').disabled=pos===0;el('next').disabled=pos===A.length;
+ el('seek').value=pos;el('progress').textContent=pos+' / '+A.length;
+ if(B){
+   const d=Paging.compare(A,B);
+   const detail=(d.outcome?'首次命中差异在第 <b>'+d.outcome+'</b> 步，访问页 '+A[d.outcome-1].page+'，A '+(A[d.outcome-1].hit?'命中':'缺页')+'、B '+(B[d.outcome-1].hit?'命中':'缺页')+'。':'这条序列上，两路的命中与缺页逐步相同。');
+   const endA=A.at(-1).misses,endB=B.at(-1).misses;
+   const verdict='最终缺页 <b>A '+endA+' / B '+endB+'</b>。';
+   if(mode==='fork'){
+     const expected=A[pick.at-1].victim;
+     note=expected===pick.victim?'预测正确。两条路径都选了 '+expected+'。':'按 '+spec.policy+' 规则应换出 '+expected+'。B 仅这一次改为淘汰 '+pick.victim+'。';
+   }else if(mode==='size'&&spec.policy==='FIFO'&&((alt().capacity>spec.capacity)===(endB>endA))&&endB!==endA){
+     note='出现 Belady 异常。页框增加，缺页次数反而上升。';
+   }else note='两条路径只改变'+(mode==='size'?'页框数量。':'淘汰策略。');
+   note+='<br>'+detail+verdict;
+   if(d.outcome&&endA===endB)note+='只看总数会漏掉这次分歧。';
+   note+='<div class="jumps">'+(d.order?'<button id="first">队列分歧 · '+d.order+'</button>':'')+
+    (d.outcome?'<button id="outcome">命中分歧 · '+d.outcome+'</button>':'')+
+    '<button id="end">看终局</button><button id="again">重新预测</button></div>';
+ }else note=(now?'刚访问 '+now.page+'，'+(now.hit?'命中。':now.victim===null?'发生缺页，装入空位。':'缺页并换出 '+now.victim+'。'):'从空内存开始。')+(atMiss?'先选上方候选页号，也可以按下一步看标准路径。':'');
+ el('info').innerHTML=note;
+ if(B){
+   const d=Paging.compare(A,B);
+   if(el('first'))el('first').onclick=()=>move(d.order);
+   if(el('outcome'))el('outcome').onclick=()=>move(d.outcome);
+   el('end').onclick=()=>move(A.length);
+   el('again').onclick=()=>{pos=pick?pick.at-1:Math.max(0,(A.find(t=>t.victim!==null)?.at??1)-1);choose('ask')};
+ }
+}
+document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>init(examples[+b.dataset.pre],+b.dataset.pre,'示例'));
+function pending(msg){
+ stop();clearTrial();dirty=true;el('experiment').inert=true;el('experiment').classList.add('stale');
+ showError(msg||'输入已更改，请确认后推演。');el('download').disabled=true;preset(-1);
+}
+el('setup').oninput=()=>pending();
+el('setup').onsubmit=e=>{
+ e.preventDefault();
+ try{init({pages:Paging.read(el('pages').value),capacity:+el('cap').value,policy:el('policy').value})}
+ catch(err){pending(err.message)}
+};
+el('seek').oninput=e=>move(+e.target.value);
+el('prev').onclick=()=>move(pos-1);el('next').onclick=()=>move(pos+1);
+el('restart').onclick=()=>{pos=0;choose('ask')};
+el('play').onclick=()=>{
+ if(timer)return stop();
+ if(pos===A.length)move(0);
+ if(!B&&A[pos]?.victim!=null){el('info').textContent='轮到你做决定。点选上方页号，或点击下一步跳过预测。';return}
+ el('play').textContent='暂停';
+ timer=setInterval(()=>{move(pos+1,false);if(!B&&A[pos]?.victim!=null)stop()},720);
+};
+el('other').onclick=()=>choose('rule');
+el('bump').onclick=()=>choose('size');
+el('seekdiff').onclick=()=>{
+ stop();
+ const box=el('probe');box.hidden=false;
+ if(pos<1||pos>=32){box.textContent='请停在第 1–31 步，给补段留出位置。';return}
+ trial=Paging.suffix(spec,pos);
+ const a=trial.suffix;
+ box.innerHTML='保留前 '+pos+' 次访问，候选页号 {'+trial.alphabet.join(', ')+'}。按长度枚举最多 '+Math.min(3,32-pos)+' 步，检查了 '+trial.tried+' 段。'+
+ (!a?'在此范围内没找到能让 FIFO 和 LRU 在末步出现命中差别的补段。试试更靠后的起点。':
+ '一个最短补段是 <b>'+a.join(' → ')+'</b>。末步 FIFO '+(trial.fifo.hit?'命中':'缺页')+'，LRU '+(trial.lru.hit?'命中':'缺页')+'。<br><button id="apply" class="good">替换未执行部分，比较两种策略</button>');
+ if(a)el('apply').onclick=()=>init({...spec,pages:spec.pages.slice(0,pos).concat(a),policy:'FIFO',mode:'rule',at:pos+a.length},-1,'有限补段搜索');
+};
+function save(name,value){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));
+ a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+el('download').onclick=()=>{if(!dirty)save('simucanvas-trace.json',{schema:'paging/v1',source,spec,mode,pick,position:pos,baseline:A,comparedSpec:B?alt():null,comparison:B,first:B?Paging.compare(A,B):null})};
+const sheet=el('sheet'),ctx=sheet.getContext('2d'),img=document.createElement('canvas'),gx=img.getContext('2d');
+let rect,drag=null;
+function draw(){
+ sheet.width=img.width;sheet.height=img.height;
+ ctx.drawImage(img,0,0);ctx.fillStyle='rgba(12,18,41,.38)';ctx.fillRect(0,0,img.width,img.height);
+ const {x,y,w,h}=rect;
+ if(w<1||h<1)return;
+ ctx.drawImage(img,x,y,w,h,x,y,w,h);
+ ctx.strokeStyle='#097560';ctx.lineWidth=Math.max(2,img.width/400);ctx.strokeRect(x,y,w,h);
+}
+function card(){
+ img.width=1000;img.height=210;
+ gx.fillStyle='#f9fafa';gx.fillRect(0,0,1000,210);gx.fillStyle='#142535';
+ gx.font='bold 26px sans-serif';gx.fillText('例题　/　给定三个页框，采用 FIFO，从空内存开始',34,47);
+ gx.font='32px monospace';gx.fillText('1  2  3  1  4  2  5  1  2  3  4  5',45,125);
+ gx.font='19px sans-serif';gx.fillText('依次访问以上页号。求各步淘汰的页和累计缺页次数。',36,186);
+ rect={x:28,y:78,w:690,h:68};draw();el('readout').textContent='内置练习样张。可拖动重框，或选择自己的图片。';
+}
+function entire(){rect={x:0,y:0,w:img.width,h:img.height};draw()}
+function showCrop(){el('crop').hidden=false;if(!rect)card()}
+el('shot').onclick=()=>{stop();if(el('crop').hidden)showCrop();else el('crop').hidden=true};
+el('sample').onclick=card;el('full').onclick=entire;el('closecrop').onclick=()=>el('crop').hidden=true;
+function point(e){
+ const r=sheet.getBoundingClientRect();
+ return {x:Math.max(0,Math.min(img.width,Math.round((e.clientX-r.left)*img.width/r.width))),y:Math.max(0,Math.min(img.height,Math.round((e.clientY-r.top)*img.height/r.height)))};
+}
+sheet.onpointerdown=e=>{drag=point(e);sheet.setPointerCapture(e.pointerId)};
+sheet.onpointermove=e=>{if(!drag)return;const {x,y}=point(e);rect={x:Math.min(x,drag.x),y:Math.min(y,drag.y),w:Math.abs(x-drag.x),h:Math.abs(y-drag.y)};draw()};
+sheet.onlostpointercapture=sheet.onpointercancel=sheet.onpointerup=()=>{drag=null};
+async function openPicture(file){
+ if(!file)return;
+ showCrop();
+ const msg=el('readout');
+ if(!['image/png','image/jpeg'].includes(file.type)||file.size>8388608){msg.textContent='仅支持 8 MB 内的 PNG 或 JPEG。';return}
+ try{
+   const im=await createImageBitmap(file);
+   const scale=Math.min(1,2000/im.width,1600/im.height);img.width=Math.max(1,Math.floor(im.width*scale));img.height=Math.max(1,Math.floor(im.height*scale));
+   gx.fillStyle='white';gx.fillRect(0,0,img.width,img.height);gx.drawImage(im,0,0,img.width,img.height);im.close();
+   entire();msg.textContent='已载入，请在图上拖出一行深色单数字，排除题干与表格线。'
+ }catch{msg.textContent='读取图片失败，请另存为标准截图后重试。'}
+}
+el('upload').onchange=e=>{openPicture(e.target.files[0]);e.target.value=''};
+document.addEventListener('paste',e=>{if(!el('crop').hidden&&e.clipboardData.files[0]){e.preventDefault();openPicture(e.clipboardData.files[0])}});
+el('identify').onclick=()=>{
+ const msg=el('readout');
+ try{
+   const c=document.createElement('canvas'),r=rect;
+   if(r.w<5||r.h<8)throw Error('选区太小，请重新框选。');
+   c.width=r.w;c.height=r.h;c.getContext('2d',{willReadFrequently:true}).drawImage(img,r.x,r.y,r.w,r.h,0,0,r.w,r.h);
+   const result=Rows.recognize(c);
+   if(!result.text)throw Error('没有读到数字，请重框。');
+   el('pages').value=result.text;
+   msg.textContent='候选　'+result.text+'。'+(result.alerts.length?'注意　'+result.alerts.join('、'):'请逐个对照原图。');
+   pending('尚未应用。可能拆错多位数，请逐项核对或手输。含 ? 的输入不能执行。');
+ }catch(e){msg.textContent=e.message+' 保留之前的输入。'}
+};
+init(examples[0],0,'示例');
+const tabButtons=[...document.querySelectorAll('[data-tab]')];
+function storyboard(i){
+ document.querySelectorAll('.scenarios article').forEach((a,j)=>a.hidden=i!==j);
+ tabButtons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+}
+tabButtons.forEach((b,i)=>b.onclick=()=>storyboard(i));
+storyboard(0);
+const filters=[...document.querySelectorAll('[data-filter]')];
+filters.forEach(b=>b.onclick=()=>{
+ filters.forEach(k=>k.setAttribute('aria-pressed',k===b));
+ document.querySelectorAll('[data-group]').forEach(a=>a.hidden=b.dataset.filter!=='全部'&&b.dataset.filter!==a.dataset.group);
+});
+el('csv').onclick=()=>{
+ const url=URL.createObjectURL(new Blob(['\ufeff匿名编号,角色,授权范围,任务类型,上次材料,原方法,操作困难,原工具用时,试验方案,导入用时,修改次数,首次有效对比时间,是否主动再试,是否错误采纳,条件得分,结果得分,原因得分,次日独立表现,一周主动复用,退出理由,删除日期\r\n'],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='SimuCanvas-匿名观察表.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+};
+function jump(){
+ if(location.hash==='#lab'||location.hash==='#live'){
+  el('live').open=true;
+  requestAnimationFrame(()=>el('live').scrollIntoView());
+ }
+}
+window.addEventListener('hashchange',jump);jump();
+</script>
+</body></html>
