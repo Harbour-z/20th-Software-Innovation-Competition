@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>对页 · 条件对照笔记｜需求与技术调研及核心方案</title>
+<style>:root{--ink:#132f30;--muted:#526765;--green:#10594f;--mint:#deeee6;--cream:#f9f8f3;--rule:#d6ded8;--hot:#b64423;--orange:#ea744c;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}*{box-sizing:border-box}
+html{scroll-padding-top:88px}body{margin:0;color:var(--ink);background:var(--cream);font:16px/1.82 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}p,h1,h2,h3,h4,ol{margin:0}a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:var(--hot)}body,button,select,textarea{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}button,a,summary,select,textarea{touch-action:manipulation}button,select,textarea{color:inherit;font-size:inherit}button,select,summary{cursor:pointer}button{background:none;padding:0;border:0}button,a,summary{transition:background .15s,color .15s}button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d77841;outline-offset:3px}button:active{transform:translateY(1px)}code,.mono{font-family:var(--mono);overflow-wrap:anywhere}p code{padding:.1em .28em;background:#eef0e9;border-radius:3px;font-size:.95em}b,strong{font-weight:700;color:var(--ink)}p{color:#364f4e}h1,h2,h3,h4{letter-spacing:-.035em;line-height:1.38}h2{font-size:clamp(27px,3vw,39px)}h3{font-size:21px}h4{font-size:19px}*+p,p+p{margin-top:10px}
+.wrap{width:min(1136px,90%);margin:auto}header{position:sticky;top:0;background:rgba(249,248,243,.98);z-index:3;border-bottom:1px solid var(--rule)}.nav,.brand,nav,.figtop,.actions,.scenario,.stagehead,.seg,.target,.labtitle,.export,footer .wrap,.chartlegend,.kicker{display:flex;align-items:center}.nav,footer .wrap,.scenario,.stagehead,.export,.figtop{justify-content:space-between}.nav{min-height:70px;gap:20px}nav{gap:clamp(16px,2.3vw,36px)}nav a,.brand{text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}.brand{gap:10px;font-weight:800;font-size:21px;letter-spacing:.04em}.brand small{font-size:12px;color:var(--muted);font-weight:500;border-left:1px solid #c8d2ca;padding-left:12px;margin-left:4px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:6%;align-items:center;padding:62px 0 55px}.kicker,.eyebrow,.num,.evidence article>span,.journey em,.timeline article>span,.micro,.paper div{font-size:13px;font-style:normal;letter-spacing:.045em;font-weight:700;color:var(--green)}.kicker i{width:10px;height:10px;background:var(--orange);margin-right:12px;transform:rotate(-12deg)}h1{font-size:clamp(40px,4.45vw,62px);line-height:1.24;margin:19px 0 20px;font-weight:800;letter-spacing:-.053em}h1 span{color:var(--hot)}.big{font-size:18px;max-width:30em;color:#3b5656}.actions{gap:11px;flex-wrap:wrap;margin-top:26px}.primary,.ghost,.mini,.seg button{display:inline-flex;align-items:center;justify-content:center;line-height:1.5;min-height:45px;padding:11px 19px;font-size:15px;font-weight:650;border-radius:8px;text-decoration:none}.primary{color:white;background:var(--green);gap:19px}.primary:hover{background:#073d37;color:white}.ghost,.mini{color:#184d47;box-shadow:inset 0 0 0 1px #93aaa1;background:#fffdf8}.ghost:hover,.mini:hover,.seg button:hover,.candidates button:hover{background:#eff8f2;color:#174d45}.small,.caption,.quiet,.micro,.sheet small,.export p,.chartlegend,footer{font-size:14px;color:var(--muted)}.quiet{margin-top:19px;font-size:12px}.blueprint{background-color:#103d39;background-image:radial-gradient(#ffffff23 1px,transparent 1px);background-size:16px 16px;position:relative;aspect-ratio:1.26;border-radius:20px;container-type:inline-size;color:#e6f6ed;isolation:isolate;overflow:hidden}.figtop{position:absolute;top:7%;left:6%;right:6%;font-size:clamp(11px,2.65cqw,14px)}.figtop b{color:#b0e1cf}.paper{background:#fffbf1;position:absolute;width:44%;border-radius:1.8cqw;color:var(--ink);padding:3.2cqw;box-shadow:0 2cqw 4cqw #001d2436}.front{transform:rotate(-6deg);top:23%;left:8%}.back{transform:rotate(5deg);top:30%;left:48%;background:#d9eee4}.paper div{font-size:2.65cqw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px dashed #97a79f;padding-bottom:2cqw;margin-bottom:2.2cqw}.paper i{width:2cqw;height:2cqw;border-radius:50%;display:block;background:#285650}.paper code{font-size:3.82cqw;line-height:1.95;font-weight:600;white-space:nowrap}.paper strong{color:#a43718;border:2px solid #d95a2c;border-radius:50%;padding:.6cqw}mark{background:#ffe7b1;color:#2c322e;padding:.12em .18em;border-radius:3px}.scribble{position:absolute;width:88%;height:auto;top:25%;left:5%;z-index:1;pointer-events:none}.fignote{position:absolute;bottom:7%;left:0;right:0;text-align:center;color:#f9c395;font-size:3.4cqw;letter-spacing:.05em;font-weight:600}
+.brief{border-block:1px solid #c6d3c8;display:grid;grid-template-columns:25% 1fr;gap:4%;padding:26px 0 29px}.brief strong{display:block;font-size:21px;margin-top:3px}.brief p{margin:0}.eyebrow,.num{color:var(--hot)}.block{padding:60px 0 64px;border-bottom:1px solid #c8d4ca}.sec{display:grid;grid-template-columns:96px 1fr;align-items:baseline;margin-bottom:29px}.num{font-family:var(--mono);font-size:15px}.sec p{margin-top:8px}.stage,.panel,.lab,.rows{border:1px solid #cbd7cf;border-radius:16px;background:#fffefa;overflow:hidden}.stagehead{background:#153f3c;padding:15px 30px;color:#d1e2db;font-size:14px}.stagehead b{font-size:18px;color:#fff}.badge{font-size:12px;color:#bde9d7}.scenario{padding:22px 30px 16px;gap:14px}.seg{background:#edf1ec;padding:4px;border-radius:9px}.seg button{min-height:35px;padding:6px 17px;color:#516565;font-size:14px}.seg button[aria-pressed=true]{background:white;color:#133e39;box-shadow:0 2px 5px #122f2a20}.link{font-size:14px;color:var(--green);text-decoration:underline;text-underline-offset:4px;padding:5px}.link:hover{color:var(--hot)}
+#steps{counter-reset:num;display:grid;grid-template-columns:repeat(4,1fr);list-style:none;gap:8px;padding:0;margin:0 30px}#steps li{font-size:14px;padding:8px 0 12px;color:var(--muted);border-bottom:3px solid #e2eae3;counter-increment:num}#steps li:before{content:'0'counter(num);font:13px var(--mono);margin-right:11px}#steps .active{border-color:#dd653c;font-weight:bold;color:var(--hot)}#steps .past{border-color:var(--green);color:var(--green)}#app{padding:26px 30px 32px;outline:none}#app>p{margin:6px 0 20px}#app>h3{font-size:24px}.split,.two,.sources{display:grid;grid-template-columns:1fr 1fr;gap:24px}.split{gap:16px}.sheet{padding:22px 24px;border:1px solid #d5dfd8;border-radius:12px;background:#f5f7f3}.sheet .micro{display:block;font-size:13px;margin-bottom:12px}.gridpaper{background-color:#fffbef;background-image:linear-gradient(0deg,#b8b89836 1px,transparent 1px);background-size:100% 27px;background-position:0 9px}.alg{display:block;font-size:16px;line-height:27px}.bigcode{font:26px var(--mono);color:var(--hot);margin:14px 0;padding-bottom:9px}.sheet .actions,#app .actions{margin-top:16px}.msg,.context{background:#e6f1e9;border-radius:7px;padding:11px 16px;margin-top:15px;font-size:15px;line-height:1.75}.context span{font-size:13px;color:var(--green);font-weight:700;margin-right:8px}.candidates{display:grid;gap:10px;margin-top:14px}.candidates button{border:1px solid #c8d4ca;display:flex;align-items:center;gap:20px;text-align:left;font-size:15px;line-height:1.7;padding:15px 18px;border-radius:8px}.candidates button b{font-weight:500}.candidates button span{font:14px var(--mono);color:var(--green);flex:none}.candidates button i{margin-left:auto;color:var(--green);font-style:normal}.candidates button[aria-pressed=true]{background:var(--mint);border-color:var(--green)}.target{gap:10px;flex-wrap:wrap;margin-bottom:18px}.mini{min-height:37px;padding:6px 14px}.mini[aria-pressed=true]{background:var(--green);color:white}.target span,.sheet small{font-size:14px;color:var(--green)}.trace{font:14px/1.7 var(--mono)}textarea,select{border:1px solid #a0b3ac;border-radius:7px;padding:12px;background:white;width:100%;margin-top:9px;display:block;max-width:100%}textarea{resize:vertical}.caption{display:grid;grid-template-columns:78px auto;gap:8px;margin:16px 0 0}
+.evidence,.journey{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.evidence article,.journey>div,.subtle>div,.ocrsample{border-radius:13px;padding:24px;background:#edf1ea}.evidence h3,.journey h3{margin:8px 0 12px}.evidence article>div{margin:15px 0;border-top:1px solid #c8d3ca;padding-top:14px;font-size:15px;font-weight:600}.evidence a,.detailbody a{font-size:14px}.panel,.subtle{margin:22px 0}.panel{padding:26px;gap:6%}.two{align-items:start}.two>div,.split>div,.sec>div,.lab,.hero>div{min-width:0}.bar{display:grid;grid-template-columns:8em 1fr 18px;align-items:center;gap:11px;font-size:14px;margin:10px 0}.bar i,.duobar i{background:#398174;display:block;height:10px;border-radius:2px}.bars{align-self:center}.subtle>div{padding:0;background:transparent}.subtle{margin-top:28px;gap:5%}.subhead{margin:34px 0 16px}.rows{margin-bottom:16px}.row{display:grid;grid-template-columns:1fr 1.8fr 1.9fr;gap:3%;padding:17px 22px;border-top:1px solid var(--rule);font-size:15px}.row p{margin:0}.labels{background:#e7ede6;border:0}.ref{display:inline-block;margin-left:5px;font-size:12px;font-weight:600;line-height:1.6;vertical-align:super;text-decoration:none;color:var(--green);background:#dfece5;padding:1px 4px;border-radius:3px}
+details{background:#fffefa;border:1px solid var(--rule);border-radius:10px;margin-top:18px}summary{font-weight:600;color:var(--green);padding:14px 18px;font-size:15px}.detailbody{padding:0 18px 20px;font-size:15px}.detailbody ol{padding-left:22px}.thread{display:grid;grid-template-columns:8.1em 1fr 6em;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule)}.thread small{color:var(--muted)}
+.lab{padding:28px 32px;margin-bottom:20px}.labtitle{gap:14px;margin-bottom:14px}.labtitle span{color:#fff;background:var(--green);padding:3px 10px;border-radius:5px;font-size:13px;font-weight:bold;flex:none}.labtitle h3{font-size:24px}.chart{padding:22px 24px;background:#f5f6f1;margin:20px 0 26px;border-radius:9px}.chartlegend{justify-content:flex-end;gap:22px;margin:0 0 14px;font-size:13px}.chartlegend i{display:inline-block;background:#879997;width:10px;height:10px;margin-right:5px}.chartlegend span+span i{background:#167364}.duobar{display:grid;grid-template-columns:148px 1fr;gap:18px;align-items:center;margin-top:10px;font-size:14px}.duobar span{display:flex;gap:9px;align-items:center;font-family:var(--mono);line-height:1.6}.duobar i{height:12px;background:#167364}.duobar span:first-child i{background:#879997}.lab .two{gap:5%}.lookup{margin-top:23px;background:#edf2ec;padding:20px;border-radius:10px}.lookup label{font-weight:bold}.lookup select{font-size:15px}#ranking{font-size:14px}#ranking .split{margin-top:16px}#ranking .split>div{padding:17px;border-radius:9px;background:white}#ranking p{margin:7px 0}#ranking ol{padding-left:19px}#ranking li,.corpus li{padding:5px 0}.found{color:var(--green);font-weight:bold}.score{color:var(--green);font-size:50px;font-weight:800;line-height:1.35}.score small{font-size:22px}.ocrsample div{display:flex;align-items:center;justify-content:space-around;margin-top:10px;font-size:22px}.ocrsample code:last-child{color:var(--hot)}.ocrgrid{display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:1px;background:#d7ddd8;margin-top:12px;border:1px solid #d7ddd8}.ocrgrid>*{padding:8px;background:#f7faf6;overflow-wrap:anywhere;font-size:14px}.ocrgrid .miss{background:#ffe5d9;color:#963d20}.ocrgrid b{background:#e8efeb}.export{gap:24px}.export p{max-width:49em;margin:3px 0 0}.export .actions{margin:0;flex-shrink:0}.note{padding:20px 26px;border-left:4px solid var(--orange);background:#f5ecdd;margin-top:21px}.note p,.contest p{margin-top:4px}.timeline article{display:grid;grid-template-columns:22% 1fr;gap:3%;border-top:1px solid #c8d4cb;padding:24px 0}.timeline article>span{font-size:16px}.timeline b{color:var(--green)}.detailbody button{margin-top:12px}.contest{background:#173f3c;color:white;padding:24px 28px;margin-top:22px;border-radius:12px}.contest b{font-size:20px;color:#fac7a5}.contest p{color:#e9f1ed}.sources{gap:0 34px}.sources a{display:flex;gap:12px;text-decoration:none;font-size:15px;border-top:1px solid var(--rule);padding:11px 0;align-items:baseline}.sources i{font:13px var(--mono);color:var(--muted)}.sources span{margin-left:auto}footer .wrap{padding:26px 0 42px;gap:10px;flex-wrap:wrap}
+@media(max-width:965px){.wrap{width:92%}.hero{gap:4%;padding:42px 0}.big{font-size:16px}.evidence,.journey{grid-template-columns:1fr}.evidence article,.journey>div{padding:18px 22px}.evidence article>div{margin:10px 0;padding-top:8px}.evidence h3,.journey h3{margin:3px 0}.evidence p,.journey p{margin-top:5px}.export{flex-wrap:wrap}.stagehead,.scenario{padding-inline:22px}#steps{margin-inline:22px}#app,.lab{padding:22px}.sheet{padding:17px}.row{grid-template-columns:1fr 1.5fr 1.5fr;gap:14px}.brand small{display:none}.sec{grid-template-columns:77px 1fr}.gridpaper{background-position:0 4px}.brief strong{font-size:18px}}
+@media(max-width:760px){.nav{display:block;padding:9px 0 8px}.brand{font-size:18px}.brand svg{height:25px;width:26px}.brand small{display:block}.nav nav{margin-top:6px;justify-content:space-between;gap:2px;flex-wrap:wrap}.nav nav a{font-size:12px;letter-spacing:-.02em;line-height:1.85}html{scroll-padding-top:102px}.hero,.brief,.sec,.split,.two,.sources,.row,.timeline article{grid-template-columns:minmax(0,1fr);gap:14px}.hero{padding:32px 0 26px;gap:24px}.blueprint{max-width:450px;width:100%;margin:auto}.big{max-width:none}.quiet{margin-top:14px}.brief{gap:8px;padding:20px 0}.brief strong{display:inline;margin-left:12px}.kicker{font-size:12px}h1{font-size:clamp(33px,9.5vw,50px);margin:13px 0}.block{padding:34px 0}.sec{gap:5px;margin-bottom:21px}.stagehead{padding:12px 15px}.stagehead span{font-size:12px}.scenario{padding:12px 12px 5px;gap:4px;flex-wrap:wrap}.seg button{font-size:12px;min-height:32px;padding:5px 9px}.link{font-size:13px}.sheet{padding:15px}.sheet .micro{margin-bottom:7px}.gridpaper{background-image:none}.alg{font-size:15px;line-height:1.55}.bigcode{padding:0;margin:8px 0}.primary,.ghost{font-size:14px;min-height:42px;padding:10px 15px}.actions{margin-top:20px}#steps{margin:0 12px;gap:6px}#steps li{font-size:12px;padding:7px 0;letter-spacing:-.04em}#steps li:before{display:block;font-size:11px}#app{padding:19px 14px}#app>h3,.labtitle h3{font-size:20px}#app p{font-size:15px}.stagehead>div>span{display:none}.caption{display:block}.caption b{display:block}.candidates button{display:block;padding:12px}.candidates button span{display:block;margin-bottom:4px}.candidates i{display:none}.panel,.lab,.note,.ocrsample,.contest{padding:17px}.row{padding:17px;gap:5px}.row.labels{display:none}.row p+p:before{content:'验证　';font-weight:bold;color:var(--green)}.tech .row p+p:before{content:'备选　'}.chart{padding:14px}.chartlegend{justify-content:flex-start;flex-wrap:wrap;gap:3px 14px}.duobar{grid-template-columns:minmax(0,1fr);gap:2px}.labtitle{gap:8px;align-items:start}.lookup{padding:12px}#ranking .split>div{padding:12px}.ocrgrid{grid-template-columns:1.3fr repeat(4,1fr)}.ocrgrid>*{font-size:11px;padding:4px 3px}.thread{grid-template-columns:1fr auto;gap:4px}.thread small{grid-column:1/-1}.bar{grid-template-columns:7em 1fr 14px}.export{gap:12px}.timeline article{gap:7px}.detailbody{padding-inline:12px}.target{gap:5px}.contest b{font-size:17px}.subtle{gap:22px}.brand small{font-size:11px}footer{font-size:12px}.lab,.stage{border-radius:11px}}
+@media(max-width:374px){.nav nav a{font-size:11px}.hero h1{font-size:31px}.seg button{padding:4px 6px}.stage .link{font-size:12px}.actions{gap:6px}.ghost,.primary{padding:9px 11px}.export .ghost{font-size:13px}.wrap{width:93%}.bar{font-size:13px}.brief strong{font-size:16px}}
+@media print{body{font-size:10pt;background:white}header,.controls,.actions,#try .stage,.caption,.blueprint,footer,.scenario,button{display:none!important}#try:after{content:'交互原型请在浏览器中打开 HTML 体验。'}html{scroll-padding-top:0}.wrap{width:100%}.hero,.sec,.timeline article,.brief{display:block;padding:10px 0}h1{font-size:28pt}.block{padding:16px 0}.row,article,.chart,.ocrsample,.note,.contest,.sources a,.sheet{break-inside:avoid}.lab,.rows,.panel{overflow:visible;display:block;padding:12px}h2,h3,summary{break-after:avoid}.contest,.contest p,.contest b{color:var(--ink);background:none}.num{font-size:11px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body id="start">
+<header><div class="wrap nav">
+<a class="brand" href="#start"><svg aria-hidden="true" width="34" height="32" viewBox="0 0 34 32"><path fill="#10534a" d="M1 2 15 5V30L1 27Z"/><path fill="#d85831" d="M18 5 32 2V27L18 30Z"/><path fill="none" stroke="white" stroke-width="2" d="M11 10 6 9V21L11 22M22 10 27 9V21L22 22"/></svg>对页 <small>产品研究　01</small></a>
+<nav><a href="#try">走一遍</a><a href="#need">需求证据</a><a href="#test">技术实测</a><a href="#build">产品取舍</a><a href="#plan">验证计划</a><a href="#ref">来源</a></nav>
+</div></header>
+<main>
+<section class="top"><div class="wrap hero">
+<div><div class="kicker"><i></i> 西北区域赛　/　AI 赋能学习生产力</div>
+<h1>笔记和课件差一行，<br>该信<span>哪一版？</span></h1>
+<p class="big">「对页」是给算法课学生的条件对照笔记。圈出存疑的一行，找回讲义里的前提，亲手跑一次反例，再决定要不要改。</p>
+<div class="actions"><a class="primary" href="#try">体验一次纠错 <span>↓</span></a><a class="ghost" href="#need">为什么选它</a></div>
+<p class="quiet">核心方案 v0.1　/　2026.12.31　/　公开资料调研与离线试验</p>
+</div>
+<div class="blueprint" role="img" aria-label="示意图。课件与笔记的右界更新相差减一，先检查待查区间是否包含右端点。">
+<div class="figtop"><b>01　/　课堂留疑</b><span>二分查找　·　下界</span></div>
+<div class="paper front"><div>课件　p.08 <i></i></div><code>r = n<br>while l &lt; r<br><mark>r = mid</mark></code></div>
+<div class="paper back"><div>我的笔记 <i></i></div><code>r = n<br>while l &lt; r<br>r = mid <strong>− 1</strong></code></div>
+<svg class="scribble" viewBox="0 0 410 240" aria-hidden="true"><path d="M161 158 C159 208 255 208 311 176 M299 174 L313 175 L307 187" fill="none" stroke="#fbac75" stroke-width="2.3" stroke-linecap="round"/></svg>
+<div class="fignote">右端点还在待查区间里吗？</div></div></div></section>
+<div class="wrap">
+<div class="brief"><div><span class="eyebrow">推荐决策</span><strong>先做一次课后的核对</strong></div><p>假设能接触算法课学生与助教，先用一份课件和一张笔记验证。输入来自手机，输出是一张带出处、失败样例和学生解释的复习卡。<b>最值得验证的是学生会不会主动带来自己的两份材料。</b>没有真实需求证据前，暂缓开发整套知识库。</p></div>
+<section class="block" id="try">
+<div class="sec"><div class="num">01 / 05</div><div><h2>从圈出一行，到自己做对</h2><p>你刚复习完二分查找。课件写 <code>r = mid</code>，笔记多了一个 <code>− 1</code>。它真的错了吗？</p></div></div>
+<div class="stage">
+<div class="stagehead"><div><b>对页</b> <span>　算法与数据结构　/　课后复核</span></div><span class="badge">可交互 · 模拟课堂</span></div>
+<div class="scenario"><div class="seg" id="cases" aria-label="选择课堂情况"><button data-case="0" aria-pressed="true">笔记 A</button><button data-case="1" aria-pressed="false">笔记 B</button><button data-case="2" aria-pressed="false">缺页照片</button></div><button class="link" id="reset">重新体验 ↺</button></div>
+<ol id="steps"><li>核对原稿</li><li>找课件</li><li>跑反例</li><li>带走一张卡</li></ol>
+<div id="app" tabindex="-1" aria-live="polite"><p>请在浏览器中启用 JavaScript 来体验交互。调研结论和技术数据可直接阅读。</p></div>
+</div>
+<div class="caption"><b>演示边界</b><span>课堂照片用排版模拟。识别行与检索顺序取自下方实际试验，页面回放预计算结果。数组、轨迹和练习答案在浏览器实时计算。页面不上传、不调用在线模型，重置或刷新即清空作答。</span></div>
+</section>
+<section class="block" id="need">
+<div class="sec"><div class="num">02 / 05</div><div><h2>学生卡住时，正在做什么？</h2><p>先看公开提问里的具体行为，再决定产品从哪一步介入。</p></div></div>
+<div class="evidence">
+<article><span>观察 01　/　写法混用</span><h3>几个符号要配套改</h3><p>提问者把循环条件、左右端更新放在同一个问题里，想知道选择依据。另一个人列出了六处连带变化。</p><div>让用户一起核对目标、初始右界和相遇时是否继续。</div><a href="https://stackoverflow.com/q/57194118" target="_blank" rel="noopener">原帖 57194118 ↗</a>　<a href="https://stackoverflow.com/q/51253721" target="_blank" rel="noopener">51253721 ↗</a></article>
+<article><span>观察 02　/　找不到反例</span><h3>试了几次都对，能放心吗？</h3><p>有人把循环条件改成两端不等，想请别人找出失败场景。另一人比较两份实现，手推到同一状态不断重复。</p><div>展示第一个能区分两版的输入，以及第一次分歧。</div><a href="https://stackoverflow.com/q/76844174" target="_blank" rel="noopener">原帖 76844174 ↗</a>　<a href="https://stackoverflow.com/q/24348613" target="_blank" rel="noopener">24348613 ↗</a></article>
+<article><span>观察 03　/　试错通过</span><h3>换个返回值就通过了</h3><p>提问者描述自己遇到错答就切换 low 和 high，有时能通过测试，却说不清选择理由。不同题目的目标也可能已经改变。</p><div>先问要找哪一个位置。变式题同时检查结果和理由。</div><a href="https://stackoverflow.com/q/76728156" target="_blank" rel="noopener">原帖 76728156 ↗</a>　<a href="https://stackoverflow.com/q/75118366" target="_blank" rel="noopener">75118366 ↗</a></article>
+</div>
+<div class="two panel">
+<div><h3>公开提问如何取样</h3><p>通过 Stack Exchange API 检索带 <code>binary-search</code> 标签且标题匹配 <code>binary search</code> 的帖子。按得票、创建时间降序各取 100 条，去重后浏览 <b>199 条标题</b>。按边界、返回、变体和卡死等线索目的性选读 25 篇正文，为每篇标一个主要问题。</p><p class="small">样本跨 2014–2025 年，单人归类。英文社区用户身份不明，选读有偏。图中计数只描述这 25 篇，不能推算大学生比例。</p></div>
+<div class="bars"><div class="bar"><span>循环条件</span><i style="width:100.0%"></i><b>8</b></div><div class="bar"><span>边界更新</span><i style="width:37.5%"></i><b>3</b></div><div class="bar"><span>目标与返回</span><i style="width:75.0%"></i><b>6</b></div><div class="bar"><span>卡死与错答</span><i style="width:50.0%"></i><b>4</b></div><div class="bar"><span>其他与变体</span><i style="width:50.0%"></i><b>4</b></div></div></div>
+<details><summary>查看 25 条提问的归类、摘要与原帖</summary><div class="detailbody"><p>以下是问题摘要，未引用用户身份。标记「票」和「新」分别指得票排序和时间排序中的位置。公开列表会随时间变化。<a href="https://api.stackexchange.com/2.3/search/advanced?order=desc&amp;sort=votes&amp;tagged=binary-search&amp;title=binary%20search&amp;site=stackoverflow&amp;pagesize=100" target="_blank" rel="noopener noreferrer">按得票 ↗</a>　<a href="https://api.stackexchange.com/2.3/search/advanced?order=desc&amp;sort=creation&amp;tagged=binary-search&amp;title=binary%20search&amp;site=stackoverflow&amp;pagesize=100" target="_blank" rel="noopener noreferrer">按时间 ↗</a></p><div class="thread"><small>循环条件 · 票25</small><span>比较两种循环条件，同时追问左右端更新为何不同。</span><a href="https://stackoverflow.com/q/57194118" target="_blank" rel="noopener noreferrer">57194118 ↗</a></div><div class="thread"><small>循环条件 · 票30</small><span>对两种退出条件各自适用的情况感到困惑。</span><a href="https://stackoverflow.com/q/35256433" target="_blank" rel="noopener noreferrer">35256433 ↗</a></div><div class="thread"><small>循环条件 · 票31</small><span>对照百科和其他示例，问循环条件为何带等号。</span><a href="https://stackoverflow.com/q/35613574" target="_blank" rel="noopener noreferrer">35613574 ↗</a></div><div class="thread"><small>循环条件 · 票71</small><span>对比两版起止指针的相遇条件。</span><a href="https://stackoverflow.com/q/44231413" target="_blank" rel="noopener noreferrer">44231413 ↗</a></div><div class="thread"><small>循环条件 · 票83</small><span>竞赛时面对三种循环条件不知道如何挑选。</span><a href="https://stackoverflow.com/q/30928268" target="_blank" rel="noopener noreferrer">30928268 ↗</a></div><div class="thread"><small>循环条件 · 新13</small><span>如何在三种终止条件间作决定。</span><a href="https://stackoverflow.com/q/78887549" target="_blank" rel="noopener noreferrer">78887549 ↗</a></div><div class="thread"><small>循环条件 · 新14</small><span>两份实现只改了循环条件，想知道何时会失效。</span><a href="https://stackoverflow.com/q/78871683" target="_blank" rel="noopener noreferrer">78871683 ↗</a></div><div class="thread"><small>循环条件 · 新55</small><span>用不等代替小于等于却找不到失败输入。</span><a href="https://stackoverflow.com/q/76844174" target="_blank" rel="noopener noreferrer">76844174 ↗</a></div><div class="thread"><small>边界更新 · 票84</small><span>为什么右界有时取中点，有时再减一。</span><a href="https://stackoverflow.com/q/67030902" target="_blank" rel="noopener noreferrer">67030902 ↗</a></div><div class="thread"><small>边界更新 · 票95</small><span>一个例题列出六处连带选项，包括更新和返回。</span><a href="https://stackoverflow.com/q/51253721" target="_blank" rel="noopener noreferrer">51253721 ↗</a></div><div class="thread"><small>边界更新 · 新62</small><span>每次仅向前一步和跳到中点之后有什么区别。</span><a href="https://stackoverflow.com/q/76437101" target="_blank" rel="noopener noreferrer">76437101 ↗</a></div><div class="thread"><small>目标与返回 · 票35</small><span>教程里上下边界搜索的目标如何区分。</span><a href="https://stackoverflow.com/q/28389065" target="_blank" rel="noopener noreferrer">28389065 ↗</a></div><div class="thread"><small>目标与返回 · 票36</small><span>改动不等号和返回条件，仍分不清四种边界查询。</span><a href="https://stackoverflow.com/q/30805642" target="_blank" rel="noopener noreferrer">30805642 ↗</a></div><div class="thread"><small>目标与返回 · 票57</small><span>相等元素有多个时，如何理解返回位置的变体。</span><a href="https://stackoverflow.com/q/34091831" target="_blank" rel="noopener noreferrer">34091831 ↗</a></div><div class="thread"><small>目标与返回 · 新49</small><span>求最小速度时不确定最后返回哪个指针。</span><a href="https://stackoverflow.com/q/77085608" target="_blank" rel="noopener noreferrer">77085608 ↗</a></div><div class="thread"><small>目标与返回 · 新58</small><span>解不同问题时会尝试互换返回值直到通过。</span><a href="https://stackoverflow.com/q/76728156" target="_blank" rel="noopener noreferrer">76728156 ↗</a></div><div class="thread"><small>目标与返回 · 新87</small><span>想知道应该返回中点、下界还是上界。</span><a href="https://stackoverflow.com/q/75118366" target="_blank" rel="noopener noreferrer">75118366 ↗</a></div><div class="thread"><small>卡死与错答 · 票67</small><span>手写实现无法退出，询问如何修正。</span><a href="https://stackoverflow.com/q/21449278" target="_blank" rel="noopener noreferrer">21449278 ↗</a></div><div class="thread"><small>卡死与错答 · 票81</small><span>两个实现中一个反复到达相同位置。</span><a href="https://stackoverflow.com/q/24348613" target="_blank" rel="noopener noreferrer">24348613 ↗</a></div><div class="thread"><small>卡死与错答 · 新8</small><span>二维矩阵查找，稍改几处就超时或答错。</span><a href="https://stackoverflow.com/q/79522282" target="_blank" rel="noopener noreferrer">79522282 ↗</a></div><div class="thread"><small>卡死与错答 · 新86</small><span>元素不存在时中点反复不变。</span><a href="https://stackoverflow.com/q/75142963" target="_blank" rel="noopener noreferrer">75142963 ↗</a></div><div class="thread"><small>其他与变体 · 新43</small><span>初学 Java，问返回控制流和中点计算。</span><a href="https://stackoverflow.com/q/77443970" target="_blank" rel="noopener noreferrer">77443970 ↗</a></div><div class="thread"><small>其他与变体 · 新45</small><span>旋转数组最小值对左右端的判断为何不同。</span><a href="https://stackoverflow.com/q/77346927" target="_blank" rel="noopener noreferrer">77346927 ↗</a></div><div class="thread"><small>其他与变体 · 新63</small><span>不返回首尾下标时函数为什么仍能工作。</span><a href="https://stackoverflow.com/q/76434680" target="_blank" rel="noopener noreferrer">76434680 ↗</a></div><div class="thread"><small>其他与变体 · 新84</small><span>双指针问题中照搬二分步长可能跳过答案。</span><a href="https://stackoverflow.com/q/75205460" target="_blank" rel="noopener noreferrer">75205460 ↗</a></div></div></details>
+<div class="two subtle">
+<div><h3>中文资料给出了两种合法写法</h3><p>《代码随想录》并列讲解两种区间，《labuladong》先区分查找目标。它们支持“不同资料可能都成立”这个设计前提。精确命中与找下界的返回规则不同，产品第一步必须核对任务。<a class="ref" href="#ref-carl" title="代码随想录 · 704 二分查找">04</a><a class="ref" href="#ref-labu" title="labuladong · 二分搜索框架">05</a><a class="ref" href="#ref-bisect" title="Python 文档 · bisect_left 与 bisect_right">06</a></p></div>
+<div><h3>还缺一条关键证据</h3><p>公开提问证明有人解释不清边界。它们没有证明困惑源于笔记与课件相冲突，也没有证明拍照比直接粘贴代码方便。首轮观察要允许学生选择已有工具，记录他们是否真的回看原资料。</p></div>
+</div>
+<h3 class="subhead">学生已有的办法，哪些值得保留？</h3>
+<div class="rows"><div class="row labels"><b>已有办法</b><b>已经能完成的环节</b><b>用同一份作业检验对页的增量</b></div>
+<div class="row"><b>NotebookLM <a class="ref" href="#ref-notebook" title="Google · NotebookLM 学习功能">07</a></b><p>从材料生成复习卡、测验与学习指导。</p><p>给同一组课件与笔记，比较找到关键前提的用时、误改合法写法的次数。</p></div>
+<div class="row"><b>Genio Notes <a class="ref" href="#ref-genio" title="Genio Notes · 课堂记录与转写">08</a></b><p>课堂录音、带时间戳的转写、手写及课件记录。</p><p>保留课上标记，验证课后能否更快锁定影响结论的两行。</p></div>
+<div class="row"><b>Python Tutor <a class="ref" href="#ref-tutor" title="Python Tutor · 单步可视化">09</a></b><p>输入代码后逐步查看变量和调用状态。</p><p>让对照组也能运行代码，测试自动挑选反例能否节约试输入的时间。</p></div>
+<div class="row"><b>同学或助教帮看</b><p>可以追问真正的困惑，也能判断学生的上下文。</p><p>原型无法确定时导出两段原文和一个具体问题，交给同伴继续看。</p></div></div>
+<p class="small">前三项据产品公开说明，尚未用同材料做竞品实测。具体版本与可用性需在试点时记录。对页的差异化假设是把出处、可执行反例和学生的决定保存在同一处。</p>
+</section>
+<section class="block" id="test">
+<div class="sec"><div class="num">03 / 05</div><div><h2>让两个模型先试着做一次</h2><p>在 Linux CPU 上用固定版本的 ONNX 模型推理，保留每条输入和输出。测试材料为本次自编，未测真实手机、课堂照片或手写识别。</p></div></div>
+<div class="lab">
+<div class="labtitle"><span>实验 A</span><h3>光说“这里为什么要减一”，能找回哪一页？</h3></div>
+<p>写了 18 段易混淆的算法讲义，为其中 12 段各写一个术语问题、一个口语改述。每问指定一个目标段。下表统计目标段排在前三的次数，分母均为 24。</p>
+<div class="chart"><div class="chartlegend"><span><i></i>只给问题</span><span><i></i>问题 + 核准的笔记行</span></div><div class="duobar"><b>字符匹配</b><div><span><i style="width:70.83%"></i>17</span><span><i style="width:79.17%"></i>19</span></div></div><div class="duobar"><b>BGE 语义检索</b><div><span><i style="width:62.50%"></i>15</span><span><i style="width:83.33%"></i>20</span></div></div><div class="duobar"><b>融合排序 RRF</b><div><span><i style="width:62.50%"></i>15</span><span><i style="width:87.50%"></i>21</span></div></div></div>
+<div class="two"><div><h3>原始问题</h3><p>用术语提问，字符检索和 BGE 都达到 12/12。换成口语，字符检索只命中 5/12，BGE 只命中 3/12。第一版要提供手选页码，并保留字符检索作对照。</p></div><div><h3>追加笔记后</h3><p>融合排序从 15/24 到 21/24，首位只中 16/24。笔记 B 的第一名甚至是“严格大于”。因此展示候选，并明确核对查找目标。<b>这个追加实验给了更多人工信息</b>，不能把变化归功于模型本身。</p></div></div>
+<div class="lookup controls"><label for="question">打开一条查询，检查排名变化</label><select id="question"></select><div id="ranking" aria-live="polite"></div></div>
+<details><summary>方法、完整语料与可能的偏差</summary><div class="detailbody"><p>字符法对去空白、小写化后的单字与相邻双字频次做余弦相似度。BGE-small-zh-v1.5 量化版用推荐中文查询前缀、CLS 归一化向量和内积。两份名次从 1 开始，RRF 将各自 1 / (60 + 名次) 相加。同分按片段编号。<a class="ref" href="#ref-bge" title="BAAI · bge-small-zh-v1.5 模型与用法">12</a><a class="ref" href="#ref-xenova" title="Xenova · BGE 量化权重与分词配置">13</a></p><p>每个主题的两问共享一条预先写好的模拟笔记，追加试验在看过首轮结果后设计，未使用 OCR 输出。编写者同时指定单一目标，其他片段可能也有帮助。语料短、干扰少，缺少跨班留出集，不能外推到整学期材料。</p><ol class="corpus"><li>二分下界。第一个不小于 x 的下标。左闭右开，r = n，while l &lt; r，a[mid] &gt;= x 时 r = mid。</li><li>二分下界。第一个不小于 x 的下标。双闭区间，r = n - 1，while l &lt;= r，a[mid] &gt;= x 时 r = mid - 1。</li><li>二分上界。找第一个严格大于 x 的位置。左闭右开，若 a[mid] &lt;= x 则 l = mid + 1。</li><li>精确查找。找到任意一个等于 x 的元素就返回 mid，若不存在就返回 -1。</li><li>二分求最后一个符合要求的位置。使用向上取整的中点，避免更新左端时陷入死循环。</li><li>旋转数组的最小值。对比中点与右端点的值，判断分界点在哪一半。</li><li>前缀和。P[i] 存前 i 项的总和。左闭右开区间 [l,r) 的和为 P[r] - P[l]。</li><li>前缀和。P[i] 存前 i 项的总和。双闭区间 [l,r] 的和为 P[r+1] - P[l]。</li><li>差分。把闭区间 [l,r] 全部加上 v，在 l 处加 v，在 r+1 处减 v。</li><li>滑动窗口求和。元素全是正数时，区间和过大就右移左指针，缩小窗口。</li><li>左闭右开的数组切片。a[l:r] 的长度为 r - l，不包括右端元素。</li><li>二分查找复杂度。每轮将有序数组的搜索范围缩小约一半，比较次数为对数级。</li><li>浮点二分。比较右界和左界的差与精度阈值，满足误差要求时停止。</li><li>二叉搜索树。中序遍历会按照从小到大的顺序输出节点值。</li><li>归并排序。先分成两个子数组，再合并两个有序序列，元素相等时先取左边。</li><li>快慢指针。寻找单向链表中点，快指针每次走两步，慢指针每次走一步。</li><li>插入排序。在有序前缀中查找插入位置，把更大的元素整体右移。</li><li>二分答案。求满足时间上限的最小速度，根据候选速度计算需要的小时数。</li></ol></div></details>
+</div>
+<div class="lab">
+<div class="labtitle"><span>实验 B</span><h3>连印刷体里的小写 l 都会认错</h3></div>
+<div class="two"><div><div class="score">32 <small>/ 48 行</small></div><p>PP-OCRv5 移动识别模型。12 个表达式，2 种字体，16 和 32 像素两档字号。只忽略空白。等宽字体 20/24，比例字体 12/24。预先裁好的文本行省去了定位误差。<a class="ref" href="#ref-paddle" title="PaddlePaddle · PP-OCRv5 移动识别模型">14</a></p></div>
+<div class="ocrsample"><small>实测样例　/　DejaVu Sans　16 px</small><div><code>l &lt; r</code> <span>→</span> <code>| &lt;r</code></div><p>左边界变量被识别成竖线。原图必须始终可回看，关键变量、比较符与下标逐一确认，无法识别时允许重录。</p></div></div>
+<details><summary>逐项核对 48 个识别结果</summary><div class="detailbody"><p>DejaVu 两种字体黑字白底，保持比例缩放到高 48 像素，右侧补齐，按 CTC 贪心解码。浅红底表示与输入不一致。未加入倾斜、反光、拍摄模糊或手写，不能把行一致率当作真机准确率。</p><div class="ocrgrid"><b>原文</b><b>等宽 16</b><b>等宽 32</b><b>比例 16</b><b>比例 32</b><code>l &lt; r</code><code class="hit">l &lt;r</code><code class="hit">l&lt;r</code><code class="miss">| &lt;r</code><code class="miss">|&lt;r</code><code>l &lt;= r</code><code class="hit">l&lt;=r</code><code class="hit">l&lt;=r</code><code class="miss">| &lt;= r</code><code class="miss">|&lt;= r</code><code>l ≤ r</code><code class="hit">l≤ r</code><code class="hit">l≤r</code><code class="miss">| ≤ r</code><code class="miss">|≤r</code><code>r = n</code><code class="hit">r = n</code><code class="hit">r= n</code><code class="hit">r = n</code><code class="hit">r=n</code><code>r = n - 1</code><code class="hit">r=n - 1</code><code class="hit">r= n - 1</code><code class="hit">r = n - 1</code><code class="hit">r= n - 1</code><code>r = mid</code><code class="hit">r = mid</code><code class="hit">r = mid</code><code class="hit">r = mid</code><code class="hit">r = mid</code><code>r = mid - 1</code><code class="hit">r = mid - 1</code><code class="hit">r = mid - 1</code><code class="hit">r = mid - 1</code><code class="hit">r = mid - 1</code><code>a[mid] &gt;= x</code><code class="hit">a[mid]&gt;=x</code><code class="hit">a[mid] &gt;=x</code><code class="hit">a[mid] &gt;= x</code><code class="hit">a[mid] &gt;= x</code><code>a[mid] &gt; x</code><code class="hit">a[mid] &gt;x</code><code class="miss">a[mid] &gt;×</code><code class="hit">a[mid] &gt; x</code><code class="hit">a[mid] &gt; x</code><code>l = mid + 1</code><code class="hit">l = mid + 1</code><code class="hit">l = mid + 1</code><code class="miss">| = mid + 1</code><code class="miss">| = mid + 1</code><code>P[r] - P[l]</code><code class="miss">P[r] - P[]</code><code class="miss">P[r] - P[t]</code><code class="miss">P[r] - P[I]</code><code class="miss">P[r] - P[I]</code><code>P[r+1] - P[l]</code><code class="miss">P[r+1] - P[t]</code><code class="hit">P[r+1] - P[l]</code><code class="miss">P[r+ 1] - P[I]</code><code class="miss">P[r+1] - P[I]</code></div></div></details>
+</div>
+<div class="export"><div><b>带走原始结果</b><p>数据含全部名次、目标片段、识别结果、提问编号与归类。脚本可重跑模型实验，需 Python 环境、字体和约 41 MB 模型配置及权重。阅读本页无需联网。</p></div><div class="actions controls"><button class="ghost" id="json">数据 JSON ↓</button><button class="ghost" id="py">复现脚本 ↓</button></div></div>
+</section>
+<section class="block" id="build">
+<div class="sec"><div class="num">04 / 05</div><div><h2>一个入口，一张可以回查的卡</h2><p>暂定名「对页」。第一位用户是学过循环、正在复习数据结构的大学生。触发点是他手上恰好有两份看起来不一致的材料。</p></div></div>
+<div class="journey">
+<div><em>课中　/　留疑</em><h3>拍一处</h3><p>导入老师允许使用的讲义。上课拍笔记或截屏，圈一行，随手标记页码。来不及就只存图，稍后继续。</p></div>
+<div><em>自习　/　对照</em><h3>问一个关键问题</h3><p>本例先问“找相等、首个不小于，还是首个更大？”再并排看循环条件。来源不足时允许一直保留为疑问。</p></div>
+<div><em>复习　/　回看</em><h3>留下自己的解释</h3><p>点回原稿、查看反例、用自己的话记录为什么。下次先做一道新题，再看旧卡。答错可回到上次的分歧步骤。</p></div>
+</div>
+<div class="note"><b>最小范围</b><p>先支持一门课、一份可选中文字的 PDF、一张裁切笔记截图和两种标准下界模板。录音、全课转写、多人同步、任意代码执行和跨学期知识图谱暂缓。只有当学生确实频繁回听，才补充经授权的短音频和时间戳。</p></div>
+<h3 class="subhead">首版实现与失败时的去路</h3>
+<div class="rows tech"><div class="row labels"><b>环节</b><b>优先实现</b><b>失败时怎么做</b></div>
+<div class="row"><b>01　移动采集</b><p>Android 原生 Kotlin + Compose。CameraX 采图，Room 保存本地卡片和修订记录。按文件版本、页码和归一化框坐标定位。<a class="ref" href="#ref-cam" title="Android · CameraX 相机">16</a><a class="ref" href="#ref-room" title="Android · Room 本地存储">17</a></p><p>不能拍摄就粘贴文本或选截图。PDF 无文本层，先让学生选页和确认短句，不要求整本识别。</p></div>
+<div class="row"><b>02　读出符号</b><p>复用 PP-OCRv5 单行模型。裁剪由用户控制，保留原图与识别行。手写照片需要另外验证。数字墨迹识别要求笔画轨迹。<a class="ref" href="#ref-paddle" title="PaddlePaddle · PP-OCRv5 移动识别模型">14</a><a class="ref" href="#ref-ink" title="ML Kit · 数字墨迹与图像识别的输入区别">15</a></p><p>关键位置不在允许的符号集合中就高亮。即便成句也要确认，尤其是少了一个等号而仍符合语法的情况。</p></div>
+<div class="row"><b>03　找回资料</b><p>先缩到当前课程，按页切段、保留标题。短句字符匹配与 BGE 各排一次，展示融合前三与手选入口。仅在实测有增益时保留向量分支。<a class="ref" href="#ref-ort" title="ONNX Runtime · 移动端部署">18</a></p><p>候选都不对就手选原页。若检索很慢，立即显示本地字符结果。权重体积不代表峰值内存，需真机测冷启动和 P95。</p></div>
+<div class="row"><b>04　核对条件</b><p>自研有限模板填槽。记录查找目标、初始 l/r、循环谓词、取整、分支更新和返回值。每个值附来源及确认状态。只演算确认过的白名单规则。</p><p>目标不同先分题，缺字段先追问，超出模板仅并排原文。两套标准写法可依据不变量解释。有限测试没找到反例时只标“本次未发现”。</p></div>
+<div class="row"><b>05　修订与复测</b><p>自研双轨迹和失效处理。学生确认后另存派生卡，纠正原识别时作废依赖它的结论，允许撤销。原稿始终可回查。</p><p>默认本地处理，建议可关闭。删除课程时清理裁图、索引、卡片及衍生缓存。研究导出另行征得同意，去除身份信息。</p></div></div>
+<div class="two subtle"><div><h3>AI 贡献如何让评委看见</h3><p>同一张笔记依次演示手选页、字符检索、图中文字配合语义检索。记录找到可用证据的用时和操作次数。再关掉反例功能，观察学生还能否解释分歧。模型贡献与规则贡献分开报告。</p></div><div><h3>如何验证能扩到第二个知识点</h3><p>只追加“前缀和”。若 P[i] 为前 i 项之和，闭区间 [l,r] 用 P[r+1] − P[l]，半开区间 [l,r) 用 P[r] − P[l]。复用图文定位、字段确认和复测，重写区间规则。先记录新增标注量和开发工时。</p></div></div>
+<details><summary>为什么不把所有判断交给大模型？</summary><div class="detailbody"><p>本题关键难点是一个符号也可能改变含义。OCR 与语义模型用于降低找材料的成本。参考算法和显式规则容易复核，并且能返回导致错误的具体输入。若未来加入视觉语言模型，可让它给出“字段候选、原文框、未知项”，与 OCR 基线比较。课堂原件默认不出设备，不运行上传脚本，缺失值不能靠模型补齐。</p><p>本页只验证了文本行识别、检索排序与两套固定算法流程。Android 应用、自由拍照、讲义导入、笔迹、自动分段和端到端速度均待实测。</p></div></details>
+</section>
+<section class="block" id="plan">
+<div class="sec"><div class="num">05 / 05</div><div><h2>先验证，什么结果会让我们改主意？</h2><p>以下是建议试点和团队决策门槛，不是已经获得的用户数据。样本小，先看个案、错误与配对差异。</p></div></div>
+<div class="timeline">
+<article><span>第一步 · 需求</span><div><h3>先看最近一次真实作业，再展示原型</h3><p>计划招募 6 位近期学过二分的同学和 1 位助教。先不提“笔记冲突”，请学生复现一次卡住的过程。记录原来用什么、切了几个页面、改了哪处、靠什么确认。经同意只保留脱敏片段。</p><p><b>继续条件</b>　至少 3 人能展示跨材料的实际困惑，且至少 2 人愿意拿下一次作业回来试。若多为单段代码调试，就把入口缩成粘贴两段代码。若连对照都很少发生，停止这条路线。</p></div></article>
+<article><span>第二步 · 技术</span><div><h3>先检验最危险的“改对为错”</h3><p>收集 24 组获准使用的真材料，按识别错误、等价写法、实际混写、信息不足尽量均衡。两人分别标注，分歧由助教裁定。开发与验收按学生和讲义版本隔离，至少留出 12 组。原样记录缺类和失败。</p><p><b>继续条件</b>　逐个报告误改与未知。留出集中若出现将合法写法判错，暂停自动给修订建议。若语义检索在同等输入下没有提高前三命中或缩短复核时间，去掉该分支。另在两档手机各测 30 次热查询，目标 P95 不超过 2 秒，单列冷启动、包体和峰值内存。</p></div></article>
+<article><span>第三步 · 试用</span><div><h3>把当场修好和次日会做分开测</h3><p>拟招募 12 人，按基础水平配对，随机分两组，各 6 人。两组都能查同样的讲义、原稿并使用逐步可视化工具。实验组增加条件对照和反例。练习时间相同，次日闭卷换一道未见题，匿名盲评。高中数学 AI 试验发现当场练习与独立考试表现可能背离，文章回忆实验也显示延迟测验与即时结果不同。两项研究提供测量思路，学科差异限制了外推。<a class="ref" href="#ref-study" title="Bastani 等 · 数学学习中的 AI 辅助与撤除，PNAS 2025">10</a><a class="ref" href="#ref-recall" title="Roediger 与 Karpicke · 延迟回忆，2006">11</a></p><p><b>主要指标</b>　独立做对且解释正确的人数。结果和解释各 1 分，解释需指出右端是否包含及相遇时如何处理。次要指标是从打开材料到说明分歧的时间、合法版本误改数和放弃数。按组列原始人数、缺测与中位数。若只省时，产品承诺限于复核效率。</p></div></article>
+</div>
+<details><summary>展开访谈提纲与空白记录表</summary><div class="detailbody">
+<ol><li>请打开最近一次卡住的作业。从哪一步开始不确定？先带我重做当时的动作。</li><li>你看了哪些材料？当时为什么相信这一份？如果没有查过资料，也请照实说。</li><li>如果只留一张截图，过一周你还需要补什么，才能解释当时的决定？</li><li>试用后再问，哪一步最容易选错？你会删掉哪一步？下次会沿用哪个办法？</li></ol>
+<p>原型前后分开记录。只收集明确同意提供的材料，允许随时退出。不同意留图时只记录操作摘要。</p><button class="ghost controls" id="csv">下载空白观察表 CSV ↓</button></div></details>
+<div class="contest"><b>西北初赛　/　2027.01.15　18:00</b><p>按西北通知，报名与提交同日截止，项目计划书必交。优先完成需求观察和一组可复核的真材料。赛题附件第 11 页列出真实验证与用户可控等要求，手机端展示按全国通知基于 Android 开发。建议提交前再核查最新公告。<a class="ref" href="#ref-nw" title="西北区域赛通知 · 时间与提交材料">02</a><a class="ref" href="#ref-topic" title="大赛附件一 · 赛题 1，第 2–3、11 页">01</a><a class="ref" href="#ref-nat" title="全国通知 · 第 4 页，手机端要求">03</a></p></div>
+</section>
+<section class="block" id="ref"><div class="sec"><div class="num">附录</div><div><h2>资料与复核入口</h2><p>2026 年 12 月 31 日整理。原帖与试验明细在对应章节，可从当前页下载。前期的双方案对比供追溯选题过程。</p></div></div>
+<div class="sources"><a id="ref-topic" href="https://staticfile.eduplus.net/athena/richText/1230224757df426f932c1e33bccb4ba6.pdf" target="_blank" rel="noopener noreferrer"><i>01</i>大赛附件一 · 赛题 1，第 2–3、11 页<span>↗</span></a><a id="ref-nw" href="https://staticfile.eduplus.net/athena/richText/6cca98d671884a8b8054425fa421f5b6.pdf" target="_blank" rel="noopener noreferrer"><i>02</i>西北区域赛通知 · 时间与提交材料<span>↗</span></a><a id="ref-nat" href="https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf" target="_blank" rel="noopener noreferrer"><i>03</i>全国通知 · 第 4 页，手机端要求<span>↗</span></a><a id="ref-carl" href="https://programmercarl.com/0704.%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE.html" target="_blank" rel="noopener noreferrer"><i>04</i>代码随想录 · 704 二分查找<span>↗</span></a><a id="ref-labu" href="https://labuladong.online/algo/essential-technique/binary-search-framework/" target="_blank" rel="noopener noreferrer"><i>05</i>labuladong · 二分搜索框架<span>↗</span></a><a id="ref-bisect" href="https://docs.python.org/3/library/bisect.html" target="_blank" rel="noopener noreferrer"><i>06</i>Python 文档 · bisect_left 与 bisect_right<span>↗</span></a><a id="ref-notebook" href="https://blog.google/technology/google-labs/notebooklm-student-features/" target="_blank" rel="noopener noreferrer"><i>07</i>Google · NotebookLM 学习功能<span>↗</span></a><a id="ref-genio" href="https://genio.co/notes" target="_blank" rel="noopener noreferrer"><i>08</i>Genio Notes · 课堂记录与转写<span>↗</span></a><a id="ref-tutor" href="https://pythontutor.com/" target="_blank" rel="noopener noreferrer"><i>09</i>Python Tutor · 单步可视化<span>↗</span></a><a id="ref-study" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/" target="_blank" rel="noopener noreferrer"><i>10</i>Bastani 等 · 数学学习中的 AI 辅助与撤除，PNAS 2025<span>↗</span></a><a id="ref-recall" href="https://europepmc.org/article/MED/16507066" target="_blank" rel="noopener noreferrer"><i>11</i>Roediger 与 Karpicke · 延迟回忆，2006<span>↗</span></a><a id="ref-bge" href="https://huggingface.co/BAAI/bge-small-zh-v1.5" target="_blank" rel="noopener noreferrer"><i>12</i>BAAI · bge-small-zh-v1.5 模型与用法<span>↗</span></a><a id="ref-xenova" href="https://huggingface.co/Xenova/bge-small-zh-v1.5/tree/75c43b069aac4d136ba6bc1122f995fedcfd2781" target="_blank" rel="noopener noreferrer"><i>13</i>Xenova · BGE 量化权重与分词配置<span>↗</span></a><a id="ref-paddle" href="https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec_onnx/tree/ed152b8b495f84de93cda5709d768548a9127622" target="_blank" rel="noopener noreferrer"><i>14</i>PaddlePaddle · PP-OCRv5 移动识别模型<span>↗</span></a><a id="ref-ink" href="https://developers.google.com/ml-kit/vision/digital-ink-recognition" target="_blank" rel="noopener noreferrer"><i>15</i>ML Kit · 数字墨迹与图像识别的输入区别<span>↗</span></a><a id="ref-cam" href="https://developer.android.com/media/camera/camerax" target="_blank" rel="noopener noreferrer"><i>16</i>Android · CameraX 相机<span>↗</span></a><a id="ref-room" href="https://developer.android.com/training/data-storage/room" target="_blank" rel="noopener noreferrer"><i>17</i>Android · Room 本地存储<span>↗</span></a><a id="ref-ort" href="https://onnxruntime.ai/docs/tutorials/mobile/" target="_blank" rel="noopener noreferrer"><i>18</i>ONNX Runtime · 移动端部署<span>↗</span></a><a id="ref-earlier" href="https://github.com/Harbour-z/20th-Software-Innovation-Competition/blob/5faa0ce37f63da20d629d33336b83a387cdee8d3/reports/AI赋能学习生产力-双方案对比与融合建议-gpt.html" target="_blank" rel="noopener noreferrer"><i>19</i>仓库 · 双方案对比与融合建议，5faa0ce<span>↗</span></a></div>
+</section>
+
+</div></main>
+<footer><div class="wrap"><span>对页　·　西北区域赛选题研究　/　GPT 整理</span><a href="#start">回到页首 ↑</a></div></footer>
+<script type="application/json" id="data">{"models":{"ocr.onnx":"https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec_onnx/resolve/ed152b8b495f84de93cda5709d768548a9127622/inference.onnx","ocr.yml":"https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec_onnx/resolve/ed152b8b495f84de93cda5709d768548a9127622/inference.yml","bge.onnx":"https://huggingface.co/Xenova/bge-small-zh-v1.5/resolve/75c43b069aac4d136ba6bc1122f995fedcfd2781/onnx/model_quantized.onnx","bge.json":"https://huggingface.co/Xenova/bge-small-zh-v1.5/resolve/75c43b069aac4d136ba6bc1122f995fedcfd2781/tokenizer.json"},"corpus":["二分下界。第一个不小于 x 的下标。左闭右开，r = n，while l \u003c r，a[mid] >= x 时 r = mid。","二分下界。第一个不小于 x 的下标。双闭区间，r = n - 1，while l \u003c= r，a[mid] >= x 时 r = mid - 1。","二分上界。找第一个严格大于 x 的位置。左闭右开，若 a[mid] \u003c= x 则 l = mid + 1。","精确查找。找到任意一个等于 x 的元素就返回 mid，若不存在就返回 -1。","二分求最后一个符合要求的位置。使用向上取整的中点，避免更新左端时陷入死循环。","旋转数组的最小值。对比中点与右端点的值，判断分界点在哪一半。","前缀和。P[i] 存前 i 项的总和。左闭右开区间 [l,r) 的和为 P[r] - P[l]。","前缀和。P[i] 存前 i 项的总和。双闭区间 [l,r] 的和为 P[r+1] - P[l]。","差分。把闭区间 [l,r] 全部加上 v，在 l 处加 v，在 r+1 处减 v。","滑动窗口求和。元素全是正数时，区间和过大就右移左指针，缩小窗口。","左闭右开的数组切片。a[l:r] 的长度为 r - l，不包括右端元素。","二分查找复杂度。每轮将有序数组的搜索范围缩小约一半，比较次数为对数级。","浮点二分。比较右界和左界的差与精度阈值，满足误差要求时停止。","二叉搜索树。中序遍历会按照从小到大的顺序输出节点值。","归并排序。先分成两个子数组，再合并两个有序序列，元素相等时先取左边。","快慢指针。寻找单向链表中点，快指针每次走两步，慢指针每次走一步。","插入排序。在有序前缀中查找插入位置，把更大的元素整体右移。","二分答案。求满足时间上限的最小速度，根据候选速度计算需要的小时数。"],"ranking":[{"q":"二分下界的左闭右开写法，r 怎么改","note":"","type":"术语","gold":1,"lex":[1,11,2,3,13,7,5,6,18,9,12,10,15,8,17,14,4,16],"bge":[1,2,3,9,13,11,5,7,8,15,10,17,16,4,6,14,12,18],"rrf":[1,2,3,11,13,9,7,5,6,8,15,10,18,17,12,16,4,14]},{"q":"找首个不比它小的，尾巴从数组长度开始","note":"","type":"改述","gold":1,"lex":[11,12,6,18,15,1,4,2,13,3,10,5,14,17,16,7,9,8],"bge":[12,6,17,15,3,14,8,7,9,2,10,1,5,4,18,16,11,13],"rrf":[12,6,15,3,17,11,1,2,18,14,4,10,7,8,5,9,13,16]},{"q":"二分下界双闭区间怎么更新右端","note":"","type":"术语","gold":2,"lex":[2,1,5,13,9,6,3,8,11,10,18,7,12,17,14,15,4,16],"bge":[2,5,1,13,3,8,9,7,10,11,15,17,16,14,6,12,4,18],"rrf":[2,1,5,13,3,9,8,10,11,7,6,17,15,18,12,14,16,4]},{"q":"相遇还得检查，查第一个够大的，右边要少一吗","note":"","type":"改述","gold":2,"lex":[1,3,2,4,5,17,15,6,12,11,10,13,16,18,9,14,7,8],"bge":[15,12,5,13,10,17,3,4,14,1,6,11,18,9,7,2,16,8],"rrf":[15,5,3,1,12,4,17,13,10,2,6,11,14,18,9,16,7,8]},{"q":"二分上界找严格大于的下标","note":"","type":"术语","gold":3,"lex":[3,1,2,13,18,5,12,6,4,14,17,11,9,7,8,10,15,16],"bge":[2,3,1,13,5,12,9,14,7,15,8,10,17,6,16,4,11,18],"rrf":[3,2,1,13,5,12,14,9,6,18,7,17,4,8,15,10,11,16]},{"q":"我想跳过所有跟它一样的数，停在哪儿","note":"","type":"改述","gold":3,"lex":[6,12,11,17,10,18,4,5,9,15,1,2,13,3,16,7,8,14],"bge":[13,10,12,2,16,5,4,6,1,14,9,3,18,17,8,15,7,11],"rrf":[12,10,6,13,5,4,2,17,18,16,11,1,9,15,3,14,8,7]},{"q":"精确查找没找到返回什么","note":"","type":"术语","gold":4,"lex":[4,17,12,3,16,14,13,1,2,5,6,7,8,9,10,11,15,18],"bge":[4,12,16,14,10,5,15,17,13,2,3,1,6,8,7,9,11,18],"rrf":[4,12,16,17,14,3,5,13,2,10,1,15,6,7,8,9,11,18]},{"q":"碰到同一个值能直接退出，不用最左边的那种","note":"","type":"改述","gold":4,"lex":[5,6,4,15,1,11,2,3,14,13,18,10,12,16,7,17,9,8],"bge":[5,13,15,10,6,17,4,3,9,11,1,7,2,14,8,16,12,18],"rrf":[5,6,15,4,13,10,1,11,3,2,17,14,9,7,18,12,16,8]},{"q":"二分求最后一个怎么避免死循环","note":"","type":"术语","gold":5,"lex":[5,3,18,1,13,2,12,6,4,15,14,10,9,16,7,8,11,17],"bge":[5,13,15,14,9,12,3,2,18,1,16,17,10,4,8,7,6,11],"rrf":[5,13,3,18,15,12,1,2,14,9,4,6,16,10,17,7,8,11]},{"q":"左边挪到中间后总是卡住，是不是得把小数进一","note":"","type":"改述","gold":5,"lex":[10,12,15,6,1,18,5,2,11,4,9,14,16,17,3,7,13,8],"bge":[13,5,10,17,3,9,1,15,7,2,12,11,6,8,4,18,14,16],"rrf":[10,5,15,1,12,13,6,9,17,2,3,11,18,7,4,14,16,8]},{"q":"旋转数组最小值在哪一半","note":"","type":"术语","gold":6,"lex":[6,12,18,11,15,14,10,4,5,9,1,2,13,17,3,16,7,8],"bge":[6,12,5,10,17,2,14,15,13,11,4,9,7,8,1,3,18,16],"rrf":[6,12,10,5,15,14,11,2,17,18,4,13,9,1,7,3,8,16]},{"q":"原来排好序的数列首尾挪过，怎么定位最小那个","note":"","type":"改述","gold":6,"lex":[15,18,6,12,17,5,11,10,14,1,2,3,4,13,9,16,7,8],"bge":[17,3,15,5,12,1,6,10,2,7,14,13,8,9,18,4,16,11],"rrf":[15,17,12,6,5,3,18,1,10,2,14,11,13,7,4,9,8,16]},{"q":"左闭右开区间的前缀和怎么算","note":"","type":"术语","gold":7,"lex":[7,8,11,10,3,1,17,13,18,9,2,6,5,14,12,4,15,16],"bge":[7,8,11,3,2,1,17,13,9,5,10,15,6,12,14,4,16,18],"rrf":[7,8,11,3,1,17,10,2,13,9,5,6,18,15,12,14,4,16]},{"q":"加到右端前一个为止，两段累加值怎么减","note":"","type":"改述","gold":7,"lex":[6,9,11,15,1,4,5,13,3,2,16,17,10,7,12,14,8,18],"bge":[5,13,17,9,7,15,8,10,16,1,3,2,11,14,12,6,4,18],"rrf":[9,5,13,15,17,1,11,6,7,3,16,10,2,4,8,14,12,18]},{"q":"前缀和双闭区间公式","note":"","type":"术语","gold":8,"lex":[8,7,10,2,9,17,13,11,18,3,1,4,5,6,12,14,15,16],"bge":[8,7,2,9,3,10,1,5,15,17,13,12,11,6,14,16,4,18],"rrf":[8,7,2,10,9,3,17,1,13,5,11,15,18,12,6,4,14,16]},{"q":"从第 l 项累加到第 r 项，头尾都算为什么要多取一格","note":"","type":"改述","gold":8,"lex":[1,9,2,11,7,3,8,5,12,18,4,15,16,14,13,6,10,17],"bge":[9,7,15,5,12,8,1,3,2,13,14,17,4,10,16,11,6,18],"rrf":[9,7,1,2,5,8,12,3,15,11,4,13,14,18,16,17,10,6]},{"q":"差分数组区间加 v 在哪减掉","note":"","type":"术语","gold":9,"lex":[9,6,12,10,15,13,11,18,2,7,8,17,4,5,3,1,14,16],"bge":[9,2,12,13,1,6,8,10,7,5,15,3,17,4,11,16,18,14],"rrf":[9,12,6,13,2,10,15,8,7,1,11,5,18,17,3,4,16,14]},{"q":"整段一起涨，结尾后边要抵消这次增加吗","note":"","type":"改述","gold":9,"lex":[5,16,9,12,1,15,2,13,17,6,10,18,4,3,11,7,8,14],"bge":[9,5,15,17,12,13,10,14,2,7,1,8,3,4,16,11,6,18],"rrf":[5,9,15,12,17,13,1,16,2,10,14,7,6,3,4,8,18,11]},{"q":"正数滑动窗口和过大怎么办","note":"","type":"术语","gold":10,"lex":[10,12,7,8,14,13,17,6,11,18,15,3,1,2,4,5,9,16],"bge":[10,13,5,12,9,17,3,2,1,16,14,11,7,15,8,6,18,4],"rrf":[10,12,13,17,7,14,5,8,3,11,9,2,1,6,15,18,16,4]},{"q":"一串大于零的数加超了，能把开头扔掉吗","note":"","type":"改述","gold":10,"lex":[11,3,12,6,1,9,17,2,10,18,4,5,15,16,14,7,13,8],"bge":[3,9,1,5,12,13,2,17,11,10,15,4,14,7,6,8,18,16],"rrf":[3,9,1,12,11,2,17,5,6,10,13,4,15,18,14,7,16,8]},{"q":"数组切片 a[l:r] 长度","note":"","type":"术语","gold":11,"lex":[11,8,7,9,1,2,12,3,6,18,15,13,10,4,5,14,16,17],"bge":[11,1,2,3,12,15,6,9,7,8,17,4,10,16,5,14,13,18],"rrf":[11,1,2,8,7,3,9,12,6,15,4,10,18,17,13,5,16,14]},{"q":"冒号截出来的这段到底有几个数","note":"","type":"改述","gold":11,"lex":[12,15,14,6,11,18,4,5,17,3,7,8,1,2,13,10,9,16],"bge":[12,14,2,1,4,10,3,5,16,13,9,15,7,17,8,11,18,6],"rrf":[12,14,4,15,5,2,1,3,11,6,10,18,17,7,13,16,8,9]},{"q":"二分查找的比较次数和复杂度","note":"","type":"术语","gold":12,"lex":[12,13,18,6,4,5,3,17,11,7,8,10,1,2,16,14,15,9],"bge":[12,14,13,5,15,6,3,8,16,2,9,17,4,7,1,10,18,11],"rrf":[12,13,5,6,3,14,4,18,8,17,15,16,2,7,11,10,1,9]},{"q":"每回砍掉一半，要找多少轮","note":"","type":"改述","gold":12,"lex":[12,4,16,6,5,1,2,3,13,17,10,18,9,15,11,7,8,14],"bge":[12,14,5,16,4,15,9,10,17,13,6,3,18,2,1,11,7,8],"rrf":[12,4,16,5,6,14,10,13,17,15,9,3,1,2,18,11,7,8]}],"anchored":[{"q":"二分下界的左闭右开写法，r 怎么改","note":"二分 while l \u003c r, r = n","type":"术语","gold":1,"lex":[1,2,11,3,7,9,13,8,5,18,12,6,15,10,14,17,4,16],"bge":[1,2,3,9,5,13,7,11,8,15,10,17,4,12,16,14,6,18],"rrf":[1,2,3,9,11,7,13,5,8,15,10,12,18,17,6,4,14,16]},{"q":"找首个不比它小的，尾巴从数组长度开始","note":"二分 while l \u003c r, r = n","type":"改述","gold":1,"lex":[1,2,11,12,3,9,7,18,8,6,13,15,4,5,14,10,17,16],"bge":[12,1,3,2,9,15,8,7,6,5,17,14,4,10,18,13,11,16],"rrf":[1,12,2,3,9,7,8,15,11,6,18,5,4,13,14,17,10,16]},{"q":"二分下界双闭区间怎么更新右端","note":"二分 while l \u003c= r, r = n-1","type":"术语","gold":2,"lex":[2,1,3,9,8,11,7,13,5,18,6,12,10,4,14,17,15,16],"bge":[2,1,5,3,9,8,7,13,11,10,15,17,6,12,16,4,14,18],"rrf":[2,1,3,9,8,5,7,11,13,10,6,12,18,15,17,4,14,16]},{"q":"相遇还得检查，查第一个够大的，右边要少一吗","note":"二分 while l \u003c= r, r = n-1","type":"改述","gold":2,"lex":[2,1,3,11,9,4,7,8,5,12,13,17,15,6,18,10,16,14],"bge":[3,1,12,13,5,2,4,15,9,17,10,7,11,6,14,8,18,16],"rrf":[3,1,2,12,4,5,9,13,11,7,15,17,8,10,6,18,14,16]},{"q":"二分上界找严格大于的下标","note":"二分 a[mid] \u003c= x 时丢掉左半边","type":"术语","gold":3,"lex":[3,1,2,13,18,5,4,7,12,8,11,6,14,9,15,17,10,16],"bge":[3,1,2,13,5,9,4,15,7,10,17,11,12,8,14,6,16,18],"rrf":[3,1,2,13,5,4,7,9,18,12,15,11,8,10,17,6,14,16]},{"q":"我想跳过所有跟它一样的数，停在哪儿","note":"二分 a[mid] \u003c= x 时丢掉左半边","type":"改述","gold":3,"lex":[3,1,2,12,6,11,4,7,18,8,5,13,15,9,10,17,16,14],"bge":[1,2,3,4,13,5,9,10,15,11,17,12,6,7,16,8,14,18],"rrf":[1,3,2,4,12,11,13,5,6,9,7,15,10,8,18,17,16,14]},{"q":"精确查找没找到返回什么","note":"二分 a[mid] == x: return mid","type":"术语","gold":4,"lex":[1,2,3,4,8,7,11,12,9,13,17,18,5,14,16,6,15,10],"bge":[4,3,1,2,5,12,9,15,13,14,16,17,10,8,7,11,6,18],"rrf":[1,4,3,2,12,9,5,8,13,7,11,17,14,15,16,18,10,6]},{"q":"碰到同一个值能直接退出，不用最左边的那种","note":"二分 a[mid] == x: return mid","type":"改述","gold":4,"lex":[1,2,3,4,11,7,8,5,9,6,13,15,18,12,14,10,16,17],"bge":[4,3,1,2,5,13,9,15,10,6,17,14,11,7,8,12,16,18],"rrf":[1,4,3,2,5,9,13,11,7,15,6,8,10,14,17,12,18,16]},{"q":"二分求最后一个怎么避免死循环","note":"二分 mid = (l+r+1)//2","type":"术语","gold":5,"lex":[5,3,2,1,9,4,8,18,13,12,7,6,11,15,14,10,16,17],"bge":[5,1,2,3,4,9,13,15,12,14,8,7,18,17,10,16,11,6],"rrf":[5,1,3,2,4,9,13,8,12,18,15,7,14,6,11,10,17,16]},{"q":"左边挪到中间后总是卡住，是不是得把小数进一","note":"二分 mid = (l+r+1)//2","type":"改述","gold":5,"lex":[2,1,3,9,4,8,10,12,11,18,5,7,15,6,13,14,16,17],"bge":[3,1,2,9,13,5,4,7,10,17,11,12,15,8,6,18,14,16],"rrf":[2,3,1,9,4,10,5,13,8,7,12,11,18,15,17,6,14,16]},{"q":"旋转数组最小值在哪一半","note":"二分 nums[mid] 和 nums[r] 比较，找最小","type":"术语","gold":6,"lex":[6,1,2,3,8,12,7,18,4,11,9,13,10,5,15,14,16,17],"bge":[6,12,4,3,2,1,5,17,15,13,7,9,10,8,11,14,18,16],"rrf":[6,1,12,2,3,4,7,8,5,13,9,15,18,11,17,10,14,16]},{"q":"原来排好序的数列首尾挪过，怎么定位最小那个","note":"二分 nums[mid] 和 nums[r] 比较，找最小","type":"改述","gold":6,"lex":[1,2,3,8,7,12,18,6,11,4,15,9,13,5,10,17,14,16],"bge":[3,17,1,2,15,5,7,12,6,8,4,13,9,10,14,18,11,16],"rrf":[1,3,2,7,8,12,15,17,6,5,4,18,9,13,11,10,14,16]},{"q":"左闭右开区间的前缀和怎么算","note":"前缀和 [l, r)","type":"术语","gold":7,"lex":[7,8,11,9,1,10,3,17,2,13,18,6,5,14,12,4,15,16],"bge":[7,8,11,2,1,9,3,17,13,10,15,5,6,12,4,14,16,18],"rrf":[7,8,11,9,1,2,3,10,17,13,5,6,15,18,12,14,4,16]},{"q":"加到右端前一个为止，两段累加值怎么减","note":"前缀和 [l, r)","type":"改述","gold":7,"lex":[7,8,9,11,1,2,6,17,3,15,13,10,4,5,16,12,14,18],"bge":[7,8,5,17,9,13,15,1,2,10,11,3,14,6,12,16,4,18],"rrf":[7,8,9,17,1,11,2,5,13,15,6,3,10,4,14,12,16,18]},{"q":"前缀和双闭区间公式","note":"前缀和 [l, r]","type":"术语","gold":8,"lex":[8,7,9,2,11,10,17,1,3,13,18,4,5,6,12,14,15,16],"bge":[8,7,2,9,1,15,3,11,17,10,13,5,12,6,14,4,16,18],"rrf":[8,7,2,9,1,11,10,3,17,13,15,5,4,12,6,18,14,16]},{"q":"从第 l 项累加到第 r 项，头尾都算为什么要多取一格","note":"前缀和 [l, r]","type":"改述","gold":8,"lex":[8,7,9,11,1,2,3,17,10,5,13,12,18,4,15,16,14,6],"bge":[7,8,9,15,17,5,1,2,12,3,14,13,4,11,6,10,16,18],"rrf":[7,8,9,1,17,2,5,3,11,15,12,13,10,4,14,18,6,16]},{"q":"差分数组区间加 v 在哪减掉","note":"diff[l] += v, diff[r+1] -= v","type":"术语","gold":9,"lex":[9,8,7,2,3,1,11,6,4,12,10,15,13,18,17,5,14,16],"bge":[9,2,1,8,7,3,5,13,15,12,10,6,17,4,11,14,16,18],"rrf":[9,2,8,7,1,3,6,12,13,15,11,10,5,4,17,18,14,16]},{"q":"整段一起涨，结尾后边要抵消这次增加吗","note":"diff[l] += v, diff[r+1] -= v","type":"改述","gold":9,"lex":[8,2,9,7,1,3,11,4,5,16,12,15,13,17,6,10,18,14],"bge":[9,5,1,2,7,8,3,15,13,17,4,12,10,14,11,6,16,18],"rrf":[9,2,8,1,7,5,3,4,15,11,13,12,17,16,10,6,14,18]},{"q":"正数滑动窗口和过大怎么办","note":"窗口 sum > k, sum -= a[l]","type":"术语","gold":10,"lex":[10,8,7,2,3,1,11,9,12,4,14,13,17,6,18,15,5,16],"bge":[10,1,3,2,9,17,7,13,12,11,8,5,15,4,6,14,16,18],"rrf":[10,1,3,2,7,8,9,11,12,17,13,4,14,5,15,6,18,16]},{"q":"一串大于零的数加超了，能把开头扔掉吗","note":"窗口 sum > k, sum -= a[l]","type":"改述","gold":10,"lex":[2,3,1,11,7,8,9,10,4,12,6,17,18,5,15,16,14,13],"bge":[3,1,9,2,10,11,7,4,17,12,13,5,15,8,6,14,18,16],"rrf":[3,2,1,9,11,7,10,4,8,12,17,6,5,15,13,18,14,16]},{"q":"数组切片 a[l:r] 长度","note":"Python 切片 a[l:r]","type":"术语","gold":11,"lex":[11,8,7,9,1,2,3,12,6,18,15,13,10,4,5,14,16,17],"bge":[11,1,2,3,15,9,12,7,6,17,8,4,10,16,5,14,13,18],"rrf":[11,1,2,9,7,3,8,12,15,6,4,10,17,18,13,5,16,14]},{"q":"冒号截出来的这段到底有几个数","note":"Python 切片 a[l:r]","type":"改述","gold":11,"lex":[11,8,7,1,2,9,3,12,15,14,6,18,4,5,17,13,10,16],"bge":[11,1,12,2,3,4,9,15,10,7,14,17,5,8,16,13,6,18],"rrf":[11,1,2,12,3,7,9,8,15,4,14,10,17,5,6,18,13,16]},{"q":"二分查找的比较次数和复杂度","note":"二分 T(n) = T(n/2) + 1","type":"术语","gold":12,"lex":[12,13,3,18,2,1,5,6,8,4,7,9,17,11,14,10,15,16],"bge":[12,14,15,13,3,9,5,4,2,8,1,7,6,16,17,10,18,11],"rrf":[12,13,3,2,5,14,1,9,4,15,8,18,6,7,17,11,16,10]},{"q":"每回砍掉一半，要找多少轮","note":"二分 T(n) = T(n/2) + 1","type":"改述","gold":12,"lex":[12,2,3,1,4,5,9,13,6,16,18,15,8,17,10,7,14,11],"bge":[12,5,14,9,15,4,16,3,2,1,13,10,17,18,6,8,7,11],"rrf":[12,5,2,3,9,4,1,15,16,14,13,6,18,10,17,8,7,11]}],"ocr":[{"font":"DejaVuSansMono","px":16,"truth":"l \u003c r","read":"l \u003cr","ok":true},{"font":"DejaVuSansMono","px":16,"truth":"l \u003c= r","read":"l\u003c=r","ok":true},{"font":"DejaVuSansMono","px":16,"truth":"l ≤ r","read":"l≤ r","ok":true},{"font":"DejaVuSansMono","px":16,"truth":"r = n","read":"r = n","ok":true},{"font":"DejaVuSansMono","px":16,"truth":"r = n - 1","read":"r=n - 1","ok":true},{"font":"DejaVuSansMono","px":16,"truth":"r = mid","read":"r = mid","ok":true},{"font":"DejaVuSansMono","px":16,"truth":"r = mid - 1","read":"r = mid - 1","ok":true},{"font":"DejaVuSansMono","px":16,"truth":"a[mid] >= x","read":"a[mid]>=x","ok":true},{"font":"DejaVuSansMono","px":16,"truth":"a[mid] > x","read":"a[mid] >x","ok":true},{"font":"DejaVuSansMono","px":16,"truth":"l = mid + 1","read":"l = mid + 1","ok":true},{"font":"DejaVuSansMono","px":16,"truth":"P[r] - P[l]","read":"P[r] - P[]","ok":false},{"font":"DejaVuSansMono","px":16,"truth":"P[r+1] - P[l]","read":"P[r+1] - P[t]","ok":false},{"font":"DejaVuSansMono","px":32,"truth":"l \u003c r","read":"l\u003cr","ok":true},{"font":"DejaVuSansMono","px":32,"truth":"l \u003c= r","read":"l\u003c=r","ok":true},{"font":"DejaVuSansMono","px":32,"truth":"l ≤ r","read":"l≤r","ok":true},{"font":"DejaVuSansMono","px":32,"truth":"r = n","read":"r= n","ok":true},{"font":"DejaVuSansMono","px":32,"truth":"r = n - 1","read":"r= n - 1","ok":true},{"font":"DejaVuSansMono","px":32,"truth":"r = mid","read":"r = mid","ok":true},{"font":"DejaVuSansMono","px":32,"truth":"r = mid - 1","read":"r = mid - 1","ok":true},{"font":"DejaVuSansMono","px":32,"truth":"a[mid] >= x","read":"a[mid] >=x","ok":true},{"font":"DejaVuSansMono","px":32,"truth":"a[mid] > x","read":"a[mid] >×","ok":false},{"font":"DejaVuSansMono","px":32,"truth":"l = mid + 1","read":"l = mid + 1","ok":true},{"font":"DejaVuSansMono","px":32,"truth":"P[r] - P[l]","read":"P[r] - P[t]","ok":false},{"font":"DejaVuSansMono","px":32,"truth":"P[r+1] - P[l]","read":"P[r+1] - P[l]","ok":true},{"font":"DejaVuSans","px":16,"truth":"l \u003c r","read":"| \u003cr","ok":false},{"font":"DejaVuSans","px":16,"truth":"l \u003c= r","read":"| \u003c= r","ok":false},{"font":"DejaVuSans","px":16,"truth":"l ≤ r","read":"| ≤ r","ok":false},{"font":"DejaVuSans","px":16,"truth":"r = n","read":"r = n","ok":true},{"font":"DejaVuSans","px":16,"truth":"r = n - 1","read":"r = n - 1","ok":true},{"font":"DejaVuSans","px":16,"truth":"r = mid","read":"r = mid","ok":true},{"font":"DejaVuSans","px":16,"truth":"r = mid - 1","read":"r = mid - 1","ok":true},{"font":"DejaVuSans","px":16,"truth":"a[mid] >= x","read":"a[mid] >= x","ok":true},{"font":"DejaVuSans","px":16,"truth":"a[mid] > x","read":"a[mid] > x","ok":true},{"font":"DejaVuSans","px":16,"truth":"l = mid + 1","read":"| = mid + 1","ok":false},{"font":"DejaVuSans","px":16,"truth":"P[r] - P[l]","read":"P[r] - P[I]","ok":false},{"font":"DejaVuSans","px":16,"truth":"P[r+1] - P[l]","read":"P[r+ 1] - P[I]","ok":false},{"font":"DejaVuSans","px":32,"truth":"l \u003c r","read":"|\u003cr","ok":false},{"font":"DejaVuSans","px":32,"truth":"l \u003c= r","read":"|\u003c= r","ok":false},{"font":"DejaVuSans","px":32,"truth":"l ≤ r","read":"|≤r","ok":false},{"font":"DejaVuSans","px":32,"truth":"r = n","read":"r=n","ok":true},{"font":"DejaVuSans","px":32,"truth":"r = n - 1","read":"r= n - 1","ok":true},{"font":"DejaVuSans","px":32,"truth":"r = mid","read":"r = mid","ok":true},{"font":"DejaVuSans","px":32,"truth":"r = mid - 1","read":"r = mid - 1","ok":true},{"font":"DejaVuSans","px":32,"truth":"a[mid] >= x","read":"a[mid] >= x","ok":true},{"font":"DejaVuSans","px":32,"truth":"a[mid] > x","read":"a[mid] > x","ok":true},{"font":"DejaVuSans","px":32,"truth":"l = mid + 1","read":"| = mid + 1","ok":false},{"font":"DejaVuSans","px":32,"truth":"P[r] - P[l]","read":"P[r] - P[I]","ok":false},{"font":"DejaVuSans","px":32,"truth":"P[r+1] - P[l]","read":"P[r+1] - P[I]","ok":false}],"threads":[{"id":57194118,"year":2019,"kind":"循环条件","summary":"比较两种循环条件，同时追问左右端更新为何不同。","pos":"票25","url":"https://stackoverflow.com/q/57194118"},{"id":35256433,"year":2016,"kind":"循环条件","summary":"对两种退出条件各自适用的情况感到困惑。","pos":"票30","url":"https://stackoverflow.com/q/35256433"},{"id":35613574,"year":2016,"kind":"循环条件","summary":"对照百科和其他示例，问循环条件为何带等号。","pos":"票31","url":"https://stackoverflow.com/q/35613574"},{"id":28389065,"year":2015,"kind":"目标与返回","summary":"教程里上下边界搜索的目标如何区分。","pos":"票35","url":"https://stackoverflow.com/q/28389065"},{"id":30805642,"year":2015,"kind":"目标与返回","summary":"改动不等号和返回条件，仍分不清四种边界查询。","pos":"票36","url":"https://stackoverflow.com/q/30805642"},{"id":34091831,"year":2015,"kind":"目标与返回","summary":"相等元素有多个时，如何理解返回位置的变体。","pos":"票57","url":"https://stackoverflow.com/q/34091831"},{"id":21449278,"year":2014,"kind":"卡死与错答","summary":"手写实现无法退出，询问如何修正。","pos":"票67","url":"https://stackoverflow.com/q/21449278"},{"id":44231413,"year":2017,"kind":"循环条件","summary":"对比两版起止指针的相遇条件。","pos":"票71","url":"https://stackoverflow.com/q/44231413"},{"id":24348613,"year":2014,"kind":"卡死与错答","summary":"两个实现中一个反复到达相同位置。","pos":"票81","url":"https://stackoverflow.com/q/24348613"},{"id":30928268,"year":2015,"kind":"循环条件","summary":"竞赛时面对三种循环条件不知道如何挑选。","pos":"票83","url":"https://stackoverflow.com/q/30928268"},{"id":67030902,"year":2021,"kind":"边界更新","summary":"为什么右界有时取中点，有时再减一。","pos":"票84","url":"https://stackoverflow.com/q/67030902"},{"id":51253721,"year":2018,"kind":"边界更新","summary":"一个例题列出六处连带选项，包括更新和返回。","pos":"票95","url":"https://stackoverflow.com/q/51253721"},{"id":79522282,"year":2025,"kind":"卡死与错答","summary":"二维矩阵查找，稍改几处就超时或答错。","pos":"新8","url":"https://stackoverflow.com/q/79522282"},{"id":78887549,"year":2024,"kind":"循环条件","summary":"如何在三种终止条件间作决定。","pos":"新13","url":"https://stackoverflow.com/q/78887549"},{"id":78871683,"year":2024,"kind":"循环条件","summary":"两份实现只改了循环条件，想知道何时会失效。","pos":"新14","url":"https://stackoverflow.com/q/78871683"},{"id":77443970,"year":2023,"kind":"其他与变体","summary":"初学 Java，问返回控制流和中点计算。","pos":"新43","url":"https://stackoverflow.com/q/77443970"},{"id":77346927,"year":2023,"kind":"其他与变体","summary":"旋转数组最小值对左右端的判断为何不同。","pos":"新45","url":"https://stackoverflow.com/q/77346927"},{"id":77085608,"year":2023,"kind":"目标与返回","summary":"求最小速度时不确定最后返回哪个指针。","pos":"新49","url":"https://stackoverflow.com/q/77085608"},{"id":76844174,"year":2023,"kind":"循环条件","summary":"用不等代替小于等于却找不到失败输入。","pos":"新55","url":"https://stackoverflow.com/q/76844174"},{"id":76728156,"year":2023,"kind":"目标与返回","summary":"解不同问题时会尝试互换返回值直到通过。","pos":"新58","url":"https://stackoverflow.com/q/76728156"},{"id":76437101,"year":2023,"kind":"边界更新","summary":"每次仅向前一步和跳到中点之后有什么区别。","pos":"新62","url":"https://stackoverflow.com/q/76437101"},{"id":76434680,"year":2023,"kind":"其他与变体","summary":"不返回首尾下标时函数为什么仍能工作。","pos":"新63","url":"https://stackoverflow.com/q/76434680"},{"id":75205460,"year":2023,"kind":"其他与变体","summary":"双指针问题中照搬二分步长可能跳过答案。","pos":"新84","url":"https://stackoverflow.com/q/75205460"},{"id":75142963,"year":2023,"kind":"卡死与错答","summary":"元素不存在时中点反复不变。","pos":"新86","url":"https://stackoverflow.com/q/75142963"},{"id":75118366,"year":2023,"kind":"目标与返回","summary":"想知道应该返回中点、下界还是上界。","pos":"新87","url":"https://stackoverflow.com/q/75118366"}],"search":{"stack":{"url":"https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=votes&tagged=binary-search&title=binary%20search&site=stackoverflow&pagesize=100","question_ids":[212358,8185079,446296,2329171,6735259,22697936,360040,504335,700241,967047,5085091,21586085,5281053,8672472,540165,4057258,4534342,13197552,736556,12144802,8850447,31904396,6676360,27431029,57194118,18022192,25571359,901944,1766328,35256433,35613574,4247111,1352776,10571170,28389065,30805642,11198896,16872675,2796413,9501337,21948404,249392,17358806,19554640,8423873,19554431,8067643,15911943,62793422,3766020,29196755,20998982,4421479,4622377,7578709,10010151,34091831,37711682,4678195,4937067,6372037,9058354,56966432,9436407,10524032,12372385,21449278,22877763,23868622,33087073,44231413,68043002,2826110,5558685,6196896,8392637,13676328,13696185,19012677,23681948,24348613,30713883,30928268,67030902,72914047,4948162,6094864,6909429,7207257,9459507,10863093,16513429,22934657,27492460,51253721,76653259,369211,1857404,27823253,39404506]},"latest":{"url":"https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=creation&tagged=binary-search&title=binary%20search&site=stackoverflow&pagesize=100","question_ids":[80017114,79986253,79872261,79837853,79716902,79683731,79590223,79522282,79372282,79307396,79298130,79093332,78887549,78871683,78509990,78306366,78261151,78248307,78242410,78206229,78171398,78135457,78097460,78089184,78076999,78047735,78039130,78012263,78009827,77979482,77874553,77848413,77801939,77736752,77718201,77668355,77601980,77574520,77563694,77560441,77544997,77517586,77443970,77439353,77346927,77200165,77189580,77171201,77085608,77064408,77023635,76973069,76964627,76934336,76844174,76800967,76767336,76728156,76653259,76607483,76485721,76437101,76434680,76385202,76281188,76179057,76030391,76028911,75957509,75859008,75771235,75764369,75716322,75692519,75637924,75627951,75573658,75547202,75416054,75404724,75352979,75314650,75303535,75205460,75155737,75142963,75118366,75110532,75087194,75082749,75052793,75037398,74936652,74916216,74846025,74845739,74844003,74836310,74828045,74781180]}},"description":"2026-12-31。自编语料与查询，gold 与每份完整排名均从 1 开始。ocr 忽略空白逐行比较。threads 为公开提问的归类与摘要。"}</script>
+<script type="text/plain" id="scriptfile">"""对页｜离线复核实验，使用合成短句与印刷文本，不使用学生数据。
+
+在空目录中使用 Python 3.12 和 DejaVu 字体。实测环境的依赖版本如下。
+python -m pip install numpy==2.3.5 Pillow==13.0.0 PyYAML==6.0.3 onnxruntime==1.32.0 tokenizers==0.21.4
+python bench.py --fetch
+python bench.py
+--fetch 仅在文件缺失时从两个固定版本下载 ONNX、字典与分词配置。
+请保留各模型许可，脚本不含模型权重。默认从当前目录读取文件，在标准输出打印 JSON。
+可用 --fonts 指定 DejaVuSans.ttf 和 DejaVuSansMono.ttf 所在目录。
+"""
+import argparse
+import itertools
+import json
+import math
+import re
+import urllib.request
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+import onnxruntime as ort
+import yaml
+from PIL import Image, ImageDraw, ImageFont
+from tokenizers import Tokenizer
+
+BGE = "https://huggingface.co/Xenova/bge-small-zh-v1.5/resolve/75c43b069aac4d136ba6bc1122f995fedcfd2781/"
+OCR = "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec_onnx/resolve/ed152b8b495f84de93cda5709d768548a9127622/"
+FILES = {"ocr.onnx": OCR+"inference.onnx", "ocr.yml": OCR+"inference.yml",
+         "bge.onnx": BGE+"onnx/model_quantized.onnx", "bge.json": BGE+"tokenizer.json"}
+
+# 每行是一个候选片段。查询后的数字是合成时指定的唯一目标编号，从 1 开始。
+CARDS = [
+    "二分下界。第一个不小于 x 的下标。左闭右开，r = n，while l < r，a[mid] >= x 时 r = mid。",
+    "二分下界。第一个不小于 x 的下标。双闭区间，r = n - 1，while l <= r，a[mid] >= x 时 r = mid - 1。",
+    "二分上界。找第一个严格大于 x 的位置。左闭右开，若 a[mid] <= x 则 l = mid + 1。",
+    "精确查找。找到任意一个等于 x 的元素就返回 mid，若不存在就返回 -1。",
+    "二分求最后一个符合要求的位置。使用向上取整的中点，避免更新左端时陷入死循环。",
+    "旋转数组的最小值。对比中点与右端点的值，判断分界点在哪一半。",
+    "前缀和。P[i] 存前 i 项的总和。左闭右开区间 [l,r) 的和为 P[r] - P[l]。",
+    "前缀和。P[i] 存前 i 项的总和。双闭区间 [l,r] 的和为 P[r+1] - P[l]。",
+    "差分。把闭区间 [l,r] 全部加上 v，在 l 处加 v，在 r+1 处减 v。",
+    "滑动窗口求和。元素全是正数时，区间和过大就右移左指针，缩小窗口。",
+    "左闭右开的数组切片。a[l:r] 的长度为 r - l，不包括右端元素。",
+    "二分查找复杂度。每轮将有序数组的搜索范围缩小约一半，比较次数为对数级。",
+    "浮点二分。比较右界和左界的差与精度阈值，满足误差要求时停止。",
+    "二叉搜索树。中序遍历会按照从小到大的顺序输出节点值。",
+    "归并排序。先分成两个子数组，再合并两个有序序列，元素相等时先取左边。",
+    "快慢指针。寻找单向链表中点，快指针每次走两步，慢指针每次走一步。",
+    "插入排序。在有序前缀中查找插入位置，把更大的元素整体右移。",
+    "二分答案。求满足时间上限的最小速度，根据候选速度计算需要的小时数。",
+]
+QUERIES = [
+    ("二分下界的左闭右开写法，r 怎么改",1), ("找首个不比它小的，尾巴从数组长度开始",1),
+    ("二分下界双闭区间怎么更新右端",2), ("相遇还得检查，查第一个够大的，右边要少一吗",2),
+    ("二分上界找严格大于的下标",3), ("我想跳过所有跟它一样的数，停在哪儿",3),
+    ("精确查找没找到返回什么",4), ("碰到同一个值能直接退出，不用最左边的那种",4),
+    ("二分求最后一个怎么避免死循环",5), ("左边挪到中间后总是卡住，是不是得把小数进一",5),
+    ("旋转数组最小值在哪一半",6), ("原来排好序的数列首尾挪过，怎么定位最小那个",6),
+    ("左闭右开区间的前缀和怎么算",7), ("加到右端前一个为止，两段累加值怎么减",7),
+    ("前缀和双闭区间公式",8), ("从第 l 项累加到第 r 项，头尾都算为什么要多取一格",8),
+    ("差分数组区间加 v 在哪减掉",9), ("整段一起涨，结尾后边要抵消这次增加吗",9),
+    ("正数滑动窗口和过大怎么办",10), ("一串大于零的数加超了，能把开头扔掉吗",10),
+    ("数组切片 a[l:r] 长度",11), ("冒号截出来的这段到底有几个数",11),
+    ("二分查找的比较次数和复杂度",12), ("每回砍掉一半，要找多少轮",12),
+]
+# 第一轮后追加的探索条件。每个主题两句共用一条模拟笔记，假设已由学生核准。
+# 片段包含任务信息，并非 OCR 输出或独立测试样本，不能用于估计真实效果。
+NOTES = [
+    "二分 while l < r, r = n", "二分 while l <= r, r = n-1",
+    "二分 a[mid] <= x 时丢掉左半边", "二分 a[mid] == x: return mid",
+    "二分 mid = (l+r+1)//2", "二分 nums[mid] 和 nums[r] 比较，找最小",
+    "前缀和 [l, r)", "前缀和 [l, r]", "diff[l] += v, diff[r+1] -= v",
+    "窗口 sum > k, sum -= a[l]", "Python 切片 a[l:r]", "二分 T(n) = T(n/2) + 1"
+]
+LINES = ["l < r", "l <= r", "l ≤ r", "r = n", "r = n - 1", "r = mid", "r = mid - 1",
+         "a[mid] >= x", "a[mid] > x", "l = mid + 1", "P[r] - P[l]", "P[r+1] - P[l]"]
+
+
+def session(file):
+    opts = ort.SessionOptions()
+    opts.intra_op_num_threads = 1
+    opts.log_severity_level = 3
+    return ort.InferenceSession(file, opts, providers=["CPUExecutionProvider"])
+
+
+def retrieval(with_note=False):
+    tok = Tokenizer.from_file("bge.json")
+    model = session("bge.onnx")
+
+    def vector(text):
+        ids = np.array([tok.encode(text).ids], dtype=np.int64)
+        x = {"input_ids": ids, "attention_mask": np.ones_like(ids), "token_type_ids": np.zeros_like(ids)}
+        v = model.run(None, x)[0][0, 0]
+        return v / np.linalg.norm(v)
+
+    def grams(text):
+        s = re.sub(r"\s+", "", text.lower())
+        return Counter([*s] + [s[i:i+2] for i in range(len(s)-1)])
+
+    def cosine(a, b):
+        dot = sum(a[t] * b[t] for t in a)
+        return dot / math.sqrt(sum(x*x for x in a.values()) * sum(x*x for x in b.values()))
+
+    docs = np.array([vector(d) for d in CARDS])
+    examples = []
+    for n, (q, target) in enumerate(QUERIES):
+        query = q
+        if with_note:
+            q += " " + NOTES[n // 2]
+        word = [cosine(grams(q), grams(d)) for d in CARDS]
+        dense = docs @ vector("为这个句子生成表示以用于检索相关文章：" + q)
+        ranks = {}
+        for k, values in [("lex", word), ("bge", dense)]:
+            ranks[k] = [int(i)+1 for i in np.argsort(-np.array(values), kind="stable")]
+        fuse = [sum(1 / (60 + r.index(i)+1) for r in ranks.values()) for i in range(1, len(CARDS)+1)]
+        ranks["rrf"] = [int(i)+1 for i in np.argsort(-np.array(fuse), kind="stable")]
+        examples.append({"q": query, "note": NOTES[n // 2] if with_note else "", "type": "改述" if n % 2 else "术语", "gold": target, **ranks})
+    return examples
+
+
+def recognition(fonts):
+    model = session("ocr.onnx")
+    chars = [""] + yaml.safe_load(Path("ocr.yml").read_text("utf-8"))["PostProcess"]["character_dict"] + [" "]
+    cases = []
+    for font, size, line in itertools.product(["DejaVuSansMono", "DejaVuSans"], [16, 32], LINES):
+        face = ImageFont.truetype(str(fonts/(font+".ttf")), size)
+        l, t, r, b = face.getbbox(line)
+        pad = size // 4
+        im = Image.new("L", (r-l+2*pad, b-t+2*pad), 255)
+        ImageDraw.Draw(im).text((pad-l, pad-t), line, font=face, fill=0)
+        w = math.ceil(im.width * 48 / im.height)
+        data = np.zeros((1, 3, 48, max(320, w)), dtype=np.float32)
+        data[:, :, :, :w] = np.asarray(im.resize((w, 48), Image.Resampling.BILINEAR)) / 127.5 - 1
+        prob = model.run(None, {"x": data})[0][0]
+        assert prob.shape[-1] == len(chars)
+        pred = "".join(chars[k] for k, _ in itertools.groupby(prob.argmax(axis=1)) if k)
+        cases.append(dict(font=font, px=size, truth=line, read=pred, ok="".join(line.split()) == "".join(pred.split())))
+    return cases
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--fetch", action="store_true")
+    p.add_argument("--fonts", type=Path, default=Path("/usr/share/fonts/truetype/dejavu"))
+    args = p.parse_args()
+    for name, url in FILES.items():
+        if not Path(name).is_file():
+            if not args.fetch:
+                p.error("缺少模型或配置，请先用 --fetch 下载")
+            urllib.request.urlretrieve(url, name+".partial")
+            Path(name+".partial").replace(name)
+    data = {"models": FILES, "corpus": CARDS, "ranking": retrieval(), "anchored": retrieval(True), "ocr": recognition(args.fonts)}
+    print(json.dumps(data, ensure_ascii=False, indent=2))
+</script>
+<script>'use strict';
+const $=q=>document.querySelector(q), all=q=>Array.from(document.querySelectorAll(q));
+const data=JSON.parse($('#data').textContent),safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const stage=$('#app');
+let mode=0,step=0,source=1,x=4,prediction='',memo='';
+const btn=(txt,action,cls='primary')=>'<button type="button" class="'+cls+'" data-action="'+action+'">'+txt+'</button>';
+function sample(n){
+ mode=n;step=0;x=4;prediction='';source=1;memo='';
+ all('[data-case]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.case===n)));
+ render();
+}
+function drawCode(closed,minus,hidden=false){
+ const r=hidden?'…':closed?'n − 1':'n';
+ return '<code class="alg">l = 0, r = '+r+'<br>while '+(hidden?'…':closed?'l ≤ r':'l &lt; r')+'<br>　mid = ⌊(l+r)/2⌋<br>　if a[mid] ≥ x<br>　　<mark>r = mid'+(minus?' − 1':'')+'</mark><br>　else l = mid + 1<br>return l</code>';
+}
+function run(a,x,closed,minus,upper=false){
+ let l=0,r=a.length-(closed?1:0),path=[];
+ while(closed?l<=r:l<r){
+  const m=Math.floor((l+r)/2),before=[l,r];
+  if(upper?a[m]<=x:a[m]<x)l=m+1;
+  else r=m-Number(minus);
+  path.push({l,r,m,v:a[m]});
+  if(before[0]===l&&before[1]===r)return {value:null,path};
+ }
+ return {value:l,path};
+}
+function probe(closed){
+ const inputs=[2,4,7], xs=[2,4,7,8];
+ let first=null,total=0,bad=0;
+ function enumerate(a,n,lo){
+  if(a.length===n){
+   for(const v of xs){
+    const out=run(a,v,closed,true).value,k=a.findIndex(y=>y>=v),want=k<0?a.length:k;
+    total++;
+    if(out!==want){bad++;if(!first)first={a,x:v}}
+   }
+  }else for(let i=lo;i<inputs.length;i++)enumerate([...a,inputs[i]],n,i);
+ }
+ for(let n=0;n<=4;n++)enumerate([],n,0);
+ return {first,total,bad};
+}
+function render(move=true){
+ const closed=mode===1, q=closed?3:1, query=data.anchored[q];
+ const page=id=>'p.'+String(id+7).padStart(2,'0');
+ const tag=(n)=>'<span class="micro">'+n+'</span>';
+ const warn='<div id="hint" role="status"></div>';
+ const answer=(s)=>'<p class="msg">'+s+'</p>';
+ const pair=(a,b)=>'<div class="split">'+a+b+'</div>';
+ const row=(s)=>'<div class="actions">'+s+'</div>';
+ const sheet=(title,body,cls='')=>'<div class="sheet '+cls+'">'+tag(title)+body+'</div>';
+ const heading=(a,b)=>'<h3>'+a+'</h3><p>'+b+'</p>';
+ const back=(n)=>btn('返回','back'+n,'link');
+ let h='';
+ if(step===0){
+  const raw=data.ocr[closed?25:24];
+  h=heading('我圈的这一行，需要减 1 吗？','任务是找到第一个不小于 x 的下标，从 0 开始。先看看系统有没有读对笔记。')+
+  pair(sheet('我的笔记　/　模拟原稿',drawCode(closed,true,mode===2),'gridpaper'),
+    mode===2?sheet('暂不判断','<h4>右界和循环条件没拍到</h4><p>只看到减一，无法判断是否需要修正。可以把疑问先留在这里。</p>'+row(btn('补上前半页','fill')+btn('保留待核','wait','ghost'))+warn):
+    sheet('待核对　/　模型识别回放','<div class="bigcode">'+safe(raw.read)+'</div><p>开头被读成了竖线 <code>|</code>。请对照笔记原稿，选择正确的循环条件。</p>'+row(btn('l &lt; r','less','ghost mono')+btn('l ≤ r','leq','ghost mono'))+warn));
+ } else if(step===1){
+  h=heading('找回讲的是同一件事的那一页','要找的是<b>第一个不小于 x</b>。选一份能完成这个目标的讲义。即使是第一名，也可能把题目弄错。')+
+  '<div class="context"><span>模拟提问</span>“'+safe(query.q)+'”<br><span>核准笔记</span><code>'+safe(query.note)+'</code></div>'+
+  '<div class="candidates">'+query.rrf.slice(0,3).map((id,i)=>'<button data-action="doc'+id+'"><span>'+(i+1)+'　/　'+page(id)+'</span><b>'+safe(data.corpus[id-1])+'</b><i>→</i></button>').join('')+'</div>'+warn+
+  '<details id="manual"><summary>手选讲义原页</summary><div class="detailbody"><label for="pickpage">选择要核对的段落</label><select id="pickpage">'+data.corpus.map((t,i)=>'<option value="'+(i+1)+'">'+page(i+1)+'　'+safe(t)+'</option>').join('')+'</select>'+row(btn('确认选择','manualpick','ghost'))+'</div></details>'+row(back(0))+
+  '<p class="micro">模拟页码　·　按融合排序的实际结果排列　·　可选择其他同目标写法</p>';
+ } else if(step===2){
+  h=heading('把前提和那一行放在一起看','两版都向下取整。找不到时应返回数组长度。请先预测，哪一种情况更可能发生？')+
+  pair(sheet('讲义　/　'+page(source),drawCode(source===2,source===2)),sheet('笔记　/　已核准',drawCode(closed,true),'gridpaper'))+
+  row(btn('笔记可能漏掉答案','fail')+btn('两版都可以','pass','ghost')+back(1));
+ } else if(step===3){
+  const res=probe(closed), a=res.first?res.first.a:[2,4];
+  function trace(title,runResult,ref){
+   return sheet(title,'<h4>返回下标 '+runResult.value+'</h4>'+runResult.path.map((t,j)=>'<p class="trace">'+(j+1)+'　中点 '+t.m+'，值 '+t.v+'　→　l = '+t.l+'，r = '+t.r+'</p>').join('')+'<small>'+(runResult.value===ref?'与顺序扫描一致':'与顺序扫描不符')+'</small>');
+  }
+  const i=a.findIndex(t=>t>=x),ref=i<0?a.length:i;
+  const baseline=run(a,x,source===2,source===2),other=run(a,x,closed,true);
+  const correct=(prediction==='pass')===closed;
+  h=heading((correct?'预测一致。':'再看一次。')+(closed?'这份笔记可以保留。':'找到了一个会漏解的输入。'),
+   closed?'笔记里的右端也在待查区间中，相遇时仍会检查。a[mid] ≥ x 时，右端可以退到 mid − 1。退出时 l 仍能指到答案。':'数组 [2, 4] 查 4，第一次比较就命中中点 1。笔记把右界直接退到 0，循环停止，返回 0。半开写法收至 mid，才保留答案位置。')+
+   '<div class="target"><b>['+a.join(', ')+']　目标 x</b>'+[2,4,7].map(v=>'<button class="mini" data-action="x'+v+'" aria-pressed="'+(x===v)+'">'+v+'</button>').join('')+'<span>应返回 '+ref+'</span></div>'+
+   pair(trace('讲义　/　'+page(source),baseline,ref),trace('我的笔记',other,ref))+
+   '<p class="msg">'+(other.value===ref&&!closed?'这个输入恰好没暴露错误。切回 4 看第一次分歧。':'')+
+   '枚举 '+res.total+' 组输入，笔记有 '+res.bad+' 组不符。长度 0–4，取值 2、4、7，允许重复且非降序，逐个查 2、4、7、8。有限枚举仅用于找反例。</p>'+
+   row(btn(closed?'保留这份写法':'在副本中改为 r = mid','card')+back(2));
+ } else if(step===4){
+  h=heading('把理由写给下次复习的自己','原稿保持不变。切换笔记、重置或刷新会清空本次卡片。')+
+  pair(sheet('条件卡　/　原文 '+page(source)+' · 笔记 '+(closed?'B':'A'),'<h4>'+(closed?'右端包含在内':'右端不包含在内')+'</h4><code>'+(closed?'r = n − 1　·　l ≤ r<br>r = mid − 1':'r = n　·　l &lt; r<br>r = mid')+'</code><p>'+(closed?'相遇时再查一次。':'附反例 [2, 4]，查 4 应得到 1。')+'</p>'),
+    sheet('我的解释','<label for="memo">这次你会提醒自己检查什么？</label><textarea id="memo" maxlength="160" rows="3" placeholder="试着用一句话写下来，可跳过。">'+safe(memo)+'</textarea>'))+
+    row(btn('收起提示，换一道题','quiz')+btn('回看原稿与出处','back2','link'));
+ } else {
+  h=heading('换一道题，独立判断','升序数组 [3, 6, 6, 8]，找<b>第一个严格大于 6</b> 的下标。初始 r = n − 1，相遇时仍查。中点值大于 6 时，该怎么做？')+
+    '<div class="candidates">'+['r = mid，因为右端不参与检查','r = mid − 1，因为右端参与检查，退出后 l 仍能指向答案','直接返回 mid，因为第一个比 6 大的数已经找到'].map((t,i)=>'<button data-action="ans'+i+'"><span>0'+(i+1)+'</span><b>'+t+'</b></button>').join('')+'</div>'+
+    '<p class="small">设中点向下取整，值不大于 6 时令 l = mid + 1，退出时返回 l。请选择对所有升序输入都成立的规则。</p>'+warn+
+    row(back(4)+btn(closed?'再试笔记 A':'再试笔记 B','swap','link'));
+ }
+ stage.innerHTML=h;
+ const current=[0,1,2,2,3,3][step];
+ all('#steps li').forEach((li,i)=>{
+  li.className=i===current?'active':i<current?'past':'';
+  if(i===current)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');
+ });
+ if(move&&($('#steps').getBoundingClientRect().top<95||$('#steps').getBoundingClientRect().top>innerHeight*0.57))$('#steps').scrollIntoView({block:'start'});
+ if(move)stage.focus({preventScroll:true});
+ function feedback(s){
+  $('#hint').innerHTML=answer(s);
+  if($('#hint').getBoundingClientRect().bottom>innerHeight-8)$('#hint').scrollIntoView({block:'nearest'});
+ }
+ all('#app button').forEach(b=>b.onclick=()=>{
+  const a=b.dataset.action;
+  if(a==='fill')return sample(0);
+  if(a==='wait')return feedback('已在本页标记为待核。未生成纠错建议。补回原稿后再继续。');
+  if(a==='less'||a==='leq'){
+   if((a==='leq')!==closed)return feedback('与原稿的循环条件不符。请看相等时还会不会继续。');
+   step=1;
+  }else if(a.startsWith('doc')||a==='manualpick'){
+   const id=a==='manualpick'?Number($('#pickpage').value):+a.slice(3);
+   if(a==='manualpick')$('#manual').open=false;
+   if(id!==1&&id!==2)return feedback(id===3?'这是严格大于。数组 [2, 4] 查 4 会返回 2，你要找的第一个不小于 4 的位置是 1。再选一页。':id===12?'这页只解释查找次数，无法核对条件。请再选一页。':'当前段落不属于支持的两种下界模板。请先核实目标并换一页。');
+   source=id;step=2;
+  }else if(a.startsWith('back')){if(step===4)memo=$('#memo').value;step=+a.slice(4)}
+  else if(a==='pass'||a==='fail'){prediction=a;x=4;step=3}
+  else if(a.startsWith('x')){x=+a.slice(1)}
+  else if(a==='card'){step=4}
+  else if(a==='quiz'){memo=$('#memo').value;step=5}
+  else if(a.startsWith('ans')){
+   const choose=+a.slice(3),correct=run([3,6,6,8],6,true,true,true);
+   all('#app [data-action^="ans"]').forEach(el=>el.setAttribute('aria-pressed',String(b===el)));
+   if(choose===0)return feedback('右端会被检查。这个输入在 l = r = 3 时仍进入循环，令 r = mid 会卡在 3。试试让区间继续缩小。');
+   if(choose===2)return feedback('当前值足够大，左边可能还有更早的答案。例如 [7, 8, 9] 查 6，第一次的中点下标是 1，正确答案却是 0。');
+   return feedback('判断正确。下标 '+correct.value+' 对应 8。右端参与检查，排除中点后还能由 l 指向答案。'+(memo?' 你刚才写下了“'+safe(memo)+'”。':'')+' 这是即时练习，仍需另测次日独立表现。');
+  }else if(a==='swap')return sample(closed?0:1);
+  render(!a.startsWith('x'));
+ });
+}
+all('[data-case]').forEach(b=>b.onclick=()=>sample(+b.dataset.case));
+$('#reset').onclick=()=>sample(mode);
+render(false);
+const picker=$('#question');
+data.ranking.forEach((item,i)=>picker.add(new Option((i+1)+'　'+item.q,i)));
+function showRank(){
+ const i=Number(picker.value);
+ const record=(obj,label)=>'<div><b>'+label+'</b><p>'+['lex','bge','rrf'].map((m,n)=>['字符','语义','融合'][n]+' 第 '+(obj[m].indexOf(obj.gold)+1)+' 名').join('　')+'</p><ol>'+obj.rrf.slice(0,3).map(id=>'<li class="'+(id===obj.gold?'found':'')+'">'+safe(data.corpus[id-1])+'</li>').join('')+'</ol></div>';
+ $('#ranking').innerHTML='<p>追加行　<code>'+safe(data.anchored[i].note)+'</code></p><p>指定目标　'+safe(data.corpus[data.ranking[i].gold-1])+'</p><div class="split">'+record(data.ranking[i],'只给问题 · 融合前三')+record(data.anchored[i],'加入笔记 · 融合前三')+'</div>';
+}
+picker.value='3';picker.onchange=showRank;showRank();
+function save(id,name,content,type){
+ $(id).onclick=()=>{
+  const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+ };
+}
+save('#json','duiye-results.json',JSON.stringify(data,null,2),'application/json');
+save('#py','bench.py',$('#scriptfile').textContent,'text/plain;charset=utf-8');
+save('#csv','对页-观察记录.csv','\ufeff匿名编号,阶段,同意范围,原任务,卡住时刻,使用工具,是否主动对照材料,材料类型,切换次数,原方法,耗时秒,原型耗时秒,误改次数,是否放弃,是否愿意复用,次日结果分,次日解释分,缺测原因,备注\r\n','text/csv;charset=utf-8');
+</script></body></html>
