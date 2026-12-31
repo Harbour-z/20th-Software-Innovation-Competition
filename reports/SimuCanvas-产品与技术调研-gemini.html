@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SimuCanvas「万物皆可推演」产品与技术独立调研报告</title>
-  <meta name="description" content="第二十届全国大学生软件创新大赛西北赛区 SimuCanvas 产品与技术独立调研：真实需求证据、同类竞品矩阵、三条技术路线可复现实验、OS 页面置换 Mini-Lab 原型、赛事合规边界与独立止损结论。" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23151C24'/%3E%3Crect x='6' y='9' width='20' height='5' rx='1.5' fill='%2360A5FA'/%3E%3Crect x='6' y='18' width='12' height='5' rx='1.5' fill='%2334D399'/%3E%3Ccircle cx='23' cy='20.5' r='2.5' fill='%23FBBF24'/%3E%3C/svg%3E" />
+  <title>SimuCanvas「万物皆可推演」产品定义与技术独立调研报告</title>
+  <meta name="description" content="第二十届全国大学生软件创新大赛西北赛区 SimuCanvas 顶层产品定义、真实学习需求实证、竞品定位象限、通用产品抽象架构、首发楔子选择与三路线工程验证。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23151C24'/%3E%3Crect x='6' y='8' width='20' height='5' rx='1.5' fill='%2360A5FA'/%3E%3Crect x='6' y='17' width='12' height='6' rx='1.5' fill='%2334D399'/%3E%3Ccircle cx='23' cy='20' r='3' fill='%23FBBF24'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #F6F5F0;
@@ -14,7 +14,7 @@
       --border: #D9D4C7;
       --border-strong: #B9B2A2;
       --text: #151C24;
-      --text-muted: #525E6B;
+      --text-muted: #4D5966;
       --text-subtle: #6E7A87;
       --accent: #1D4ED8;
       --accent-soft: #E8EEF9;
@@ -62,32 +62,20 @@
       color: var(--text);
       font-family: var(--font-sans);
       font-size: 15px;
-      line-height: 1.7;
+      line-height: 1.72;
       -webkit-font-smoothing: antialiased;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    code, pre, kbd { font-family: var(--font-mono); }
+    code, pre { font-family: var(--font-mono); }
     code {
-      font-size: 0.88em;
+      font-size: 0.87em;
       background: var(--surface-alt);
-      padding: 0.12em 0.38em;
+      padding: 0.1em 0.38em;
       border-radius: 4px;
     }
-    pre {
-      background: var(--code-bg);
-      color: var(--code-text);
-      padding: 14px 16px;
-      border-radius: var(--radius);
-      overflow-x: auto;
-      font-size: 12.5px;
-      line-height: 1.55;
-      margin: 12px 0;
-      border: 1px solid var(--border);
-    }
-    pre code { background: transparent; padding: 0; color: inherit; }
 
-    /* Layout Shell */
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
@@ -107,7 +95,6 @@
       gap: 10px;
       font-weight: 700;
       font-size: 14px;
-      letter-spacing: 0.01em;
     }
     .brand-mark {
       width: 24px; height: 24px;
@@ -128,6 +115,8 @@
       font-size: 12.5px;
       color: var(--text-muted);
     }
+
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -145,20 +134,13 @@
       transition: background 0.15s, border-color 0.15s;
     }
     .btn:hover { background: var(--surface-alt); }
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn-primary:hover { filter: brightness(0.93); background: var(--accent); }
     html[data-theme="dark"] .btn-primary { color: #0B1220; }
     .btn-sm { padding: 4px 10px; font-size: 12px; }
-    .btn.active {
-      background: var(--text);
-      border-color: var(--text);
-      color: var(--bg);
-    }
+    .btn.active { background: var(--text); border-color: var(--text); color: var(--bg); }
 
+    /* Shell */
     .shell {
       max-width: 1360px;
       margin: 0 auto;
@@ -202,7 +184,7 @@
       font-weight: 600;
     }
     .toc-box {
-      margin-top: 20px;
+      margin-top: 16px;
       padding: 12px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -210,15 +192,16 @@
       font-size: 12px;
       color: var(--text-muted);
     }
-    .toc-box strong { color: var(--text); display: block; margin-bottom: 4px; }
+    .toc-box > strong:first-child { color: var(--text); display: block; margin-bottom: 4px; }
+    .toc-box strong { color: var(--text); }
 
     main { min-width: 0; }
 
-    /* Hero / Monograph Header */
+    /* Hero */
     .hero {
       border-bottom: 2px solid var(--text);
-      padding-bottom: 24px;
-      margin-bottom: 36px;
+      padding-bottom: 26px;
+      margin-bottom: 38px;
     }
     .eyebrow {
       font-family: var(--font-mono);
@@ -239,32 +222,50 @@
     .hero-sub {
       font-size: 16.5px;
       color: var(--text-muted);
-      max-width: 78ch;
+      max-width: 80ch;
       margin: 0 0 18px;
     }
     .meta-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 20px;
+      gap: 8px 20px;
       font-size: 12.5px;
       color: var(--text-subtle);
       font-family: var(--font-mono);
     }
-    .verdict-banner {
+
+    .thesis-card {
       margin-top: 22px;
-      padding: 16px 20px;
+      padding: 20px 22px;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-left: 4px solid var(--accent);
       border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
     }
-    .verdict-banner p { margin: 6px 0 0; font-size: 14.5px; }
+    .thesis-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .thesis-quote {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      line-height: 1.48;
+      margin: 8px 0 10px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .thesis-body { margin: 0; font-size: 14.2px; color: var(--text-muted); }
 
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
-      margin: 24px 0 0;
+      margin: 22px 0 0;
     }
     .kpi {
       background: var(--surface);
@@ -278,13 +279,10 @@
       font-weight: 700;
       line-height: 1.2;
     }
-    .kpi .lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .kpi .lbl { font-size: 12px; color: var(--text-muted); margin-top: 5px; line-height: 1.45; }
 
     /* Sections */
-    section {
-      margin-bottom: 52px;
-      scroll-margin-top: 72px;
-    }
+    section { margin-bottom: 54px; scroll-margin-top: 72px; }
     h2 {
       font-family: var(--font-serif);
       font-size: 24px;
@@ -300,16 +298,12 @@
       margin-right: 8px;
       font-weight: 700;
     }
-    h3 {
-      font-size: 17px;
-      margin: 24px 0 10px;
-      font-weight: 700;
-    }
+    h3 { font-size: 17px; margin: 24px 0 10px; font-weight: 700; }
     p { margin: 10px 0; }
     ul, ol { padding-left: 20px; margin: 10px 0; }
     li { margin: 5px 0; }
 
-    /* Callouts */
+    /* Callouts & Tags */
     .callout {
       padding: 14px 18px;
       border-radius: var(--radius);
@@ -321,9 +315,9 @@
     .callout-ok { background: var(--ok-soft); border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
     .callout-warn { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
     .callout-bad { background: var(--bad-soft); border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
+    .callout-info { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
     .callout strong.c-title { display: block; margin-bottom: 4px; }
 
-    /* Status Labels (flat editorial, no pill bloat) */
     .tag {
       display: inline-block;
       padding: 1px 7px;
@@ -339,19 +333,10 @@
     .tag-info { color: var(--accent); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
     .tag-mute { color: var(--text-muted); background: var(--surface-alt); border-color: var(--border); }
 
-    /* 3-Column Decisions */
-    .cols-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin: 16px 0;
-    }
-    .cols-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin: 16px 0;
-    }
+    /* Grids & Panels */
+    .cols-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
+    .cols-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+    .cols-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -359,87 +344,85 @@
       padding: 16px 18px;
       box-shadow: var(--shadow-sm);
     }
-    .panel h4 {
-      margin: 0 0 8px;
-      font-size: 14.5px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .panel h4 { margin: 0 0 8px; font-size: 14.5px; display: flex; align-items: center; gap: 8px; }
     .panel ul { margin: 6px 0 0; font-size: 13.5px; }
     .panel-keep { border-top: 3px solid var(--ok); }
     .panel-shrink { border-top: 3px solid var(--warn); }
     .panel-drop { border-top: 3px solid var(--bad); }
+    .panel-accent { border-top: 3px solid var(--accent); }
+
+    /* Diagrams */
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin: 16px 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+    .diagram-caption {
+      font-size: 12.2px;
+      color: var(--text-subtle);
+      margin-top: 8px;
+      text-align: center;
+    }
 
     /* Tables */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin: 14px 0 12px;
-    }
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 12px; }
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background: var(--surface);
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.2px;
-      line-height: 1.55;
-    }
-    th, td {
-      padding: 10px 12px;
-      text-align: left;
-      vertical-align: top;
-      border-bottom: 1px solid var(--border);
-    }
-    th {
-      background: var(--surface-alt);
-      font-weight: 700;
-      font-size: 12.2px;
-      color: var(--text);
-      white-space: nowrap;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.2px; line-height: 1.56; }
+    th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-alt); font-weight: 700; font-size: 12.2px; color: var(--text); white-space: nowrap; }
     tr:last-child td { border-bottom: none; }
-    td.mono { font-family: var(--font-mono); font-size: 12.3px; }
+    td.mono { font-family: var(--font-mono); font-size: 12.2px; }
     tr.hidden-row { display: none; }
     tr.highlight-row { background: var(--accent-soft); }
 
     /* Tabs */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-      margin: 14px 0;
-    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin: 14px 0; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* Bar Chart (pure CSS/SVG) */
-    .bar-row {
-      display: grid;
-      grid-template-columns: 185px minmax(0, 1fr) 90px;
-      align-items: center;
-      gap: 12px;
-      margin: 8px 0;
-      font-size: 13px;
-    }
-    .bar-track {
-      height: 16px;
-      background: var(--surface-alt);
-      border-radius: 4px;
-      overflow: hidden;
+    /* Interactive Journey Cards */
+    .journey-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0 10px; }
+    .j-step {
+      padding: 12px 14px;
       border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
     }
+    .j-step:hover { border-color: var(--accent); }
+    .j-step.active { border-color: var(--accent); background: var(--accent-soft); }
+    .j-num { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent); font-weight: 700; }
+    .j-title { font-weight: 700; font-size: 13.8px; margin-top: 2px; }
+    .j-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+    .j-detail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      font-size: 13.8px;
+    }
+
+    /* Wireframes */
+    .wire { border: 1px solid var(--border-strong); border-radius: 7px; padding: 12px; background: var(--bg); font-size: 12.5px; }
+    .wire-top { display: flex; justify-content: space-between; padding-bottom: 7px; margin-bottom: 8px; border-bottom: 1px solid var(--border); font-family: var(--font-mono); font-size: 11px; color: var(--text-subtle); }
+    .wire-box { border: 1px dashed var(--border-strong); border-radius: 5px; padding: 8px 10px; background: var(--surface); margin: 6px 0; }
+
+    /* Bar Chart */
+    .bar-row { display: grid; grid-template-columns: 185px minmax(0, 1fr) 90px; align-items: center; gap: 12px; margin: 8px 0; font-size: 13px; }
+    .bar-track { height: 15px; background: var(--surface-alt); border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
     .bar-fill { height: 100%; border-radius: 3px; }
 
-    /* Interactive Mini-Lab */
+    /* Interactive Concept Workbench */
     .lab {
       border: 1px solid var(--border-strong);
       border-radius: 10px;
@@ -458,21 +441,22 @@
       border-bottom: 1px solid var(--border);
     }
     .lab-title { font-weight: 700; font-size: 14.5px; }
-    .lab-presets { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
-    .lab-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      min-height: 360px;
+    .lab-presets { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--bg); }
+    .slide-excerpt {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border-left: 3px solid var(--border-strong);
+      font-size: 12.6px;
+      color: var(--text-muted);
     }
+    .slide-excerpt strong { color: var(--text); }
+    .lab-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); min-height: 360px; }
     .lab-stage { padding: 16px; border-right: 1px solid var(--border); }
     .lab-side { padding: 16px; background: color-mix(in srgb, var(--surface-alt) 45%, var(--surface)); }
 
-    .seq-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin: 10px 0 14px;
-    }
+    .seq-strip { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 14px; }
     .seq-chip {
       min-width: 34px;
       padding: 4px 6px;
@@ -485,27 +469,10 @@
     }
     .seq-chip.done-hit { background: var(--ok-soft); border-color: color-mix(in srgb, var(--ok) 45%, transparent); color: var(--ok); }
     .seq-chip.done-fault { background: var(--bad-soft); border-color: color-mix(in srgb, var(--bad) 40%, transparent); color: var(--bad); }
-    .seq-chip.current {
-      border: 2px solid var(--accent);
-      background: var(--accent-soft);
-      font-weight: 700;
-      color: var(--text);
-    }
+    .seq-chip.current { border: 2px solid var(--accent); background: var(--accent-soft); font-weight: 700; color: var(--text); }
 
-    .frames-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
-      gap: 10px;
-      margin: 12px 0;
-    }
-    .frame-card {
-      border: 1.5px solid var(--border-strong);
-      border-radius: 7px;
-      padding: 10px;
-      background: var(--bg);
-      position: relative;
-      text-align: center;
-    }
+    .frames-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px; margin: 12px 0; }
+    .frame-card { border: 1.5px solid var(--border-strong); border-radius: 7px; padding: 10px; background: var(--bg); position: relative; text-align: center; }
     .frame-card.ptr { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
     .frame-card.changed-hit { background: var(--ok-soft); border-color: var(--ok); }
     .frame-card.changed-fault { background: var(--bad-soft); border-color: var(--bad); }
@@ -513,144 +480,57 @@
     .frame-page { font-family: var(--font-mono); font-size: 22px; font-weight: 700; margin: 4px 0; }
     .frame-bits { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
     .ptr-badge {
-      position: absolute;
-      top: -9px; right: 6px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 10px;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 3px;
+      position: absolute; top: -9px; right: 6px;
+      background: var(--accent); color: #fff;
+      font-size: 10px; font-family: var(--font-mono); font-weight: 700;
+      padding: 1px 5px; border-radius: 3px;
     }
     html[data-theme="dark"] .ptr-badge { color: #0B1220; }
 
-    .poe-box {
-      border: 1px dashed var(--accent);
-      background: var(--accent-soft);
-      border-radius: 7px;
-      padding: 10px 12px;
-      margin: 12px 0;
-      font-size: 13px;
-    }
+    .poe-box { border: 1px dashed var(--accent); background: var(--accent-soft); border-radius: 7px; padding: 10px 12px; margin: 12px 0; font-size: 13px; }
     .poe-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
 
     textarea.ir-editor {
-      width: 100%;
-      min-height: 185px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      line-height: 1.5;
-      padding: 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border-strong);
-      background: var(--code-bg);
-      color: var(--code-text);
-      resize: vertical;
+      width: 100%; min-height: 175px;
+      font-family: var(--font-mono); font-size: 12px; line-height: 1.5;
+      padding: 10px; border-radius: 6px; border: 1px solid var(--border-strong);
+      background: var(--code-bg); color: var(--code-text); resize: vertical;
     }
-    .inv-list { list-style: none; padding: 0; margin: 10px 0 0; font-size: 12.3px; }
-    .inv-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      padding: 4px 0;
-      border-bottom: 1px dotted var(--border);
-    }
+    .inv-list { list-style: none; padding: 0; margin: 10px 0 0; font-size: 12.2px; }
+    .inv-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 4px 0; border-bottom: 1px dotted var(--border); }
     .inv-list li:last-child { border-bottom: none; }
-    .stat-line {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      padding: 8px 12px;
-      border-radius: 6px;
-      background: var(--surface-alt);
-      margin-top: 10px;
-    }
+    .stat-line { display: flex; flex-wrap: wrap; gap: 12px; font-family: var(--font-mono); font-size: 12.3px; padding: 8px 12px; border-radius: 6px; background: var(--surface-alt); margin-top: 10px; }
 
-    /* Timeline */
+    /* Timeline & Official Quotes */
     .timeline-item {
-      display: grid;
-      grid-template-columns: 92px minmax(0, 1fr);
-      gap: 14px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      background: var(--surface);
-      margin: 8px 0;
-      cursor: pointer;
+      display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px;
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 7px;
+      background: var(--surface); margin: 8px 0; cursor: pointer;
     }
     .timeline-item.active { border-color: var(--accent); background: var(--accent-soft); }
     .t-stamp { font-family: var(--font-mono); font-weight: 700; font-size: 12.5px; color: var(--accent); }
 
-    /* Screen Wireframes */
-    .wire {
-      border: 1px solid var(--border-strong);
-      border-radius: 7px;
-      padding: 12px;
-      background: var(--bg);
-      font-size: 12.5px;
-    }
-    .wire-top {
-      display: flex;
-      gap: 6px;
-      padding-bottom: 8px;
-      margin-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-subtle);
-    }
-    .wire-box {
-      border: 1px dashed var(--border-strong);
-      border-radius: 5px;
-      padding: 8px;
-      background: var(--surface);
-      margin: 6px 0;
-    }
-
-    /* Quote Block */
     blockquote.official {
-      margin: 12px 0;
-      padding: 10px 14px;
+      margin: 12px 0; padding: 10px 14px;
       border-left: 3px solid var(--border-strong);
-      background: var(--surface);
-      font-size: 13.5px;
-      color: var(--text-muted);
+      background: var(--surface); font-size: 13.5px; color: var(--text-muted);
     }
-    blockquote.official cite {
-      display: block;
-      margin-top: 6px;
-      font-style: normal;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--text-subtle);
-    }
+    blockquote.official cite { display: block; margin-top: 6px; font-style: normal; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-subtle); }
 
-    footer {
-      border-top: 1px solid var(--border);
-      margin-top: 48px;
-      padding-top: 18px;
-      font-size: 12.5px;
-      color: var(--text-subtle);
-    }
+    footer { border-top: 1px solid var(--border); margin-top: 48px; padding-top: 18px; font-size: 12.5px; color: var(--text-subtle); }
 
-    /* Responsive */
     @media (max-width: 1024px) {
       .shell { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px 60px; }
       aside.toc { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--border); padding: 0 0 14px; }
-      .kpi-grid, .cols-3, .cols-2, .lab-grid { grid-template-columns: 1fr; }
+      .kpi-grid, .cols-3, .cols-2, .cols-4, .journey-steps, .lab-grid { grid-template-columns: 1fr; }
       .lab-stage { border-right: none; border-bottom: 1px solid var(--border); }
       .bar-row { grid-template-columns: 1fr; gap: 4px; }
     }
-
     @media print {
       .topbar, aside.toc, .filter-bar, .no-print { display: none !important; }
       .shell { display: block; max-width: none; padding: 0; }
       body { background: #fff; color: #000; font-size: 11.5pt; }
-      .panel, .table-wrap, .lab, .callout { box-shadow: none; break-inside: avoid; }
+      .panel, .table-wrap, .lab, .callout, .diagram-box { box-shadow: none; break-inside: avoid; }
       a { color: #000; text-decoration: none; }
     }
   </style>
@@ -659,7 +539,7 @@
   <header class="topbar">
     <div class="brand">
       <span class="brand-mark">SC</span>
-      <span>SimuCanvas 独立产品与技术调研报告（Gemini）</span>
+      <span>SimuCanvas 产品定义与技术独立调研（Gemini · 顶层重构版）</span>
     </div>
     <div class="topbar-meta no-print">
       <span>核查日期：2026-12-31</span>
@@ -671,420 +551,731 @@
 
   <div class="shell">
     <aside class="toc">
-      <div class="toc-title">目录导航</div>
+      <div class="toc-title">自顶向下调研目录</div>
       <nav id="tocNav">
-        <a href="#summary" class="active">0. 执行摘要与裁决</a>
-        <a href="#demand">1. 真实需求与证据分级</a>
-        <a href="#competitors">2. 同类产品与开源矩阵</a>
-        <a href="#architecture">3. 三路线技术对比与实验</a>
-        <a href="#minilab">4. 交互原型：Mini-Lab</a>
-        <a href="#scenario">5. 首发场景选择</a>
-        <a href="#product">6. 产品方案与排期演练</a>
-        <a href="#compliance">7. 技术可行性与赛事规则</a>
-        <a href="#conclusion">8. 独立结论与止损条件</a>
+        <a href="#identity" class="active">0. SimuCanvas 是什么产品</a>
+        <a href="#demand">1. 真实学习需求与宏观证据</a>
+        <a href="#landscape">2. 产品定位象限与竞品矩阵</a>
+        <a href="#product-model">3. 通用产品架构与用户旅程</a>
+        <a href="#wedge">4. 从愿景到楔子：首发域选择</a>
+        <a href="#engineering">5. 技术路线对比与概念工作台</a>
+        <a href="#roadmap">6. 规划、测试方案与 3 分钟答辩</a>
+        <a href="#rules">7. 纯网页可行性与赛事规则</a>
+        <a href="#conclusion">8. 独立结论与止损红线</a>
       </nav>
       <div class="toc-box">
-        <strong>诚实披露</strong>
-        本报告未虚构任何用户访谈、在线大模型 API 调用延迟/费用或获奖胜率。本地实验仅测确定性内核与隔离沙箱；未接入外部 LLM 密钥，所有构造失败夹具均已显式标注。
+        <strong>写作方法论说明</strong>
+        先厘清<strong>产品物种、用户价值与不可替代性</strong>，再构建通用抽象，最后下沉到首发学科楔子与工程探针——避免用单学科工程便利倒推并窄化产品定义。
       </div>
       <div class="toc-box">
-        <strong>关键节点倒计时</strong>
+        <strong>诚实边界</strong>
+        未虚构任何校内访谈、在线大模型 API 延迟/账单或获奖胜率；无登录态商业工具标为「文档描述」，本地实验仅测确定性内核与构造失败夹具。
+      </div>
+      <div class="toc-box">
+        <strong>赛程节点</strong>
         <span id="countdownText" style="font-family:var(--font-mono);color:var(--text);">计算中...</span>
-        <div style="margin-top:4px;">初赛截止：2027-01-15 18:00 CST</div>
-        <div>复赛截止：2027-03-26 18:00 CST</div>
+        <div style="margin-top:4px;">初赛截止：2027-01-15 18:00</div>
+        <div>复赛截止：2027-03-26 18:00</div>
       </div>
     </aside>
 
     <main>
-      <!-- Hero & Executive Summary -->
-      <header class="hero" id="summary">
-        <div class="eyebrow">20TH NATIONAL COLLEGE STUDENTS SOFTWARE INNOVATION COMPETITION · NORTHWEST · INDEPENDENT REVIEW</div>
-        <h1>SimuCanvas「万物皆可推演」：<br>设备无关浏览器端交互实验的产品与技术独立调研</h1>
+      <!-- ===============================================================
+           CHAPTER 0: WHAT PRODUCT IS SIMUCANVAS?
+           =============================================================== -->
+      <header class="hero" id="identity">
+        <div class="eyebrow">TOP-DOWN PRODUCT &amp; TECHNICAL RESEARCH · 20TH SOFTWARE INNOVATION COMPETITION · NORTHWEST</div>
+        <h1>SimuCanvas 究竟是一款什么产品？<br>从静态教材到可验证交互推演的顶层产品与技术调研</h1>
         <p class="hero-sub">
-          基于对原 <code>#10 SimuCanvas</code> 设想的冷启动审视：放弃“泛学科万能生成”和 Notebook 式知识库外壳，评估纯 Web 路线下<strong>“受约束 DSL/IR + 确定性仿真内核 + 强制口径确认 + POE 预测纠偏”</strong>是否站得住脚。
+          在讨论任何具体学科、算法或技术栈之前，我们必须先回答一个更本质的问题：在 2026 年底大模型与交互网页生成已经普及的背景下，<strong>SimuCanvas 属于什么软件物种？它为大学生解决了哪一个既真实存在、又没被通用 AI 和传统工具解决的结构性矛盾？</strong>
         </p>
         <div class="meta-strip">
-          <span>赛题：AI 赋能学习生产力</span>
-          <span>平台：纯浏览器 Web（无 Android/模拟器依赖）</span>
-          <span>实验复现：research/simucanvas-gemini/</span>
-          <span>核查快照：2026-12-31</span>
+          <span>定位视角：产品第一性原理 → 通用抽象 → 首发楔子 → 工程验证</span>
+          <span>平台：纯浏览器 Web（设备无关）</span>
+          <span>配套材料：research/simucanvas-gemini/</span>
         </div>
 
-        <div class="verdict-banner">
-          <strong>独立裁决（TL;DR）：有条件值得做（GO, Strictly Scoped）</strong>
-          <p>
-            <strong>原设想“万物皆可推演”必须收缩。</strong>如果做成“任意截图 → 大模型直出 HTML/JS 动画”，不仅在 2026 年已被 Gemini Notebook Interactive Sites、Claude Artifacts 与学术新作 <code>Augmented Algorithm (IUI '27)</code> 严重挤压，而且在本报告的可复现实验中暴露出致命的<strong>静默语义错误</strong>（代码不报错、界面很流畅、但教学结论算错）。
-            真正有差异化、且能在 <strong>15 天初赛窗口 + 10 周复赛窗口</strong>内做实的切口，是把问题收窄为：<strong>“聚焦操作系统页面置换（含 Belady 异常与改进型 CLOCK 变体），让 AI 只做受约束规格提取与歧义显式提示，由经 7 项不变量验证的确定性内核驱动 POE 交互实验。”</strong>
+        <div class="thesis-card">
+          <div class="thesis-label">Core Product Thesis · 核心产品定义</div>
+          <div class="thesis-quote">
+            SimuCanvas 是一款设备无关的浏览器端「静态学习材料 → 可验证交互推演」工作台（Document-Anchored Explorable Workbench）。
+          </div>
+          <p class="thesis-body">
+            它不是又一个资料整理型 Notebook，不是长文聊天式 AI 辅导，也不是炫技型“一句话生成网页”工具，更不是绑定在某一道考题上的硬编码计算器。
+            它的本质是<strong>一种学习期的「动态演草纸与推演校验台」</strong>：当大学生面对 PDF 课件、教材图解、公式条件或伪代码卡壳时，SimuCanvas 在原语境旁把静态材料翻译成一张<strong>前提透明可改、结论经过确定性内核核验、且强制要求“先预测再观察”</strong>的微型交互实验卡——帮学习者把“<em>好像看懂了</em>”变成“<em>改了条件也能准确预测下一步</em>”。
           </p>
         </div>
 
         <div class="kpi-grid">
           <div class="kpi">
-            <div class="num" style="color:var(--bad);">2 / 6</div>
-            <div class="lbl">Route 1 构造夹具中<br><strong>无报错但算错</strong>的静默 Bug</div>
+            <div class="num" style="color:var(--bad);">-17%</div>
+            <div class="lbl">无护栏 AI 撤走后独立考试跌幅<br><span style="font-size:11px;">Bastani 等 2025 <em>PNAS</em> 田野实验</span></div>
           </div>
           <div class="kpi">
-            <div class="num" style="color:var(--warn);">9 vs 10</div>
-            <div class="lbl">TC-03 改进型 CLOCK<br>两种教材口径的缺页分歧</div>
+            <div class="num" style="color:var(--warn);">~97%</div>
+            <div class="lbl">中国大学生遭遇过 AI 错误/幻觉<br><span style="font-size:11px;">中青校媒 2025（N=1,461 有效问卷）</span></div>
           </div>
           <div class="kpi">
-            <div class="num" style="color:var(--ok);">7 / 7</div>
-            <div class="lbl">Route 3 DSL 压力夹具<br>被字段级诊断精准拦截</div>
+            <div class="num" style="color:var(--accent);">52.29%</div>
+            <div class="lbl">大学生认为 AI 幻觉导致<br><strong>浪费大量时间核验信息</strong></div>
           </div>
           <div class="kpi">
-            <div class="num">0.055 ms</div>
-            <div class="lbl">本地 DSL 校验+仿真+验证<br>1000 次中位耗时（不含 API）</div>
+            <div class="num" style="color:var(--ok);">4 层抽象</div>
+            <div class="lbl">通用产品架构：情境锚定 → 透明条件单 → 可插拔可信内核 → POE 复盘</div>
           </div>
         </div>
       </header>
 
-      <!-- Keep / Shrink / Abandon -->
-      <section aria-labelledby="ksa-heading">
-        <h3 id="ksa-heading" style="margin-top:0;">对原 <code>#10 SimuCanvas</code> 设想的逐项裁决</h3>
+      <!-- What it IS vs IS NOT + Keep/Shrink/Abandon -->
+      <section aria-labelledby="species-heading">
+        <h3 id="species-heading" style="margin-top:0;">一、清晰界定产品边界：SimuCanvas 是什么，以及明确不是什么</h3>
+        <p>很多学习类 AI 项目的失败，源于同时扮演“笔记软件 + 聊天助手 + 刷题题库 + 动画生成器”，结果每个维度都打不过巨头。下面从<strong>产品物种</strong>层面划清 SimuCanvas 的身份边界：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:185px;">易混淆产品形态</th>
+                <th style="width:240px;">代表产品</th>
+                <th>为什么 SimuCanvas <strong>不是</strong>它</th>
+                <th>SimuCanvas 的真实定位</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AI 资料库 / Notebook</strong></td>
+                <td>NotebookLM、Notion AI、Obsidian</td>
+                <td>资料管理的核心是“存、搜、总结文档”；用户不愿为了搞懂一页课件把整学期资料迁进新平台。</td>
+                <td><strong>用完即走的轻量推演工作台</strong>：原地导入单页课件/截图/题面，只沉淀“反例与条件卡”。</td>
+              </tr>
+              <tr>
+                <td><strong>通用对话式 AI 导师</strong></td>
+                <td>ChatGPT Study Mode、Kimi、豆包</td>
+                <td>以线性自然语言对话为主，极易诱发<strong>流畅性错觉</strong>（看着很顺以为懂了）与<strong>元认知惰性</strong>。</td>
+                <td><strong>直接操纵 + 预测校验媒介</strong>：用可调条件、单步状态与反例对比迫使心智模型显性化。</td>
+              </tr>
+              <tr>
+                <td><strong>通用 Vibe-Coding 生成器</strong></td>
+                <td>Claude Artifacts、Gemini Canvas、Gemini Interactive Sites</td>
+                <td>大模型直接写 HTML/JS，表面流畅却可能<strong>静默算错</strong>；用户既无法审计代码，也不能局部微调规则。</td>
+                <td><strong>受约束规格 + 可验证执行</strong>：AI 只负责结构化翻译与标出存疑项，计算与校验由可信内核承担。</td>
+              </tr>
+              <tr>
+                <td><strong>单学科固定可视化 / 刷题器</strong></td>
+                <td>VisuAlgo、PhET、某门课的 408 专项工具</td>
+                <td>题型与口径写死，对不上本校老师 PPT 上的特定变体；若把 SimuCanvas 缩成单一学科计算器，就丢掉了核心物种价值。</td>
+                <td><strong>通用工作台 + 可插拔领域内核</strong>：产品形态跨学科通用，用 1–2 个高痛点学科作为首批插件楔子逐步验证与扩张。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>二、对原 <code>#10 SimuCanvas</code> 设想的顶层战略裁决</h3>
         <div class="cols-3">
           <div class="panel panel-keep">
-            <h4><span class="tag tag-ok">保留</span> 核心支柱</h4>
+            <h4><span class="tag tag-ok">保留</span> 产品灵魂（不可动摇）</h4>
             <ul>
-              <li><strong>受约束 DSL/IR + 确定性内核：</strong>模型绝不直接写渲染与算法逻辑，只输出强校验规格。</li>
-              <li><strong>POE 预测式教学闭环：</strong>先预测再执行，避免“只看动画不进脑子”（有同行评议实验支撑）。</li>
-              <li><strong>可编辑纠偏（Human-in-the-loop）：</strong>识别错的页号、写位、教材口径，学生点一下即可改。</li>
-              <li><strong>设备无关纯浏览器 Web：</strong>零安装、跨 macOS/Windows/Linux/iPad，不碰 Android 模拟器。</li>
+              <li><strong>“静态材料原地活化为推演实验”</strong>的产品物种定位。</li>
+              <li><strong>“条件可调 + 单步可验 + 先预测再执行（POE）”</strong>的核心学习闭环。</li>
+              <li><strong>“AI 翻译规格 + 可信内核执行 + 人工局部纠偏”</strong>的高可信分工。</li>
+              <li><strong>设备无关纯浏览器 Web</strong>（零安装、拒绝 Android 原生/模拟器束缚）。</li>
             </ul>
           </div>
           <div class="panel panel-shrink">
-            <h4><span class="tag tag-warn">收缩</span> 从口号回到可交付范围</h4>
+            <h4><span class="tag tag-warn">收缩</span> 扩张节奏（分阶段落地）</h4>
             <ul>
-              <li><strong>四大原语内核 → 1 个首发域：</strong>从 Graph/Memory/StateMachine/Signal 收缩到 <strong>OS 页面置换与虚拟内存</strong>。</li>
-              <li><strong>30 道核心题 → 6–8 个高痛点变体模板：</strong>FIFO/Belady、LRU、OPT、CLOCK、改进型 CLOCK（双口径）。</li>
-              <li><strong>“任意 PDF 框选” → 受控输入：</strong>支持粘贴题面/截图/表格 + 手动微调，遇超界题目<strong>诚实拒答</strong>。</li>
-              <li><strong>“95% DSL 编译通过率” → 口径修正：</strong>改为可验证指标（规格校验拦截率 + 确定性内核 100% 不变量通过 + 真实题面人工核对率）。</li>
+              <li><strong>首期覆盖域收缩：</strong>不试图在两周内同时做“算法+OS+网络+热力+电路+深度学习”，而是建立通用外壳后，先以 <strong>1 个高痛点首发域</strong>跑通闭环、复赛扩至<strong>第 2 个域</strong>验证架构通用性。</li>
+              <li><strong>输入预期收缩：</strong>支持截图/PDF页/题面文本，但对低置信识别与超界学科<strong>显式标黄或诚实拒答</strong>，不假装全能。</li>
             </ul>
           </div>
           <div class="panel panel-drop">
-            <h4><span class="tag tag-bad">放弃</span> 伪需求与高风险坑</h4>
+            <h4><span class="tag tag-bad">放弃</span> 幻觉叙事与伪功能</h4>
             <ul>
-              <li><strong>放弃自由生成任意 JS/HTML：</strong>静默语义错漏、死循环、安全风险难以根治，且撞车通用 AI 编程工具。</li>
-              <li><strong>放弃“覆盖 80% 理工科 / 热力 / 电路 / DL”：</strong>15 天初赛窗口内做泛等于每科都浅且易错。</li>
-              <li><strong>放弃“零幻觉 / 100% 准确”宣传：</strong>AI OCR 与语义抽取仍会出错，正确承诺是“<strong>错误可暴露、口径可确认、内核可验证</strong>”。</li>
-              <li><strong>放弃 Notebook 知识库主外壳：</strong>不再堆资料库、思维导图、聊天摘要，保持单点推演实验聚焦。</li>
+              <li><strong>放弃“万物秒推演 / 覆盖 80% 理工科 / 零幻觉”口号：</strong>诚实承认不同学科的建模边界，把“可核验边界”本身做成差异化信任资产。</li>
+              <li><strong>放弃让 AI 自由输出任意 JS/HTML：</strong>避免把产品做成低配版 Claude Artifacts。</li>
+              <li><strong>放弃重型账号云盘与社区广场：</strong>防止产品膨胀失焦。</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- Section 1: Real Demand -->
+      <!-- ===============================================================
+           CHAPTER 1: REAL LEARNING DEMAND (MACRO -> MICRO)
+           =============================================================== -->
       <section id="demand">
-        <h2><span class="sec-no">01</span>真实需求调研：证据分级与现有方法边界</h2>
+        <h2><span class="sec-no">01</span>真实学习需求：从宏观认知困境到一线学习痛点</h2>
         <p>
-          为了防止“把炫酷 Demo 当成刚需”，下表将公开可查的学习者一手提问、同行评议教育学实验、以及尚未验证的假设严格分层。<strong>当前没有任何团队自有访谈数据</strong>，所有需访谈假设均已单独标记，待初赛前通过校园小样本补齐。
+          SimuCanvas 之所以有存在价值，根源不在于“某一道考研题难算”，而在于当代大学学习普遍存在的<strong>三重结构性失灵</strong>：<strong>① 静态媒介无法表达动态机制；② 通用生成式 AI 放大了“看懂错觉”与核验成本；③ 手工交互课件供给成本过高且脱离学生手头材料。</strong>
         </p>
 
+        <div class="callout callout-info">
+          <strong class="c-title">核心需求洞察：大学生并不是缺“解释”，而是缺“低门槛的动手证伪环境”</strong>
+          传统教材和视频给的是<strong>静态单向解释</strong>；ChatGPT 给的是<strong>无限量流畅文本解释</strong>。但在理工科与抽象概念学习中，真正卡住学生的往往不是“没听过定义”，而是<strong>当边界条件变了、规则换了一种教材口径、或者自己手算到第 5 步时，无法低成本验证自己的心智模型到底哪里错了</strong>。
+        </div>
+
         <div class="filter-bar no-print" id="evidenceFilters">
-          <span style="font-size:12.5px;color:var(--text-muted);font-weight:600;">筛选证据层级：</span>
-          <button type="button" class="btn btn-sm active" data-ev-filter="all">全部 (9)</button>
-          <button type="button" class="btn btn-sm" data-ev-filter="evidenced">有证据的痛点</button>
-          <button type="button" class="btn btn-sm" data-ev-filter="inferred">合理推断</button>
-          <button type="button" class="btn btn-sm" data-ev-filter="hypothesis">需访谈假设</button>
+          <span style="font-size:12.5px;color:var(--text-muted);font-weight:600;">按证据层级筛选：</span>
+          <button type="button" class="btn btn-sm active" data-ev-filter="all">全部 (10)</button>
+          <button type="button" class="btn btn-sm" data-ev-filter="macro">宏观一手实证 (6)</button>
+          <button type="button" class="btn btn-sm" data-ev-filter="micro">跨课程学习者样本 (2)</button>
+          <button type="button" class="btn btn-sm" data-ev-filter="inferred">推断 / 待访谈假设 (2)</button>
         </div>
 
         <div class="table-wrap">
           <table id="evidenceTable">
             <thead>
               <tr>
-                <th style="width:105px;">证据层级</th>
-                <th style="width:210px;">痛点 / 结论</th>
-                <th>一手依据与具体观察（核查日期 2026-12-31）</th>
-                <th style="width:155px;">来源类型</th>
+                <th style="width:115px;">证据层级</th>
+                <th style="width:205px;">核心痛点 / 机制</th>
+                <th>一手来源与具体数据（核查日期 2026-12-31）</th>
+                <th style="width:145px;">对产品设计的直接约束</th>
               </tr>
             </thead>
             <tbody>
-              <tr data-ev="evidenced">
-                <td><span class="tag tag-ok">有证据痛点</span></td>
-                <td>改进型 CLOCK <code>(R,M)</code> 四类优先级极易混淆</td>
-                <td>学习者在精读《Operating System Concepts》时明确困惑为何 <code>(0,1)</code> 优先于 <code>(1,0)</code>，以及“减少 I/O”与保留修改页之间的表述冲突。见 <a href="https://stackoverflow.com/questions/58496569/how-does-the-enhanced-second-chance-algorithm-has-a-preference-to-the-changes-th" target="_blank" rel="noopener">StackOverflow #58496569</a>。</td>
-                <td>英文社区一手提问<br>(2019-10)</td>
+              <tr data-ev="macro">
+                <td><span class="tag tag-ok">同行评议实证</span></td>
+                <td><strong>“流畅性错觉”</strong>：听懂/看懂不等于真会</td>
+                <td>哈佛大学对照研究 <a href="https://www.pnas.org/doi/10.1073/pnas.1821936116" target="_blank" rel="noopener">Deslauriers 等 (2019, <em>PNAS</em>)</a> 证实：接受流畅讲授的学生主观“学到感”更高，但真实测试表现显著低于主动投入、经历认知摩擦的课堂。</td>
+                <td>不能只做“一键播放丝滑动画”，必须保留适度认知摩擦。</td>
               </tr>
-              <tr data-ev="evidenced">
-                <td><span class="tag tag-ok">有证据痛点</span></td>
-                <td>请求分页中虚拟页、物理页框与有效位概念混用</td>
-                <td>学生疑惑“页表若只放驻留页，缺页中断从何而来？”，并在讨论中混淆虚拟页与物理页框、Second-Chance 置无效位的机制。见 <a href="https://cs.stackexchange.com/questions/142086/how-could-a-page-be-invalid-in-demand-paging" target="_blank" rel="noopener">CS StackExchange #142086</a>。</td>
-                <td>英文社区一手提问<br>(2021-07)</td>
+              <tr data-ev="macro">
+                <td><span class="tag tag-ok">同行评议实证</span></td>
+                <td><strong>无护栏 AI 损害独立能力</strong></td>
+                <td>沃顿商学院大规模随机田野实验 <a href="https://www.researchgate.net/publication/393011815_Generative_AI_without_guardrails_can_harm_learning_Evidence_from_high_school_mathematics" target="_blank" rel="noopener">Bastani 等 (2025, <em>PNAS</em>, 2,848 观测值)</a>：无护栏 GPT-4 让辅助练习提升 <strong>+48%</strong>，但撤走 AI 后的独立考试反而<strong>下降 17%</strong>；而要求分步推理的受控导师使练习提升 <strong>+127%</strong> 且<strong>无脱拐跌分</strong>。</td>
+                <td>产品必须内置护栏与脚手架（POE 预测），而不是直接吐最终答案。</td>
               </tr>
-              <tr data-ev="evidenced">
-                <td><span class="tag tag-ok">有证据痛点</span></td>
-                <td>FIFO vs LRU 性能直觉翻车（及 Belady 反直觉）</td>
-                <td>提问者寻找“FIFO 缺页少于 LRU”的具体序列；经本报告内核实测验证：序列 <code>[2,6,5,7,2,8,6]</code> 在 <code>k=4</code> 页框时 FIFO=5、LRU=6。见 <a href="https://cs.stackexchange.com/questions/104636/lru-vs-fifo-page-replacement" target="_blank" rel="noopener">CS StackExchange #104636</a>。</td>
-                <td>英文社区一手提问<br>(2019-02)</td>
+              <tr data-ev="macro">
+                <td><span class="tag tag-ok">同行评议实证</span></td>
+                <td><strong>元认知惰性</strong>（外包思考与监控）</td>
+                <td><a href="https://arxiv.org/abs/2412.09315" target="_blank" rel="noopener">Fan 等 (2024/2025, <em>BJET</em>, N=117 大学生)</a> 证实：普通生成式 AI 会诱发元认知惰性，学习者把规划、监控与验证外包给模型。</td>
+                <td>把“核对前提”与“预测下一步”显式交回学生手里。</td>
               </tr>
-              <tr data-ev="evidenced">
-                <td><span class="tag tag-ok">有证据痛点</span></td>
-                <td>通用工具不对齐<strong>课程/教材变体口径</strong>反而增加备考风险</td>
-                <td><a href="https://stackoverflow.com/questions/78966828/is-there-only-one-way-to-create-rbt-on-a-paper-with-a-given-sequence-of-numbers" target="_blank" rel="noopener">SO #78966828 (2024-09)</a> 担忧纸面 RBT 插入口径差异影响评分；<a href="https://www.reddit.com/r/AskComputerScience/comments/1mbzljd/avl_tree_deletion_disagreement_with_professor/" target="_blank" rel="noopener">Reddit (2025-07)</a> 出现与教授 AVL 删除旋转次数的分歧。</td>
-                <td>英文社区一手讨论<br>(2024–2025)</td>
+              <tr data-ev="macro">
+                <td><span class="tag tag-ok">大样本问卷</span></td>
+                <td><strong>中国大学生普遍苦于 AI 幻觉与高核验成本</strong></td>
+                <td>中青校媒全国调查（<a href="https://www.news.cn/politics/20250714/7bbb5a5591b543c38287a40e287e5437/c.html" target="_blank" rel="noopener">新华网 2025-07-14</a>，<strong>N=1,461 有效问卷</strong>）：约 <strong>97%</strong> 遇过 AI 虚假/错误信息；<strong>57.70%</strong> 遭遇作业论文出错，<strong>52.29%</strong> 浪费大量时间核验；<strong>63.79%</strong> 期待人工干预反馈，<strong>58.25%</strong> 期待实时纠错提示，<strong>50.31%</strong> 期待标注可信度。另有报道引述全球 <strong>86%</strong> 大学生高频使用 AI（<a href="https://www.stdaily.com/web/gjxw/2025-11/05/content_427026.html" target="_blank" rel="noopener">中国科技网 2025-11</a>）。</td>
+                <td>“可核验性 + 可信度/边界显式声明 + 人工一键纠偏”是强刚需而非锦上添花。</td>
               </tr>
-              <tr data-ev="evidenced">
-                <td><span class="tag tag-ok">有证据痛点</span></td>
-                <td>“只看动画”教学转化弱；<strong>预测（POE）需防盲试博弈</strong></td>
-                <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6302837/" target="_blank" rel="noopener">Banerjee, Murthy &amp; Iyer (2015, RPTEL, N=78)</a> 田野实验证实：相比纯 Viewing，Responding（预测）显著提升主动投入；但该文同时引用 Jarc (2000) 等提醒，弱基础学生可能靠瞎蒙过关，问题解决率提升取决于是否先有主动学习习惯。</td>
-                <td>同行评议实验论文<br>(CC BY 4.0)</td>
+              <tr data-ev="macro">
+                <td><span class="tag tag-ok">行业与媒介实证</span></td>
+                <td><strong>手工精雕交互课件无法规模化且脱离自有材料</strong></td>
+                <td><a href="https://distill.pub/2021/distill-hiatus/" target="_blank" rel="noopener">Distill.pub (2021 停刊复盘)</a> 指出：每篇高质量交互文章都需领域专家+设计师+前端的极高投入，难以持续；<a href="https://notes.andymatuschak.org/zRXEyTA5YxgqiBP3UE3C6si" target="_blank" rel="noopener">Matuschak (2019)</a> 尖锐批评现有可探索文章脱离读者手头的真实学习任务；<a href="https://ryosuzuki.org/static/publications/uist-2024-augmented-physics.pdf" target="_blank" rel="noopener">Augmented Physics (UIST '24, N=7 教师)</a> 与 <code>Augmented Algorithm (IUI '27, N=6 教师)</code> 均证实教师渴望贴合自身课件的交互图却无力手写。</td>
+                <td>AI 的正确角色是<strong>大幅压低“从手头课件生成交互实验”的边际成本</strong>。</td>
               </tr>
-              <tr data-ev="evidenced">
-                <td><span class="tag tag-ok">有证据痛点</span></td>
-                <td>国内 408 备考对 OS 页面置换与 TCP 状态机手算需求高频</td>
-                <td>公开备考笔记频繁梳理 OPT/FIFO/LRU/CLOCK/改进型 CLOCK 与 TCP 慢启动/快恢复推演步骤（如 <a href="https://blog.csdn.net/weixin_32183107/article/details/166801488" target="_blank" rel="noopener">CSDN 408 操作系统复习整理, 2026-09</a>）。<strong>局限标注：</strong>属二次博客总结，证据强度低于论坛原帖与学术实验。</td>
-                <td>中文公开备考资料<br>(需校内访谈补强)</td>
+              <tr data-ev="macro">
+                <td><span class="tag tag-ok">同行评议实证</span></td>
+                <td><strong>纯观看动画常无效，预测设计亦须防瞎蒙</strong></td>
+                <td>Hundhausen 等 (2002) &amp; Naps 等 (2002) 参与度分类学及 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6302837/" target="_blank" rel="noopener">Banerjee 等 (2015, <em>RPTEL</em>, N=78)</a> 证实：Viewing 常无收益；Responding（预测）提升主动投入，但也提醒弱基础学生可能通过无代价试错博弈。</td>
+                <td>POE 预测不仅要问“对/错”，还要展示原因并记录盲试/跳过行为。</td>
+              </tr>
+              <tr data-ev="micro">
+                <td><span class="tag tag-ok">一手学习者样本</span></td>
+                <td><strong>跨课程普遍痛点：课程/教材规则口径分歧</strong></td>
+                <td>不止某一门课存在此现象：红黑树纸面口径担忧影响考试评分（<a href="https://stackoverflow.com/questions/78966828/is-there-only-one-way-to-create-rbt-on-a-paper-with-a-given-sequence-of-numbers" target="_blank" rel="noopener">SO #78966828</a>）、AVL 删除与教授计数分歧（<a href="https://www.reddit.com/r/AskComputerScience/comments/1mbzljd/avl_tree_deletion_disagreement_with_professor/" target="_blank" rel="noopener">Reddit 2025-07</a>）、OS 改进型 CLOCK 四类优先级困惑（<a href="https://stackoverflow.com/questions/58496569/how-does-the-enhanced-second-chance-algorithm-has-a-preference-to-the-changes-th" target="_blank" rel="noopener">SO #58496569</a>）、TCP Reno 快恢复状态转移困惑（<a href="https://stackoverflow.com/questions/48689788/where-is-the-slow-start-threshhold-value-set-by-tcp-reno-fast-recovery-used" target="_blank" rel="noopener">SO #48689788</a>）。</td>
+                <td>产品必须把隐含前提/口径“摊开在桌面”供学习者确认，而非暗中默认。</td>
+              </tr>
+              <tr data-ev="micro">
+                <td><span class="tag tag-ok">一手学习者样本</span></td>
+                <td><strong>跨课程普遍痛点：反直觉边界与条件敏感性</strong></td>
+                <td>物理光路/电路参数联动需求（<code>Augmented Physics</code> N=12 学生访谈）；CS 中 FIFO 在特定序列下反胜 LRU（<a href="https://cs.stackexchange.com/questions/104636/lru-vs-fifo-page-replacement" target="_blank" rel="noopener">CSSE #104636</a>）及请求分页有效位混淆（<a href="https://cs.stackexchange.com/questions/142086/how-could-a-page-be-invalid-in-demand-paging" target="_blank" rel="noopener">CSSE #142086</a>）。</td>
+                <td>核心交互必须支持“调条件 + 跨条件对照（A vs B）”，让反例肉眼可见。</td>
               </tr>
               <tr data-ev="inferred">
                 <td><span class="tag tag-warn">合理推断</span></td>
-                <td>大学生需要“<strong>能核对变体口径的本地验算器</strong>”而非纯解释长文</td>
-                <td>从上述 SO/Reddit 口径分歧与 <code>TC-03</code> 两种改进型 CLOCK 口径算出不同缺页数（9 vs 10）推断：学生在刷历年题和校内作业时，往往不是完全不会概念，而是无法确认自己手算的那一步到底哪儿违背了本题口径。</td>
-                <td>跨证据逻辑推断</td>
+                <td><strong>高意愿场景集中在“卡壳自检、作业核对、考前排雷”</strong></td>
+                <td>日常预习泛读时，学生倾向最低阻力的视频或 AI 总结；只有在<strong>必须亲手推演、对答案对不上、或预感到换个参数就会做错</strong>的高利害时刻，才愿意打开专门的推演校验工作台。</td>
+                <td>获客与留存应锚定“高频卡壳排错”而非“每天打卡刷课”。</td>
               </tr>
-              <tr data-ev="hypothesis">
-                <td><span class="tag tag-info">需访谈假设</span></td>
-                <td>“截图框选”比“手动填序列/选模板”更省时间且被高频使用</td>
-                <td>假设：学生在 PDF 课件或题库刷题时更愿意截图粘贴而非敲数字 <code>1,2,3,4...</code>。<strong>风险：</strong>若 OCR 经常漏读逗号/读写标记导致修错耗时超过手打，则截图导入会成为负优化。需通过任务计时对照测试验证。</td>
-                <td>待实证（H1）</td>
-              </tr>
-              <tr data-ev="hypothesis">
-                <td><span class="tag tag-info">需访谈假设</span></td>
-                <td>备考学生愿意接受“强制先预测再看结果”的轻微摩擦</td>
-                <td>假设：POE 锁步会提升留存与考试正确率。<strong>风险：</strong>急于核对答案的学生可能烦躁并立刻跳过或关闭开关。需在真实试用中同时追踪 POE 开启率、跳过率与延迟后测正确率。</td>
-                <td>待实证（H2）</td>
+              <tr data-ev="inferred">
+                <td><span class="tag tag-info">待访谈假设</span></td>
+                <td><strong>H1/H2：截图导入效率与 POE 摩擦接受度未实证</strong></td>
+                <td>① <strong>H1：</strong>学生是否真的愿意“截图/框选课件”而不是直接粘贴题面或选模板？（若 OCR 修错耗时大于手打，则截图是伪便捷。）② <strong>H2：</strong>备考学生在赶时间时能否接受 POE 预测锁步而不立刻关掉？<strong>本团队当前尚无一手校内访谈，列为 01.01–01.03 首要证伪任务。</strong></td>
+                <td>任何产品定型前必须先做真实学生快访与计时测试。</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <div class="callout callout-warn">
-          <strong class="c-title">反吹嘘审视：现有方法什么时候已经够用？</strong>
+          <strong class="c-title">保持清醒：什么时候现有方法已经完全够用，不需要 SimuCanvas？</strong>
           <ul>
-            <li><strong>纯概念初学 / 查定义：</strong>B 站精讲视频 + 纸笔演草 + ChatGPT 问答已经足够便宜好用，不需要再开一个专门网页。</li>
-            <li><strong>标准排序 / 基础树图：</strong><code>VisuAlgo</code> 与 <code>algorithm-visualizer</code> 打磨了十几年，在固定算法上足够直观，没必要重做轮子。</li>
-            <li><strong>现有方法真正不够用的狭小缝隙：</strong>当<strong>题面来自某位老师/教材的特定规则变体</strong>（如改进型 CLOCK 清 <code>R</code> 时机、指针推进位置、读写位序列），且学生<strong>需要一步步验算并证明“我错在哪个条件”</strong>时——静态答案不解释为什么，通用 AI 生成 JS 又可能“不报错地算错”。</li>
+            <li><strong>背诵型/通识概念初学：</strong>查名词定义、理文章脉络，ChatGPT/Kimi/B 站视频效率已接近上限。</li>
+            <li><strong>已有完美官方交互器的通用基础题：</strong>画常规函数图像用 <code>Desmos</code>，看经典排序用 <code>VisuAlgo</code>，做基础电路实验用 <code>PhET</code>，体验极佳，无需多此一举。</li>
+            <li><strong>SimuCanvas 真正值得打开的生态位：</strong>当学生遇到<strong>“动态演化/多条件耦合 + 贴合自己手头这份课件/作业口径 + 担心通用 AI 胡说或静默算错”</strong>的问题时。</li>
           </ul>
         </div>
       </section>
 
-      <!-- Section 2: Competitors & OSS -->
-      <section id="competitors">
-        <h2><span class="sec-no">02</span>同类产品与开源项目矩阵（含许可与核查方式）</h2>
+      <!-- ===============================================================
+           CHAPTER 2: PRODUCT POSITIONING MAP & COMPETITORS
+           =============================================================== -->
+      <section id="landscape">
+        <h2><span class="sec-no">02</span>市场与产品定位图谱：为什么 2026 年底依然存在空缺？</h2>
         <p>
-          截至 <strong>2026-12-31</strong>，SimuCanvas 设想不再是蓝海无人区。特别是 2026 年底出现的学术论文 <code>Augmented Algorithm</code> 与 Google <code>Gemini Notebook Interactive Sites</code>，已经分别占据了“教材伪代码→交互可视化”和“文档→交互网页”的高地。
-          所有需登录账号的商业云服务在本无登录态沙箱中均严格标为<strong>文档描述</strong>，不冒充实测。
+          截至 <strong>2026-12-31</strong>，交互式学习工具已经高度分化为三大阵营：<strong>手工精雕派（高可信、不可定制）</strong>、<strong>通用生成派（任意材料、低可信/易惰性）</strong>与<strong>学术前沿派（探索教材原地活化，但尚未产品化解决可信验证与防惰性闭环）</strong>。
         </p>
 
+        <!-- Strategic 2x2 SVG Map -->
+        <div class="diagram-box">
+          <svg viewBox="0 0 860 440" role="img" aria-label="SimuCanvas 2x2 战略产品定位象限图">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--border-strong)" />
+              </marker>
+            </defs>
+            <!-- Quadrant fills -->
+            <rect x="70" y="34" width="375" height="175" fill="var(--surface-alt)" opacity="0.45" rx="6" />
+            <rect x="455" y="34" width="375" height="175" fill="var(--accent-soft)" opacity="0.72" rx="6" stroke="var(--accent)" stroke-dasharray="5 4" stroke-width="1.5" />
+            <rect x="70" y="219" width="375" height="175" fill="var(--surface-alt)" opacity="0.22" rx="6" />
+            <rect x="455" y="219" width="375" height="175" fill="var(--bad-soft)" opacity="0.45" rx="6" />
+
+            <!-- Axes -->
+            <line x1="70" y1="214" x2="836" y2="214" stroke="var(--border-strong)" stroke-width="1.8" marker-end="url(#arr)" />
+            <line x1="450" y1="400" x2="450" y2="26" stroke="var(--border-strong)" stroke-width="1.8" marker-end="url(#arr)" />
+
+            <!-- Axis Labels -->
+            <text x="450" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">▲ 结论可核验 + 主动认知闭环（透明条件、不变量校验、防惰性 POE）</text>
+            <text x="450" y="424" text-anchor="middle" font-size="12" fill="var(--text-subtle)">▼ 黑盒概率生成 / 静态单向浏览（易静默算错或陷入流畅性错觉）</text>
+            <text x="72" y="206" font-size="11.5" fill="var(--text-subtle)">◀ 固定预设课程 / 通用题库</text>
+            <text x="826" y="206" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--accent)">贴合学生手头任意课件 / 变体 ▶</text>
+
+            <!-- Quadrant Headers -->
+            <text x="86" y="56" font-size="12" font-weight="700" fill="var(--ok)">阵营一：手工精雕派（高可信 · 供给受限）</text>
+            <text x="470" y="56" font-size="12" font-weight="700" fill="var(--accent)">目标空缺区：原地活化 + 可信验证 + 防惰性</text>
+            <text x="86" y="242" font-size="12" font-weight="700" fill="var(--text-subtle)">传统静态内容与被动视频</text>
+            <text x="470" y="242" font-size="12" font-weight="700" fill="var(--bad)">阵营二：通用生成派（零门槛 · 黑盒/惰性风险）</text>
+
+            <!-- Points: Handcrafted -->
+            <circle cx="155" cy="95" r="6" fill="var(--ok)" />
+            <text x="167" y="99" font-size="12" fill="var(--text)">PhET / Desmos / GeoGebra</text>
+            <circle cx="220" cy="130" r="6" fill="var(--ok)" />
+            <text x="232" y="134" font-size="12" fill="var(--text)">Brilliant ($240/yr) · Mathigon</text>
+            <circle cx="145" cy="164" r="6" fill="var(--ok)" />
+            <text x="157" y="168" font-size="12" fill="var(--text)">VisuAlgo · OpenDSA/JSAV · Distill</text>
+
+            <!-- Points: Static -->
+            <circle cx="170" cy="308" r="5" fill="var(--text-subtle)" />
+            <text x="182" y="312" font-size="12" fill="var(--text-muted)">教材 PDF · 课程 PPT · B 站精讲视频</text>
+            <circle cx="235" cy="348" r="5" fill="var(--text-subtle)" />
+            <text x="247" y="352" font-size="12" fill="var(--text-muted)">TheoremExplainAgent (离线视频)</text>
+
+            <!-- Points: Generalist GenAI -->
+            <circle cx="675" cy="346" r="6" fill="var(--bad)" />
+            <text x="687" y="350" font-size="12" fill="var(--text)">ChatGPT / 豆包 / Kimi 对话</text>
+            <circle cx="640" cy="305" r="6" fill="var(--bad)" />
+            <text x="652" y="309" font-size="12" fill="var(--text)">Claude Artifacts · Gemini Canvas</text>
+            <circle cx="605" cy="272" r="6" fill="var(--warn)" />
+            <text x="617" y="276" font-size="12" fill="var(--text)">Gemini Notebook Interactive Sites</text>
+            <circle cx="520" cy="335" r="5.5" fill="var(--warn)" />
+            <text x="532" y="339" font-size="12" fill="var(--text)">ChatGPT Study Mode</text>
+
+            <!-- Points: Academic Pioneers -->
+            <circle cx="585" cy="168" r="6" fill="var(--warn)" />
+            <text x="597" y="172" font-size="12" fill="var(--text)">Augmented Physics (UIST '24)</text>
+            <circle cx="615" cy="136" r="6" fill="var(--warn)" />
+            <text x="627" y="140" font-size="12" fill="var(--text)">Augmented Algorithm (ACM IUI '27)</text>
+
+            <!-- Target: SimuCanvas -->
+            <rect x="652" y="76" width="160" height="44" rx="7" fill="var(--accent)" />
+            <text x="732" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">SimuCanvas 目标生态位</text>
+            <text x="732" y="112" text-anchor="middle" font-size="10.5" fill="#E8EEF9">透明条件 + 可信内核 + POE</text>
+          </svg>
+          <div class="diagram-caption">图 1：2026 年底交互式学习产品战略定位象限——SimuCanvas 试图弥合“手工课件不可定制”与“通用 AI 不可核验/易致惰性”之间的断层。</div>
+        </div>
+
+        <h3>同类产品与开源项目核查矩阵（核查日期：2026-12-31）</h3>
+        <p style="font-size:13.2px;color:var(--text-muted);">所有需账号登录的商业云产品在无登录态沙箱中均严格标注为<strong>「文档描述」</strong>；所有开源仓库许可均经 <code>gh api</code> 或原文读取核实。</p>
+
         <div class="filter-bar no-print" id="compFilters">
-          <span style="font-size:12.5px;color:var(--text-muted);font-weight:600;">按类别筛选：</span>
-          <button type="button" class="btn btn-sm active" data-comp-filter="all">全部 (14)</button>
-          <button type="button" class="btn btn-sm" data-comp-filter="direct">直接竞品 (学术/产品)</button>
-          <button type="button" class="btn btn-sm" data-comp-filter="aicoding">AI 编程工具</button>
-          <button type="button" class="btn btn-sm" data-comp-filter="fixed">固定可视化 / 虚拟实验</button>
-          <button type="button" class="btn btn-sm" data-comp-filter="infra">可复用框架 / 评测</button>
+          <span style="font-size:12.5px;color:var(--text-muted);font-weight:600;">按阵营筛选：</span>
+          <button type="button" class="btn btn-sm active" data-comp-filter="all">全部 (15)</button>
+          <button type="button" class="btn btn-sm" data-comp-filter="direct">直接竞品（原地活化/生成交互）</button>
+          <button type="button" class="btn btn-sm" data-comp-filter="aicoding">通用 AI 学习与编程工具</button>
+          <button type="button" class="btn btn-sm" data-comp-filter="fixed">手工精雕交互与虚拟实验</button>
+          <button type="button" class="btn btn-sm" data-comp-filter="infra">评测基准与可复用基建</button>
         </div>
 
         <div class="table-wrap">
           <table id="compTable">
             <thead>
               <tr>
-                <th style="width:185px;">名称与链接</th>
-                <th style="width:105px;">类别 / 核查</th>
+                <th style="width:190px;">产品 / 项目与原始链接</th>
+                <th style="width:110px;">阵营 / 核查</th>
                 <th style="width:140px;">许可与活跃度</th>
-                <th>可复用部分</th>
-                <th>关键局限（对我们的启示）</th>
+                <th>对我们的启发 / 可复用部分</th>
+                <th>核心产品局限</th>
               </tr>
             </thead>
             <tbody>
               <tr data-comp="direct">
                 <td><strong><a href="https://www.researchgate.net/publication/418511516_Augmented_Algorithm_Generating_Interactive_Algorithm_Visualizations_from_Static_Textbook_Pseudocode" target="_blank" rel="noopener">Augmented Algorithm</a></strong><br><span style="font-size:11.5px;color:var(--text-subtle);">ASU · ACM IUI 2027 · arXiv:2611.35634</span></td>
                 <td><span class="tag tag-bad">直接学术竞品</span><br><span class="tag tag-mute" style="margin-top:3px;">检索描述*</span></td>
-                <td>CC BY 4.0<br><span style="font-size:11.5px;">2026-11/12 发布；<a href="https://osf.io/5xrmy" target="_blank" rel="noopener">OSF 补充材料</a></span></td>
-                <td>伪代码→同步动画框架设计；学生可用性 (<code>N=15</code>) 与教师访谈 (<code>N=6</code>) 评估结构</td>
-                <td><strong>最强学术撞车对手！</strong>聚焦教材伪代码可视化；未见针对 OS 变体规则的形式化不变量校验与强制 POE 预测纠偏。*注：本环境无法直连 arXiv 正文页，细节以 ResearchGate 公开页面为准。</td>
+                <td>CC BY 4.0<br><span style="font-size:11.5px;">2026-11/12 · <a href="https://osf.io/5xrmy" target="_blank" rel="noopener">OSF</a></span></td>
+                <td>教材静态伪代码原地转嵌入式步进动画范式；学生 (N=15) 与教师 (N=6) 评估设计</td>
+                <td><strong>最强学术撞车对手。</strong>重心在扫描伪代码生成动画，未突出透明条件单确认、数学不变量审计与防惰性 POE。*注：本环境无法直连 arXiv 原站。</td>
               </tr>
               <tr data-comp="direct">
                 <td><strong><a href="https://github.com/adigunturu/AugmentedPhysics" target="_blank" rel="noopener">Augmented Physics</a></strong><br><span style="font-size:11.5px;color:var(--text-subtle);">UIST '24 Best Paper · <a href="https://ryosuzuki.org/static/publications/uist-2024-augmented-physics.pdf" target="_blank" rel="noopener">PDF</a></span></td>
                 <td><span class="tag tag-bad">直接学术竞品</span><br><span class="tag tag-ok" style="margin-top:3px;">仓库核查</span></td>
                 <td><strong>MIT</strong><br><span class="font-mono" style="font-size:11px;">★32 · 2025-03</span></td>
-                <td>SAM+MLLM 图表抽取范式；4 类增强策略（增强实验/动态图/双向绑定/参数可视化）</td>
-                <td>面向物理光学/电路/运动学图，依赖较重 CV 管线，对计算机系统离散状态机（页表、指针、脏位）覆盖不足。</td>
+                <td>SAM+MLLM 图表抽取与 4 类增强策略（增强实验/动态图/双向绑定/参数可视化）</td>
+                <td>专攻物理光学/电路/运动学插图，依赖较重 CV 管线，难以直接覆盖离散规则变体与逻辑校验。</td>
               </tr>
               <tr data-comp="direct">
-                <td><strong><a href="https://blog.google/innovation-and-ai/products/gemini-notebook/interactive-sites/" target="_blank" rel="noopener">Gemini Notebook Interactive Sites</a></strong><br><span style="font-size:11.5px;color:var(--text-subtle);">2026-11-16 上线</span></td>
+                <td><strong><a href="https://blog.google/innovation-and-ai/products/gemini-notebook/interactive-sites/" target="_blank" rel="noopener">Gemini Notebook Interactive Sites</a></strong><br><span style="font-size:11.5px;color:var(--text-subtle);">2026-11-16 发布</span></td>
                 <td><span class="tag tag-bad">直接产品竞品</span><br><span class="tag tag-mute" style="margin-top:3px;">文档描述</span></td>
                 <td>闭源商业<br><span style="font-size:11.5px;">Web 限 18+</span></td>
-                <td>源文档锚定、交互时间线/小测/对比卡片的信息组织方式</td>
-                <td>官方文档明示：无直编源码器（只能对话重生成）、易产生事实错误需对照原文、受 5h/周额度限制、分享链接暴露整本笔记本。</td>
+                <td>源文档锚定、交互式卡片/时间线/测验的信息呈现体验</td>
+                <td>官方文档明示：无直编器（只能对话重生成）、易含事实错误需核对、分享暴露整本笔记本、受 5h/周额度限制。</td>
               </tr>
               <tr data-comp="direct">
                 <td><strong><a href="https://github.com/aiming-lab/EduVisAgent" target="_blank" rel="noopener">EduVisAgent</a></strong><br><span style="font-size:11.5px;color:var(--text-subtle);">ICLR '26 · arXiv:2505.16832</span></td>
                 <td><span class="tag tag-bad">直接学术竞品</span><br><span class="tag tag-ok" style="margin-top:3px;">gh api 核查</span></td>
                 <td><strong style="color:var(--bad);">NONE 无协议!</strong><br><span class="font-mono" style="font-size:11px;">★32 · 2025-08</span></td>
-                <td>仅借鉴论文多智能体教学可视化评测视角，<strong>禁止直接拷贝代码</strong></td>
-                <td>未声明开源许可证（有合规风险）；自 2025-08 起停止更新。</td>
+                <td>仅可参考论文中的教学可视化评估维度，<strong>严禁直接拷贝代码</strong></td>
+                <td>未声明开源许可证；自 2025-08 起停止更新。</td>
               </tr>
               <tr data-comp="direct">
                 <td><strong><a href="https://github.com/TIGER-AI-Lab/TheoremExplainAgent" target="_blank" rel="noopener">TheoremExplainAgent</a></strong><br><span style="font-size:11.5px;color:var(--text-subtle);">ACL '25 Oral</span></td>
                 <td><span class="tag tag-warn">讲解视频生成</span><br><span class="tag tag-ok" style="margin-top:3px;">gh api 核查</span></td>
                 <td><strong>MIT</strong><br><span class="font-mono" style="font-size:11px;">★1,534 · 2025-07</span></td>
-                <td>讲解步骤分解与 Manim 脚本生成思路</td>
-                <td>产物为离线讲解视频，学生无法调参、无法单步回放与先预测后验证。</td>
+                <td>讲解步骤拆解思路（MIT 协议）</td>
+                <td>输出为 Manim 离线视频，无法调参、无法单步操控与先预测后验证。</td>
               </tr>
               <tr data-comp="aicoding">
-                <td><strong><a href="https://claude.ai/" target="_blank" rel="noopener">Claude Artifacts</a></strong><br><span style="font-size:11.5px;color:var(--text-subtle);">Anthropic (2026 更新)</span></td>
-                <td><span class="tag tag-warn">AI 编程工具</span><br><span class="tag tag-mute" style="margin-top:3px;">文档描述</span></td>
-                <td>闭源商业<br><span style="font-size:11.5px;">需订阅/账号</span></td>
-                <td>分屏即时预览、7 类模板切换体验</td>
-                <td>直出前端代码无领域不变量校验；iframe 沙箱限制外网与部分 API；依赖云端，改一个小规则常触发全量重生成。</td>
-              </tr>
-              <tr data-comp="aicoding">
-                <td><strong><a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener">ChatGPT Canvas / Projects</a></strong><br><span style="font-size:11.5px;color:var(--text-subtle);">OpenAI 官方帮助页</span></td>
-                <td><span class="tag tag-warn">AI 编程工具</span><br><span class="tag tag-mute" style="margin-top:3px;">文档描述</span></td>
+                <td><strong><a href="https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt" target="_blank" rel="noopener">ChatGPT Study Mode &amp; Canvas</a></strong><br><span style="font-size:11.5px;color:var(--text-subtle);">OpenAI (2025-07 上线，更新至 2026-12)</span></td>
+                <td><span class="tag tag-warn">通用 AI 导师</span><br><span class="tag tag-mute" style="margin-top:3px;">文档描述</span></td>
                 <td>闭源商业<br><span style="font-size:11.5px;">需账号</span></td>
-                <td>局部划选改写、文档与代码并排协同</td>
-                <td>通用编程工作台，不自带 OS 题型不变量检验器、双口径切换与 POE 锁步教学流。</td>
+                <td>苏格拉底分步追问的防直接给答案思路</td>
+                <td>仍以线性文字问答与自由代码为主，缺乏确定性可视化推演引擎与领域不变量核验。</td>
+              </tr>
+              <tr data-comp="aicoding">
+                <td><strong><a href="https://claude.ai/" target="_blank" rel="noopener">Claude Artifacts</a></strong><br><span style="font-size:11.5px;color:var(--text-subtle);">Anthropic (2026 持续更新)</span></td>
+                <td><span class="tag tag-warn">AI 编程预览</span><br><span class="tag tag-mute" style="margin-top:3px;">文档描述</span></td>
+                <td>闭源商业<br><span style="font-size:11.5px;">需账号/订阅</span></td>
+                <td>分屏实时预览的即时反馈感</td>
+                <td>直接生成前端代码容易产生静默逻辑错误；改一个小条件常触发全量重生成；依赖云端账号。</td>
               </tr>
               <tr data-comp="fixed">
-                <td><strong><a href="https://visualgo.net/en/" target="_blank" rel="noopener">VisuAlgo</a></strong><br><span style="font-size:11.5px;color:var(--text-subtle);">NUS 教学站点</span></td>
-                <td><span class="tag tag-info">固定可视化</span><br><span class="tag tag-mute" style="margin-top:3px;">可达性核查</span></td>
-                <td>闭源在线站点<br><span style="font-size:11.5px;">非 MIT 开源</span></td>
-                <td>单步高亮伪代码、测验节奏设计参考</td>
-                <td>聚焦经典数据结构与算法，不支持学生导入课件图片，也不覆盖 OS 改进型 CLOCK 等特定变体。</td>
+                <td><strong><a href="https://brilliant.org/" target="_blank" rel="noopener">Brilliant.org</a> &amp; <a href="https://mathigon.org/" target="_blank" rel="noopener">Mathigon</a></strong></td>
+                <td><span class="tag tag-info">精雕交互课程</span><br><span class="tag tag-mute" style="margin-top:3px;">站点与定价核查</span></td>
+                <td>Brilliant $240/年<br><span style="font-size:11.5px;">Mathigon 教育免费</span></td>
+                <td>极佳的小步预测题感与视觉直觉设计标杆</td>
+                <td>只能学平台预制课程，<strong>无法导入大学课堂任意一份 PPT 或作业题</strong>。</td>
               </tr>
               <tr data-comp="fixed">
-                <td><strong><a href="https://github.com/algorithm-visualizer/algorithm-visualizer" target="_blank" rel="noopener">algorithm-visualizer</a></strong></td>
-                <td><span class="tag tag-info">固定可视化</span><br><span class="tag tag-ok" style="margin-top:3px;">gh api 核查</span></td>
-                <td><strong>MIT</strong> (主仓)<br><span style="font-size:11px;color:var(--bad);">tracers.py 无协议</span></td>
-                <td>追踪事件流解耦渲染的设计思想（主仓 ★49,930）</td>
-                <td>主仓 2024-06 后无更新；需手写追踪代码而非课件规格导入。</td>
+                <td><strong><a href="https://visualgo.net/en/" target="_blank" rel="noopener">VisuAlgo</a></strong></td>
+                <td><span class="tag tag-info">固定算法可视</span><br><span class="tag tag-mute" style="margin-top:3px;">可达性核查</span></td>
+                <td>闭源教学站点</td>
+                <td>分步伪代码高亮与测验节奏设计参考</td>
+                <td>限于经典 DSA 固定题型，不支持课件导入与教材变体口径切换。</td>
               </tr>
               <tr data-comp="fixed">
                 <td><strong><a href="https://github.com/OpenDSA/OpenDSA" target="_blank" rel="noopener">OpenDSA</a> &amp; <a href="https://github.com/vkaravir/JSAV" target="_blank" rel="noopener">JSAV</a></strong></td>
-                <td><span class="tag tag-info">固定可视化</span><br><span class="tag tag-ok" style="margin-top:3px;">协议原文核查</span></td>
+                <td><span class="tag tag-info">开源交互教材</span><br><span class="tag tag-ok" style="margin-top:3px;">协议原文核查</span></td>
                 <td><strong>MIT</strong><br><span class="font-mono" style="font-size:11px;">活跃至 2026-12</span></td>
-                <td>直接读到 <code>MIT-license.txt</code>；JSAV 单步回放控件成熟活跃</td>
-                <td>面向固定电子教材章节编排，无 AI 规格提取与口径歧义确认机制。</td>
+                <td>直接核查 <code>MIT-license.txt</code>；JSAV 单步回放架构成熟活跃</td>
+                <td>面向固定电子书章节，无 AI 课件解析与任意条件变体确认。</td>
               </tr>
               <tr data-comp="fixed">
-                <td><strong><a href="https://github.com/scenerystack/scenerystack" target="_blank" rel="noopener">PhET / SceneryStack</a></strong><br><span style="font-size:11.5px;color:var(--text-subtle);">原 phetsims/scenery-phet 已迁入</span></td>
+                <td><strong><a href="https://github.com/algorithm-visualizer/algorithm-visualizer" target="_blank" rel="noopener">algorithm-visualizer</a></strong></td>
+                <td><span class="tag tag-info">开源算法可视</span><br><span class="tag tag-ok" style="margin-top:3px;">gh api 核查</span></td>
+                <td><strong>MIT</strong> (主仓)<br><span style="font-size:11px;color:var(--bad);">tracers.py 无协议</span></td>
+                <td>状态追踪事件流与视图解耦的思想（主仓 ★49,930）</td>
+                <td>主仓自 2024-06 停更，需手写代码而非导入学习材料。</td>
+              </tr>
+              <tr data-comp="fixed">
+                <td><strong><a href="https://github.com/scenerystack/scenerystack" target="_blank" rel="noopener">PhET / SceneryStack</a></strong></td>
                 <td><span class="tag tag-info">虚拟实验室</span><br><span class="tag tag-ok" style="margin-top:3px;">官网许可核查</span></td>
-                <td>公共库 MIT / 仿真源码 GPLv3 / HTML CC BY 4.0</td>
-                <td>滑块控件、高可读性与无障碍交互规范（PhET-iO 商用另授）</td>
-                <td>精雕一个实验需数人月，聚焦物理/化学，无法按某道课件题即时生成变体。</td>
+                <td>公共库 MIT / 仿真 GPLv3 / HTML CC BY 4.0</td>
+                <td>高可读性滑块与无障碍交互规范（PhET-iO 商用另授）</td>
+                <td>手工精雕成本高昂，聚焦物理化学，无法对任意高校课件即时响应。</td>
               </tr>
               <tr data-comp="fixed">
-                <td><strong><a href="https://github.com/poloclub/transformer-explainer" target="_blank" rel="noopener">Transformer Explainer</a></strong><br><span style="font-size:11.5px;color:var(--text-subtle);">CHI '26</span></td>
-                <td><span class="tag tag-info">专题可视化</span><br><span class="tag tag-ok" style="margin-top:3px;">gh api 核查</span></td>
-                <td><strong>MIT</strong><br><span class="font-mono" style="font-size:11px;">★9,343 · 2026-06</span></td>
-                <td>纯浏览器交互式视觉层次与参数联动标杆</td>
-                <td>单专题精雕，非通用生成平台。</td>
+                <td><strong><a href="https://github.com/poloclub/transformer-explainer" target="_blank" rel="noopener">Transformer Explainer</a></strong></td>
+                <td><span class="tag tag-info">单专题解释器</span><br><span class="tag tag-ok" style="margin-top:3px;">gh api 核查</span></td>
+                <td><strong>MIT</strong> (CHI '26)<br><span class="font-mono" style="font-size:11px;">★9,343 · 2026-06</span></td>
+                <td>纯浏览器端高密度联动可视化设计标杆</td>
+                <td>单专题精雕，非通用生成式工作台。</td>
               </tr>
               <tr data-comp="infra">
                 <td><strong><a href="https://arxiv.org/abs/2606.31012" target="_blank" rel="noopener">EE-Eval</a></strong><br><span style="font-size:11.5px;color:var(--text-subtle);">NYU Shanghai (2026-06)</span></td>
-                <td><span class="tag tag-ok">评测/验证</span><br><span class="tag tag-mute" style="margin-top:3px;">摘要检索</span></td>
-                <td>学术论文<br><span style="font-size:11.5px;">arXiv:2606.31012</span></td>
-                <td>从生成 HTML 提取有限状态机（FSM）对比理想教学 FSM 的校验思路</td>
-                <td>偏事后评测基准；可直接启发我们的<strong>状态转移不变量校验层</strong>。</td>
+                <td><span class="tag tag-ok">自动评测框架</span><br><span class="tag tag-mute" style="margin-top:3px;">摘要检索</span></td>
+                <td>学术论文</td>
+                <td>从生成网页抽取有限状态机 (FSM) 比对理想教学状态机的自动验证范式</td>
+                <td>偏事后基准评测；直接启发 SimuCanvas 的<strong>领域不变量校验层</strong>。</td>
               </tr>
               <tr data-comp="infra">
                 <td><strong><a href="https://github.com/penrose/penrose" target="_blank" rel="noopener">Penrose</a> / <a href="https://github.com/ManimCommunity/manim" target="_blank" rel="noopener">Manim</a> / <a href="https://github.com/mermaid-js/mermaid" target="_blank" rel="noopener">Mermaid</a></strong></td>
-                <td><span class="tag tag-ok">渲染基建</span><br><span class="tag tag-ok" style="margin-top:3px;">gh api 核查</span></td>
+                <td><span class="tag tag-ok">声明式图解基建</span><br><span class="tag tag-ok" style="margin-top:3px;">gh api 核查</span></td>
                 <td>均为 <strong>MIT</strong><br><span class="font-mono" style="font-size:11px;">活跃至 2026-11/12</span></td>
-                <td>Penrose 声明式约束思路；Mermaid 辅助静态状态图；Manim 做答辩原理短片</td>
-                <td>均不自带离散 OS 仿真内核与学生 POE 纠偏交互闭环。</td>
+                <td>Penrose 声明式约束图解与 SimuCanvas IR 理念同源；Mermaid/Manim 辅助演示</td>
+                <td>不自带交互式领域推演内核与 POE 认知闭环。</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p style="font-size:12.5px;color:var(--text-subtle);margin-top:8px;">
-          补充备注：<code>OnlinePythonTutor</code> 原主仓 <code>pgbovine/OnlinePythonTutor</code> 在本次 <code>gh api</code> 核查中返回 HTTP 404（仅存在多个历史 MIT 协议 Fork 与官网 <a href="https://pythontutor.com/" target="_blank" rel="noopener">pythontutor.com</a>），因此不建议直接依赖其后端服务，仅借鉴其步进状态帧视觉概念。
-        </p>
       </section>
 
-      <!-- Section 3: 3-Route Architecture & Reproducible Experiment -->
-      <section id="architecture">
-        <h2><span class="sec-no">03</span>三条技术路线深度对比与可复现实验</h2>
+      <!-- ===============================================================
+           CHAPTER 3: DOMAIN-AGNOSTIC PRODUCT ARCHITECTURE & USER JOURNEY
+           =============================================================== -->
+      <section id="product-model">
+        <h2><span class="sec-no">03</span>通用产品抽象架构与端到端用户旅程</h2>
         <p>
-          决定 SimuCanvas 成败的核心工程问题是：<strong>大模型输出到哪一层？</strong> 本节从全链路（解析、结构化表示、执行、渲染、验证、恢复、隐私、延迟与成本）对比三条路线，并给出可在本地一键复现的 Node.js 实验结果（零第三方依赖：<code>node research/simucanvas-gemini/run_all.mjs</code>）。
+          脱离任何具体学科，SimuCanvas 的核心产品抽象非常简洁：<strong>把“AI 帮我生成一个黑盒网页”重构为“AI 帮我把静态课件翻译成一张透明、可改、可核验的『推演实验卡（Explorable Spec Card）』”。</strong>
+          只要某一学科的原理能够被抽象为<strong>「状态 + 参数/条件 + 规则/方程 + 守恒不变量」</strong>，就可以作为一个独立内核插件接入同一套 SimuCanvas 工作台。
+        </p>
+
+        <!-- Generic 4-Layer Architecture SVG -->
+        <div class="diagram-box">
+          <svg viewBox="0 0 860 245" role="img" aria-label="SimuCanvas 通用四层产品抽象架构图">
+            <defs>
+              <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+              </marker>
+            </defs>
+            <!-- Layer 1 -->
+            <rect x="16" y="34" width="178" height="148" rx="8" fill="var(--surface-alt)" stroke="var(--border-strong)" stroke-width="1.3" />
+            <text x="105" y="58" text-anchor="middle" font-size="11" font-family="monospace" fill="var(--accent)" font-weight="700">LAYER 1 · 情境输入</text>
+            <text x="105" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">课件 / 题面原地捕获</text>
+            <text x="105" y="106" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">PDF 框选 · 截图粘贴</text>
+            <text x="105" y="125" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">伪代码 / 公式文本</text>
+            <text x="105" y="144" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">纯本地脱敏 · 零云盘</text>
+            <text x="105" y="168" text-anchor="middle" font-size="10.5" fill="var(--text-subtle)">（超界输入诚实拒答）</text>
+
+            <line x1="196" y1="108" x2="226" y2="108" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr2)" />
+
+            <!-- Layer 2 -->
+            <rect x="232" y="34" width="186" height="148" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" />
+            <text x="325" y="58" text-anchor="middle" font-size="11" font-family="monospace" fill="var(--accent)" font-weight="700">LAYER 2 · 人机对齐</text>
+            <text x="325" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">透明条件单（IR）</text>
+            <text x="325" y="106" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">AI 仅输出受约束规格</text>
+            <text x="325" y="125" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">标黄存疑 OCR 字段</text>
+            <text x="325" y="144" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">多教材口径显式确认</text>
+            <text x="325" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent)">用户拥有 100% 局部修改权</text>
+
+            <line x1="420" y1="108" x2="450" y2="108" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr2)" />
+
+            <!-- Layer 3 -->
+            <rect x="456" y="34" width="190" height="148" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.6" />
+            <text x="551" y="58" text-anchor="middle" font-size="11" font-family="monospace" fill="var(--ok)" font-weight="700">LAYER 3 · 可信内核</text>
+            <text x="551" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">可插拔确定性引擎</text>
+            <text x="551" y="106" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">零 eval 纯函数步进</text>
+            <text x="551" y="125" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">领域数学不变量审计</text>
+            <text x="551" y="144" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">100% 浏览器离线运行</text>
+            <text x="551" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">Plugin #1 · #2 · #N 扩展</text>
+
+            <line x1="648" y1="108" x2="678" y2="108" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr2)" />
+
+            <!-- Layer 4 -->
+            <rect x="684" y="34" width="160" height="148" rx="8" fill="var(--surface-alt)" stroke="var(--border-strong)" stroke-width="1.3" />
+            <text x="764" y="58" text-anchor="middle" font-size="11" font-family="monospace" fill="var(--accent)" font-weight="700">LAYER 4 · 认知闭环</text>
+            <text x="764" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">POE 推演与复盘</text>
+            <text x="764" y="106" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">先预测 · 再执行验证</text>
+            <text x="764" y="125" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">A/B 条件与反例对照</text>
+            <text x="764" y="144" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">导出单文件复盘卡</text>
+            <text x="764" y="168" text-anchor="middle" font-size="10.5" fill="var(--text-subtle)">打破流畅性错觉</text>
+
+            <!-- Feedback loop bar -->
+            <path d="M 764 184 L 764 214 L 325 214 L 325 186" fill="none" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr2)" />
+            <text x="545" y="232" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">瞬时“改条件 → 重验证”闭环（浏览器本地 &lt; 1 ms，不反复调云端重生成）</text>
+          </svg>
+          <div class="diagram-caption">图 2：SimuCanvas 通用四层产品抽象——把大模型的概率能力限制在“非结构化理解”，把教学可信度锚定在“透明条件单 + 确定性插件内核”。</div>
+        </div>
+
+        <h3>典型端到端用户旅程（点击各阶段查看交互细节）</h3>
+        <div class="journey-steps no-print" id="journeyTabs">
+          <div class="j-step active" data-j="0">
+            <div class="j-num">STEP 01</div>
+            <div class="j-title">情境原地锚定</div>
+            <div class="j-sub">不离开当前课件/作业</div>
+          </div>
+          <div class="j-step" data-j="1">
+            <div class="j-num">STEP 02</div>
+            <div class="j-title">条件单与口径对齐</div>
+            <div class="j-sub">把隐含假设摊到桌面</div>
+          </div>
+          <div class="j-step" data-j="2">
+            <div class="j-num">STEP 03</div>
+            <div class="j-title">POE 主动推演</div>
+            <div class="j-sub">先预测，再观察与归因</div>
+          </div>
+          <div class="j-step" data-j="3">
+            <div class="j-num">STEP 04</div>
+            <div class="j-title">反例对照与带走</div>
+            <div class="j-sub">沉淀条件反转的直觉</div>
+          </div>
+        </div>
+        <div class="j-detail" id="journeyDetail"></div>
+
+        <h3>四个通用核心界面（不绑定具体学科）</h3>
+        <div class="cols-2">
+          <div class="wire">
+            <div class="wire-top"><span>VIEW 1 · 捕获台</span><span>Situated Capture</span></div>
+            <div class="wire-box">左：拖入 PDF 页 / 剪贴板截图框选 / 粘贴文字题面或伪代码</div>
+            <div class="wire-box">右：已安装领域内核目录 + 示例实验卡 + <strong>超界题目诚实边界提示卡</strong></div>
+          </div>
+          <div class="wire">
+            <div class="wire-top"><span>VIEW 2 · 透明条件单</span><span>Editable Assumption Sheet</span></div>
+            <div class="wire-box">将 AI 提取的参数、初始状态与约束条件呈现为可点改芯片（存疑识别项黄框高亮）</div>
+            <div class="wire-box"><strong>歧义口径确认条：</strong>若该模型存在多种教材/课程定义，强制显式点选后才解锁推演</div>
+          </div>
+          <div class="wire">
+            <div class="wire-top"><span>VIEW 3 · 推演与 POE 画布</span><span>Verifiable Canvas</span></div>
+            <div class="wire-box">主舞台：按领域插件渲染的动态状态视图 + 步进时间轴 + 参数滑块</div>
+            <div class="wire-box">底栏：<strong>POE 预测操作条</strong> + 逐步因果解释 + <strong>数学不变量绿色核验徽章</strong></div>
+          </div>
+          <div class="wire">
+            <div class="wire-top"><span>VIEW 4 · 对照与复盘卡</span><span>Counterexample Diff</span></div>
+            <div class="wire-box">并排对比“条件 A vs 条件 B”或“口径 A vs 口径 B”，自动高亮<strong>首次分歧点</strong></div>
+            <div class="wire-box">导出单文件离线 HTML/JSON 复盘卡（无账号锁定、不上传整本个人笔记）</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           CHAPTER 4: FROM VISION TO WEDGE (SCENARIO SELECTION)
+           =============================================================== -->
+      <section id="wedge">
+        <h2><span class="sec-no">04</span>从通用产品到落地楔子：首发学科域的战略选择</h2>
+        <p>
+          想清楚“SimuCanvas 是什么产品”之后，才能理性决定<strong>用哪一类大学课程作为第一个验证产品命题的落地楔子（Beachhead Wedge）</strong>。
+          关键原则是：<strong>首发域不是产品的天花板，而是能以最高信噪比证明“透明条件单 + 可信内核 + POE”相对通用 AI 有代差的第一块试验田。</strong>
         </p>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th style="width:130px;">评估维度</th>
-                <th>路线一：直接生成网页 JS/HTML 代码</th>
-                <th>路线二：固定参数化模板（如仅 FIFO/LRU/OPT）</th>
-                <th class="highlight-row" style="background:var(--accent-soft);">路线三：受约束 IR/DSL + 确定性内核（推荐）</th>
+                <th style="width:185px;">候选学科域</th>
+                <th>代表性动态心智模型</th>
+                <th>与核心产品命题契合度</th>
+                <th>竞品拥挤度</th>
+                <th>双周期可交付性（15天初赛+10周复赛）</th>
+                <th>战略角色</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td><strong>多模态解析</strong></td>
-                <td>VLM 一步端到端“看图写代码”，错在哪难以定位</td>
-                <td>仅提取简单字段填充固定表单</td>
-                <td><strong>VLM 只抽 JSON 规格</strong>（序列/读写位/页框/策略/口径），支持低置信字段高亮人工改</td>
+              <tr class="highlight-row">
+                <td><strong>域 A · 计算机系统离散机制</strong><br><span style="font-size:11.5px;color:var(--text-subtle);">OS 内存与调度 / 计网协议状态机</span></td>
+                <td>页面置换（Belady / 改进型 CLOCK）、进程调度、TCP 拥塞控制 FSM</td>
+                <td><strong style="color:var(--ok);">极高 (5/5)</strong><br>规则变体分歧极尖锐，通用 AI 极易静默算错，可 100% 形式化核验</td>
+                <td><strong style="color:var(--ok);">低 (1/5)</strong><br>完美绕开 VisuAlgo、PhET 与 Augmented Algorithm 的正面主战场</td>
+                <td><strong style="color:var(--ok);">极高 (5/5)</strong><br>初赛交付 Plugin #1，复赛扩至 Plugin #2 证通用性</td>
+                <td><span class="tag tag-ok">首发楔子</span><br><span style="font-size:11px;">Plugin #1 → #2</span></td>
               </tr>
               <tr>
-                <td><strong>仿真执行与渲染</strong></td>
-                <td>iframe / <code>vm</code> 沙箱执行任意 JS，存在死循环与 API 越权面</td>
-                <td>预编译纯函数，极快极稳</td>
-                <td><strong>零 eval 确定性纯函数内核</strong> + 声明式渲染器；所有状态帧可回放、可导出</td>
+                <td><strong>域 B · 数据结构与算法</strong><br><span style="font-size:11.5px;color:var(--text-subtle);">树旋转 / 图搜索 / 堆</span></td>
+                <td>AVL/红黑树插入删除、Dijkstra、最小生成树</td>
+                <td>高 (4/5)<br>存在真实教材口径分歧（SO #78966828）</td>
+                <td><strong style="color:var(--bad);">极高 (5/5)</strong><br>正面撞车 VisuAlgo、OpenDSA 与 ACM IUI '27 新作 Augmented Algorithm</td>
+                <td>中 (3/5)<br>树图布局与变体规则工作量大</td>
+                <td><span class="tag tag-mute">中长期扩展</span><br><span style="font-size:11px;">Plugin #3</span></td>
               </tr>
               <tr>
-                <td><strong>结果验证</strong></td>
-                <td>普通语法/运行检查<strong>无法发现静默语义错误</strong></td>
-                <td>上线前人工单测即可覆盖</td>
-                <td>Schema 强校验 + <strong>7 项数学不变量逐步检查</strong> + OPT 下界核对 + 教材变体显式确认</td>
+                <td><strong>域 C · 大学数学与概率直觉</strong><br><span style="font-size:11.5px;color:var(--text-subtle);">线性代数 / 概率统计 / 最优化</span></td>
+                <td>矩阵特征变换、贝叶斯更新、梯度下降、中心极限定理</td>
+                <td>中高 (3.5/5)<br>跨专业受众最广，但“教材口径核验”刚性弱于离散系统</td>
+                <td>高 (4/5)<br>与 Desmos、GeoGebra、3Blue1Brown、Seeing Theory 高度重叠</td>
+                <td>中 (3.5/5)<br>需连续图形渲染内核</td>
+                <td><span class="tag tag-info">连续域扩展</span><br><span style="font-size:11px;">验证跨专业普适</span></td>
               </tr>
               <tr>
-                <td><strong>错误恢复</strong></td>
-                <td>出错需整段重生成（慢、贵、可能修东坏西）</td>
-                <td>遇到新变体无能为力，若强行降级会误导学生</td>
-                <td>精确报错到 <code>$.refs[0].page</code> 等字段级路径，支持<strong>局部手改 + 瞬时重算</strong></td>
-              </tr>
-              <tr>
-                <td><strong>变体覆盖度</strong></td>
-                <td>理论上无限，但长尾正确性不可靠</td>
-                <td>窄（本次 <code>TC-03</code> 改进型 CLOCK 直接缺失）</td>
-                <td>在 V1 目标域内可组合 <code>策略 × 变体口径 × 指针规则 × 容量</code>；域外<strong>诚实拒答</strong></td>
-              </tr>
-              <tr>
-                <td><strong>隐私与离线</strong></td>
-                <td>每次生成均需上云，难以离线修改逻辑</td>
-                <td>可完全本地运行</td>
-                <td>仅解析阶段可按需调云端 VLM（脱敏截图/纯文本）；<strong>推演/POE/改参 100% 浏览器离线运行</strong></td>
-              </tr>
-              <tr>
-                <td><strong>本地耗时（实测）</strong></td>
-                <td>沙箱创建+执行中位 <strong>0.4069 ms</strong>（p95: 0.8332 ms）</td>
-                <td>瞬时查表（&lt; 0.05 ms）</td>
-                <td>校验+仿真+7项不变量中位 <strong>0.0547 ms</strong>（p95: 0.1713 ms）</td>
-              </tr>
-              <tr>
-                <td><strong>云端 API 延迟与成本（估算*）</strong></td>
-                <td>输出 800–2,500 tokens（含 HTML/CSS/JS），首屏生成慢，重生成成本高</td>
-                <td>0–200 tokens（若用 AI 填参）</td>
-                <td>输出 <strong>120–350 tokens</strong> 结构化 JSON，若按典型轻量多模态模型公开计价（约 $0.1–0.5 / 百万输入 tokens、$0.4–2.0 / 百万输出 tokens），单次解析估算 <strong>&lt; ¥0.02</strong>，且调参重算 0 成本</td>
+                <td><strong>域 D · 工科物理 / 电路 / 信号</strong><br><span style="font-size:11.5px;color:var(--text-subtle);">光学 / RLC / 傅里叶滤波</span></td>
+                <td>透镜成像、电路稳态/暂态、频域滤波响应</td>
+                <td>中 (3/5)<br>动态直觉强，但视觉图元抽取极依赖重 CV 模型</td>
+                <td>极高 (5/5)<br>正面撞车 PhET 与 UIST '24 最佳论文 Augmented Physics</td>
+                <td>低 (1.5/5)<br>两周内极易沦为粗糙玩具</td>
+                <td><span class="tag tag-bad">V1 暂不碰</span></td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p style="font-size:12.5px;color:var(--text-subtle);margin-top:6px;">
-          *诚实说明：本地环境无外部大模型 API 密钥，上表「云端 API 延迟与成本」为基于 JSON vs HTML Token 体量与公开费率区间的<strong>理论估算</strong>，并非实际调用账单；接入真实 API 后需用 30–50 张实拍课件重新统计 TTFT、p95 端到端耗时与 OCR 人工修正率。
+
+        <div class="callout">
+          <strong class="c-title">策略权衡的坦诚说明</strong>
+          选「域 A（以 OS 页面置换为 Plugin #1、复赛扩至 TCP 拥塞控制为 Plugin #2）」作为切入楔子，代价是<strong>初赛阶段受众集中在计算机/软件/408 备考群体，不如数学或物理听起来“大众”</strong>。但从产品验证和竞赛打法看，这是最清醒的取舍：先在<strong>“口径分歧最尖锐、静默错算最致命、竞品最薄弱”</strong>的锋面上把产品方法论打穿，再用复赛第二个插件证明架构并非写死在一门课上，比初赛就铺四个浅尝辄止的学科可靠得多。
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           CHAPTER 5: TECHNICAL ROUTES & CONCEPT WORKBENCH PROBE
+           =============================================================== -->
+      <section id="engineering">
+        <h2><span class="sec-no">05</span>从产品承诺倒推技术路线与工程探针验证</h2>
+        <p>
+          确立了产品定义后，技术选型的评判标准就不再是“哪种更炫”，而是<strong>哪种架构能同时守住 SimuCanvas 的三条产品承诺：① 贴合自有课件；② 不悄悄算错；③ 可局部低摩擦改条件。</strong>
         </p>
 
-        <h3>本地实跑微基准与实验结果（Node.js v22.23.5 · 2026-12-31T15:24Z）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:130px;">产品/工程维度</th>
+                <th>路线一：直接生成网页代码（VLM → HTML/JS）</th>
+                <th>路线二：固定参数化模板（硬编码交互器）</th>
+                <th style="background:var(--accent-soft);">路线三：受约束 IR/DSL + 可插拔内核（推荐）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>承诺① 贴合自有课件</strong></td>
+                <td>表面支持任意描述，但常暗中偷换教材前提</td>
+                <td><span class="tag tag-bad">违背</span> 遇非预设变体立刻缺口或强行降级</td>
+                <td><span class="tag tag-ok">满足</span> 在插件域内自由组合条件与口径；域外诚实拒答</td>
+              </tr>
+              <tr>
+                <td><strong>承诺② 不悄悄算错</strong></td>
+                <td><span class="tag tag-bad">严重违背</span> 语法/运行全绿却静默算错，学生无法审计</td>
+                <td><span class="tag tag-ok">满足</span> 预编译函数无幻觉</td>
+                <td><span class="tag tag-ok">满足</span> 零 <code>eval</code> 纯函数 + <strong>领域数学不变量逐步核验</strong></td>
+              </tr>
+              <tr>
+                <td><strong>承诺③ 局部改条件</strong></td>
+                <td><span class="tag tag-bad">违背</span> 改一个小规则需整段重生成，慢且易改坏</td>
+                <td>仅能改固定表单项</td>
+                <td><span class="tag tag-ok">满足</span> 字段级定位错误 + 本地瞬时重算（&lt; 1 ms）</td>
+              </tr>
+              <tr>
+                <td><strong>隐私与离线可用</strong></td>
+                <td>强依赖云端，每次生成需上云</td>
+                <td>可完全本地离线</td>
+                <td>仅首次图/文抽取可选调 VLM；<strong>调参/POE/对照 100% 浏览器离线</strong></td>
+              </tr>
+              <tr>
+                <td><strong>本地耗时（探针实测）</strong></td>
+                <td>VM 沙箱中位 <strong>0.4069 ms</strong>（p95: 0.8332 ms）</td>
+                <td>瞬时执行（&lt; 0.05 ms）</td>
+                <td>校验+推演+7项不变量中位 <strong>0.0547 ms</strong>（p95: 0.1713 ms）</td>
+              </tr>
+              <tr>
+                <td><strong>云端成本（理论估算*）</strong></td>
+                <td>输出 800–2,500 tokens，反复重生成成本高</td>
+                <td>0–200 tokens</td>
+                <td>仅输出 <strong>120–350 tokens</strong> 结构化 JSON，估算单次 <strong>&lt; ¥0.02</strong>，本地调参 0 成本</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12.2px;color:var(--text-subtle);margin-top:6px;">
+          *诚实披露：本环境无外部大模型 API 密钥，云端 Token 成本与网络耗时为基于 JSON vs HTML 体量与公开费率区间的理论估算；下方本地实验均为确定性内核与隔离沙箱的真实可复现输出（复现命令：<code>node research/simucanvas-gemini/run_all.mjs</code>）。
+        </p>
+
+        <h3>首发域探针（Plugin #1）可复现失败案例对照</h3>
+        <p style="font-size:13.5px;color:var(--text-muted);">
+          以下用首发域（OS 页面置换）作为工程探针，测试三条路线面对教材真实题面与构造故障夹具时的表现。完整数据与代码保留在 <code>research/simucanvas-gemini/FAILURE_CASES.md</code> 与 <code>experiment_results.json</code>。
+        </p>
+
         <div class="cols-2">
           <div class="panel">
-            <h4>本地执行耗时（1,000 次循环，不含云端 API）</h4>
+            <h4>本地执行开销对比（1,000 次循环，不含云端 API）</h4>
             <div class="bar-row">
-              <span>Route 3 DSL 全流程中位数</span>
+              <span>Route 3 受约束 DSL 中位数</span>
               <div class="bar-track"><div class="bar-fill" style="width:11%;background:var(--ok);"></div></div>
               <span class="mono">0.0547 ms</span>
             </div>
             <div class="bar-row">
-              <span>Route 3 DSL 全流程 p95</span>
+              <span>Route 3 受约束 DSL p95</span>
               <div class="bar-track"><div class="bar-fill" style="width:21%;background:var(--ok);"></div></div>
               <span class="mono">0.1713 ms</span>
             </div>
@@ -1098,97 +1289,72 @@
               <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--bad);"></div></div>
               <span class="mono">0.8332 ms</span>
             </div>
-            <p style="font-size:12.5px;color:var(--text-muted);margin-top:10px;">
-              说明：Route 3 中包含 JSON Schema 校验 + 改进型 CLOCK 仿真 + 7 项不变量验证（含一次 OPT 下界重算），速度仍比裸建 Node <code>vm</code> 上下文快约 <strong>7.4×</strong>（中位）。
-            </p>
           </div>
           <div class="panel">
-            <h4>教材与社区 Oracle 交叉核验（4 个域内基准用例）</h4>
+            <h4>探针验证的核心产品论据</h4>
             <ul style="font-size:13px;">
-              <li><strong><code>TC-01</code> Belady 异常：</strong>FIFO 在 <code>k=3</code> 时 <strong>9</strong> 次缺页，扩至 <code>k=4</code> 反而升至 <strong>10</strong> 次（<code>anomaly_detected: true</code>）；LRU 10→8；OPT 7→6。与教材完全一致 ✅</li>
-              <li><strong><code>TC-02</code> Silberschatz LRU：</strong>LRU=<strong>12</strong>，FIFO=15，OPT=9（<code>k=3</code>）。完全一致 ✅</li>
-              <li><strong><code>TC-03</code> 改进型 CLOCK <code>(R,M)</code>：</strong>同一访问序列下，严格四轮扫描 = <strong>9 缺页 / 2 写回</strong>；简化两轮统一清 R = <strong>10 缺页 / 3 写回</strong>。<strong>两口径明显分歧！</strong></li>
-              <li><strong><code>TC-04</code> CS StackExchange #104636：</strong><code>k=4</code> 时 FIFO=<strong>5</strong>，LRU=<strong>6</strong>（验证了实验中曾误设 <code>k=3</code> 得到 7=7，被 Oracle 立刻抓出并修正为原帖的 <code>k=4</code>！）。✅</li>
+              <li><strong>静默错误实证：</strong>Route 1 两个构造夹具（<code>R1-FAIL-SILENT-LRU-BUG</code> 与 <code>R1-FAIL-IGNORE-DIRTY-BIT</code>）语法与运行全绿，但前者退化为 FIFO（15 vs 12），后者<strong>连缺页数都巧合算对（9=9）</strong>却把脏页写回全算丢（0 vs 2）。</li>
+              <li><strong>口径分歧实证：</strong>同一题面（<code>TC-03</code>），改进型 CLOCK 四轮扫描与两轮变体算出不同结果（9 缺页 / 2 写回 vs 10 缺页 / 3 写回）——证明“透明条件单确认”不可或缺。</li>
+              <li><strong>Fail-Fast 拦截：</strong>Route 3 对 7/7 幻觉参数、缺口径、OCR 误读与超界域夹具全部在进入内核前精准拦截（0 静默错误）。</li>
             </ul>
           </div>
         </div>
 
-        <h3>完整失败案例对照（全部保留，可点击切换检视）</h3>
         <div class="tabs no-print" id="failTabs">
-          <button type="button" class="btn btn-sm active" data-tab="tab-r1">Route 1 失败案例 (5/6)</button>
+          <button type="button" class="btn btn-sm active" data-tab="tab-r1">Route 1 失败档案 (5/6)</button>
           <button type="button" class="btn btn-sm" data-tab="tab-r2">Route 2 覆盖缺口 (3/6)</button>
           <button type="button" class="btn btn-sm" data-tab="tab-r3">Route 3 精准拦截 (7/7)</button>
         </div>
 
         <div class="tab-panel active" id="tab-r1">
-          <div class="callout callout-bad" style="margin-top:0;">
-            <strong class="c-title">最危险发现：两个静默语义 Bug 连“缺页数”都能巧合蒙混过关！</strong>
-            <code>R1-FAIL-IGNORE-DIRTY-BIT</code> 声称实现改进型 CLOCK，实际完全忽略了修改位 <code>M</code>——但它的缺页数恰好也是 <strong>9</strong>（与标准答案相同），只有独立 Oracle / 不变量检验出<strong>脏页写回次数应该是 2，它却算成了 0</strong>。
-          </div>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr><th>夹具 ID</th><th>故障模式</th><th>语法</th><th>运行</th><th>Oracle</th><th>检出层级与真实报错/差异</th></tr>
-              </thead>
+              <thead><tr><th>夹具 ID</th><th>缺陷模式</th><th>语法</th><th>运行</th><th>Oracle</th><th>检出层与具体实测现象</th></tr></thead>
               <tbody>
-                <tr><td class="mono">R1-FAIL-SYNTAX</td><td>输出截断/少括号</td><td><span class="tag tag-bad">失败</span></td><td><span class="tag tag-bad">失败</span></td><td><span class="tag tag-bad">失败</span></td><td>语法解析层：<code>SyntaxError: Unexpected end of input</code></td></tr>
-                <tr><td class="mono">R1-FAIL-INFINITE-LOOP</td><td>指针回绕未清 R 死循环</td><td><span class="tag tag-ok">通过</span></td><td><span class="tag tag-bad">超时</span></td><td><span class="tag tag-bad">失败</span></td><td>沙箱熔断：<code>TIMEOUT_100MS: Script execution timed out after 100ms</code></td></tr>
-                <tr><td class="mono">R1-FAIL-SANDBOX-PROBE</td><td>尝试访问宿主/外网 API</td><td><span class="tag tag-ok">通过</span></td><td><span class="tag tag-bad">拦截</span></td><td><span class="tag tag-bad">失败</span></td><td>隔离层：<code>ReferenceError: fetch is not defined</code></td></tr>
-                <tr class="highlight-row"><td class="mono">R1-FAIL-SILENT-LRU-BUG</td><td>LRU 命中忘更新时间戳</td><td><span class="tag tag-ok">通过</span></td><td><span class="tag tag-ok">通过</span></td><td><span class="tag tag-bad">算错</span></td><td><strong>静默退化为 FIFO！</strong>TC-02 输出 <code>15</code> 次缺页，标准 LRU 应为 <code>12</code> 次</td></tr>
-                <tr class="highlight-row"><td class="mono">R1-FAIL-IGNORE-DIRTY-BIT</td><td>忽略修改位 M 与写回</td><td><span class="tag tag-ok">通过</span></td><td><span class="tag tag-ok">通过</span></td><td><span class="tag tag-bad">算错</span></td><td><strong>缺页数巧合相等 (9=9)，脏页写回全错！</strong>实测 <code>0</code> vs 标准 <code>2</code></td></tr>
+                <tr><td class="mono">R1-FAIL-SYNTAX</td><td>输出截断/缺括号</td><td><span class="tag tag-bad">失败</span></td><td><span class="tag tag-bad">失败</span></td><td><span class="tag tag-bad">失败</span></td><td>语法层：<code>SyntaxError: Unexpected end of input</code></td></tr>
+                <tr><td class="mono">R1-FAIL-INFINITE-LOOP</td><td>指针回绕死循环</td><td><span class="tag tag-ok">通过</span></td><td><span class="tag tag-bad">超时</span></td><td><span class="tag tag-bad">失败</span></td><td>沙箱熔断：<code>TIMEOUT_100MS</code></td></tr>
+                <tr><td class="mono">R1-FAIL-SANDBOX-PROBE</td><td>探测宿主/外网 API</td><td><span class="tag tag-ok">通过</span></td><td><span class="tag tag-bad">拦截</span></td><td><span class="tag tag-bad">失败</span></td><td>沙箱隔离：<code>ReferenceError: fetch is not defined</code></td></tr>
+                <tr class="highlight-row"><td class="mono">R1-FAIL-SILENT-LRU-BUG</td><td>命中忘更新时间戳</td><td><span class="tag tag-ok">通过</span></td><td><span class="tag tag-ok">通过</span></td><td><span class="tag tag-bad">算错</span></td><td><strong>静默误导：</strong>TC-02 算出 <code>15</code>（退化为 FIFO），标准 LRU 为 <code>12</code></td></tr>
+                <tr class="highlight-row"><td class="mono">R1-FAIL-IGNORE-DIRTY-BIT</td><td>漏算修改位 M</td><td><span class="tag tag-ok">通过</span></td><td><span class="tag tag-ok">通过</span></td><td><span class="tag tag-bad">算错</span></td><td><strong>隐蔽静默误导：</strong>缺页巧合相等 (9=9)，脏页写回实测 <code>0</code> vs 标准 <code>2</code></td></tr>
               </tbody>
             </table>
           </div>
-          <p style="font-size:12px;color:var(--text-subtle);margin-top:6px;">
-            披露：上述 5 个失败夹具与 1 个正确基线（<code>R1-GOOD-FIFO</code>）均系依据常见 LLM 代码缺陷模式（如 <a href="https://arxiv.org/abs/2509.22202" target="_blank" rel="noopener">arXiv:2509.22202</a> 语义错误）构造的可复现回归测试，非在线 API 采样错误率。完整档案见 <code>research/simucanvas-gemini/FAILURE_CASES.md</code>。
-          </p>
         </div>
-
         <div class="tab-panel" id="tab-r2">
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr><th>用例 ID</th><th>状态</th><th>原因与教学风险</th></tr>
-              </thead>
+              <thead><tr><th>用例 ID</th><th>状态</th><th>说明</th></tr></thead>
               <tbody>
-                <tr><td class="mono">R2-TC-03</td><td><span class="tag tag-warn">MISSING_VARIANT_COVERAGE</span></td><td>固定模板枚举仅含 <code>FIFO / LRU / OPT</code>，不支持改进型 CLOCK 的 <code>(R,M)</code> 与扫描口径；若静默降级为 FIFO 将误导备考学生。</td></tr>
-                <tr><td class="mono">R2-OOS-01</td><td><span class="tag tag-mute">UNSUPPORTED_DOMAIN</span></td><td>TCP Reno 拥塞控制状态机超出 OS 页面置换模板。</td></tr>
-                <tr><td class="mono">R2-OOS-02</td><td><span class="tag tag-mute">UNSUPPORTED_DOMAIN</span></td><td>AVL 删除旋转超出模板。</td></tr>
+                <tr><td class="mono">R2-TC-03</td><td><span class="tag tag-warn">MISSING_VARIANT_COVERAGE</span></td><td>固定模板仅支持 FIFO/LRU/OPT，遇到课件中的改进型 CLOCK 变体无法表达，强行降级即出错。</td></tr>
+                <tr><td class="mono">R2-OOS-01 / OOS-02</td><td><span class="tag tag-mute">UNSUPPORTED_DOMAIN</span></td><td>TCP Reno 状态机与 AVL 删除超出单模板硬编码边界。</td></tr>
               </tbody>
             </table>
           </div>
         </div>
-
         <div class="tab-panel" id="tab-r3">
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr><th>夹具 ID</th><th>异常/幻觉类型</th><th>拦截结果</th><th>错误码与字段级修复提示</th></tr>
-              </thead>
+              <thead><tr><th>夹具 ID</th><th>异常/幻觉类型</th><th>拦截结果</th><th>字段路径与错误码</th></tr></thead>
               <tbody>
-                <tr><td class="mono">R3-FAIL-NEG-CAP</td><td>幻觉参数 <code>capacity=-2</code></td><td><span class="tag tag-ok">✅ 拦截</span></td><td><code>$.capacity</code> → <code>INVALID_CAPACITY</code>：要求 1~12 整数（通常为 3 或 4）</td></tr>
-                <tr><td class="mono">R3-FAIL-UNKNOWN-POLICY</td><td>幻觉策略 <code>QUANTUM_LRU</code></td><td><span class="tag tag-ok">✅ 拦截</span></td><td><code>$.policy</code> → <code>UNSUPPORTED_POLICY</code>：提示允许枚举列表</td></tr>
-                <tr><td class="mono">R3-FAIL-MISSING-VARIANT</td><td>未声明改进型 CLOCK 口径</td><td><span class="tag tag-ok">✅ 拦截</span></td><td><code>$.clock_variant</code> → <code>AMBIGUOUS_VARIANT_REQUIRED</code>：强制用户确认教材口径</td></tr>
-                <tr><td class="mono">R3-FAIL-BAD-DIRTY-BIT</td><td>OCR 误读 <code>"O"</code> 与 <code>w=2</code></td><td><span class="tag tag-ok">✅ 拦截</span></td><td><code>$.refs[0].page</code> → <code>INVALID_PAGE_ID</code>：提示核查截图 O 与 0 混淆</td></tr>
-                <tr><td class="mono">R3-FAIL-EMPTY-REFS</td><td>框选漏掉访问序列</td><td><span class="tag tag-ok">✅ 拦截</span></td><td><code>$.refs</code> → <code>EMPTY_REFS</code>：给出合法数组示例</td></tr>
-                <tr><td class="mono">R3-FAIL-OOS-TCP</td><td>超界域 TCP Reno</td><td><span class="tag tag-ok">✅ 诚实拒答</span></td><td><code>$.domain</code> → <code>OUT_OF_SCOPE_DOMAIN</code>：不强行套用错模板</td></tr>
-                <tr><td class="mono">R3-FAIL-OOS-AVL</td><td>超界域 AVL 删除</td><td><span class="tag tag-ok">✅ 诚实拒答</span></td><td><code>$.domain</code> → <code>OUT_OF_SCOPE_DOMAIN</code>：不强行套用错模板</td></tr>
+                <tr><td class="mono">R3-FAIL-NEG-CAP</td><td>幻觉参数 <code>capacity=-2</code></td><td><span class="tag tag-ok">✅ 拦截</span></td><td><code>$.capacity</code> · <code>INVALID_CAPACITY</code></td></tr>
+                <tr><td class="mono">R3-FAIL-UNKNOWN-POLICY</td><td>幻觉策略名 <code>QUANTUM_LRU</code></td><td><span class="tag tag-ok">✅ 拦截</span></td><td><code>$.policy</code> · <code>UNSUPPORTED_POLICY</code></td></tr>
+                <tr><td class="mono">R3-FAIL-MISSING-VARIANT</td><td>未声明改进型 CLOCK 口径</td><td><span class="tag tag-ok">✅ 拦截</span></td><td><code>$.clock_variant</code> · <code>AMBIGUOUS_VARIANT_REQUIRED</code></td></tr>
+                <tr><td class="mono">R3-FAIL-BAD-DIRTY-BIT</td><td>OCR 误读 <code>"O"</code> 与 <code>w=2</code></td><td><span class="tag tag-ok">✅ 拦截</span></td><td><code>$.refs[0].page</code> · <code>INVALID_PAGE_ID</code></td></tr>
+                <tr><td class="mono">R3-FAIL-EMPTY-REFS</td><td>框选漏掉访问序列</td><td><span class="tag tag-ok">✅ 拦截</span></td><td><code>$.refs</code> · <code>EMPTY_REFS</code></td></tr>
+                <tr><td class="mono">R3-FAIL-OOS-TCP / AVL</td><td>超界域（TCP / AVL）</td><td><span class="tag tag-ok">✅ 诚实拒答</span></td><td><code>$.domain</code> · <code>OUT_OF_SCOPE_DOMAIN</code></td></tr>
               </tbody>
             </table>
           </div>
         </div>
-      </section>
 
-      <!-- Section 4: Interactive Mini-Lab -->
-      <section id="minilab">
-        <h2><span class="sec-no">04</span>可交互原型：SimuCanvas Mini-Lab（纯本地运行）</h2>
-        <p>
-          下面内嵌的实验台直接复用本报告 <code>dsl_engine.mjs</code> 的同源校验器、确定性内核与 7 项数学不变量检验逻辑（<strong>零云端调用、零 eval</strong>）。你可以体验：① 开启 <strong>POE 先预测再执行</strong>；② 一键复现 <strong>Belady 异常</strong>（<code>k=3 → 9</code> vs <code>k=4 → 10</code>）；③ 切换 <strong>改进型 CLOCK 双教材口径</strong>；④ 直接在右侧修改 JSON 或点击故障预设，验证字段级报错拦截。
+        <h3>SimuCanvas 产品工作台概念演示（以 Plugin #1 演示通用四层流程）</h3>
+        <p style="font-size:13.5px;color:var(--text-muted);">
+          下方内嵌工作台演示的是<strong> SimuCanvas 的通用产品交互范式</strong>（课件摘录锚定 → 透明条件单与口径提示 → POE 先预测再执行 → 7 项不变量实时核验 → <strong>超界课件诚实拒答</strong>）。当前已加载 1 号领域插件（OS 页面置换），零云端调用、纯浏览器运行。
         </p>
 
         <div class="lab" id="simuLab">
           <div class="lab-head">
-            <div class="lab-title">OS 页面置换推演沙盘 · 受约束 IR/DSL 运行时</div>
+            <div class="lab-title">SimuCanvas 工作台原型 · <code>Plugin #1 (OS_PAGE_REPLACEMENT)</code></div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
               <label style="font-size:12.5px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
                 <input type="checkbox" id="poeToggle" checked />
@@ -1201,331 +1367,256 @@
           </div>
 
           <div class="lab-presets">
-            <span style="font-size:12px;color:var(--text-subtle);align-self:center;margin-right:4px;">预设用例：</span>
-            <button type="button" class="btn btn-sm active" data-preset="tc01_k3">TC-01 FIFO (k=3)</button>
-            <button type="button" class="btn btn-sm" data-preset="tc01_k4">TC-01 FIFO (k=4, Belady!)</button>
-            <button type="button" class="btn btn-sm" data-preset="tc02_lru">TC-02 LRU (k=3)</button>
-            <button type="button" class="btn btn-sm" data-preset="tc03_4p">TC-03 改进CLOCK 四轮</button>
-            <button type="button" class="btn btn-sm" data-preset="tc03_2p">TC-03 改进CLOCK 两轮</button>
-            <button type="button" class="btn btn-sm" data-preset="tc04_fifo">TC-04 FIFO (k=4)</button>
-            <button type="button" class="btn btn-sm" data-preset="bad_ocr" style="border-color:var(--bad);color:var(--bad);">注入故障：OCR/口径错</button>
+            <span style="font-size:12px;color:var(--text-subtle);align-self:center;margin-right:4px;">模拟框选课件片段：</span>
+            <button type="button" class="btn btn-sm active" data-preset="tc01_k4">课件 A：Belady 反例 (k=4)</button>
+            <button type="button" class="btn btn-sm" data-preset="tc03_4p">课件 B：改进CLOCK 双口径</button>
+            <button type="button" class="btn btn-sm" data-preset="tc02_lru">课件 C：Silberschatz LRU</button>
+            <button type="button" class="btn btn-sm" data-preset="bad_ocr" style="border-color:var(--warn);color:var(--warn);">故障演练：OCR 误读/缺口径</button>
+            <button type="button" class="btn btn-sm" data-preset="oos_tcp" style="border-color:var(--bad);color:var(--bad);">超界演练：框选 TCP Reno 图</button>
           </div>
 
           <div class="lab-grid">
             <div class="lab-stage">
+              <div class="slide-excerpt" id="slideExcerpt"></div>
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-                <strong style="font-size:13.5px;" id="labCaseLabel">TC-01 FIFO 页面置换（k=3）</strong>
+                <strong style="font-size:13.5px;" id="labCaseLabel">课件 A：Belady 异常验证</strong>
                 <span class="tag tag-ok" id="labStatusTag">校验通过 · 7/7 不变量 OK</span>
               </div>
 
               <div class="seq-strip" id="seqStrip"></div>
-
               <div id="poeContainer"></div>
-
-              <div style="font-size:12px;color:var(--text-muted);margin-top:8px;">当前物理页框状态（蓝色框与角标 <code>PTR</code> 表示时钟扫描指针）：</div>
+              <div id="framesCaption" style="font-size:12px;color:var(--text-muted);margin-top:8px;">当前状态槽位（蓝色边框与 <code>PTR</code> 表示时钟扫描指针）：</div>
               <div class="frames-row" id="framesRow"></div>
-
-              <div class="callout" id="stepExplain" style="margin:10px 0 0;font-size:13px;">
-                点击「执行下一步」或先完成 POE 预测，观察每一步命中、缺页、换出理由与脏页写回。
-              </div>
-
+              <div class="callout" id="stepExplain" style="margin:10px 0 0;font-size:13px;"></div>
               <div class="stat-line" id="labStats"></div>
               <div id="beladyBanner"></div>
             </div>
 
             <div class="lab-side">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                <strong style="font-size:13px;">受约束 JSON IR（可编辑并实时校验）</strong>
+                <strong style="font-size:13px;">透明条件单 / 受约束 IR（可现场改）</strong>
                 <button type="button" class="btn btn-sm" id="btnApplyIr">应用并重算</button>
               </div>
-              <textarea class="ir-editor" id="irEditor" spellcheck="false" aria-label="SimuCanvas JSON IR 编辑器"></textarea>
+              <textarea class="ir-editor" id="irEditor" spellcheck="false" aria-label="SimuCanvas 透明条件单 JSON 编辑器"></textarea>
               <div id="irDiagnostics" style="margin-top:8px;font-size:12.3px;"></div>
-
-              <strong style="display:block;font-size:12.5px;margin-top:12px;">7 项数学不变量实时核验</strong>
+              <strong style="display:block;font-size:12.5px;margin-top:12px;">确定性内核不变量核验</strong>
               <ul class="inv-list" id="invList"></ul>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Section 5: Scenario Selection -->
-      <section id="scenario">
-        <h2><span class="sec-no">05</span>教学场景横向比较与首发场景决策</h2>
-        <p>我们独立评估了 4 个候选教学场景（满分 5 分），决定<strong>以「A. 操作系统页面置换与虚拟内存」作为唯一首发场景</strong>。</p>
+      <!-- ===============================================================
+           CHAPTER 6: ROADMAP, METRICS, USER TESTING, 3-MIN DEMO
+           =============================================================== -->
+      <section id="roadmap">
+        <h2><span class="sec-no">06</span>产品优先级、真实用户验证方案、排期与答辩演练</h2>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>候选场景</th>
-                <th>规则确定性与可验证度</th>
-                <th>教材/课程口径分歧痛点</th>
-                <th>与强竞品撞车风险</th>
-                <th>15 天初赛可完成度</th>
-                <th>结论</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="highlight-row">
-                <td><strong>A. OS 页面置换与虚拟内存</strong><br><span style="font-size:11.5px;color:var(--text-subtle);">FIFO/Belady, LRU, OPT, CLOCK, 改进型 CLOCK</span></td>
-                <td><strong style="color:var(--ok);">5 / 5</strong><br>状态空间极小，7 项不变量可全量核验</td>
-                <td><strong style="color:var(--ok);">5 / 5</strong><br>实测双口径差 1 缺页 + 1 写回，直接影响 408/期末评分</td>
-                <td><strong style="color:var(--ok);">低（1 / 5）</strong><br>避开了 VisuAlgo 与 Augmented Algorithm 的排序/树图腹地</td>
-                <td><strong style="color:var(--ok);">5 / 5</strong><br>核心内核已在本报告中跑通</td>
-                <td><span class="tag tag-ok">唯一首发</span></td>
-              </tr>
-              <tr>
-                <td><strong>B. 数据结构树与图</strong><br><span style="font-size:11.5px;color:var(--text-subtle);">BST/AVL/RBT 旋转、堆、最短路</span></td>
-                <td>4 / 5</td>
-                <td>4 / 5（SO #78966828 证据明确）</td>
-                <td><strong style="color:var(--bad);">极高（5 / 5）</strong><br>正面硬撞 VisuAlgo、OpenDSA 与 IUI'27 新作 Augmented Algorithm</td>
-                <td>3 / 5</td>
-                <td><span class="tag tag-mute">复赛二期候选</span></td>
-              </tr>
-              <tr>
-                <td><strong>C. 计网 TCP 拥塞控制状态机</strong><br><span style="font-size:11.5px;color:var(--text-subtle);">Tahoe/Reno/慢启动/快恢复</span></td>
-                <td>4 / 5（边界事件较多）</td>
-                <td>4 / 5（SO #48689788 证据明确）</td>
-                <td>低（2 / 5）</td>
-                <td>3.5 / 5</td>
-                <td><span class="tag tag-info">复赛扩域首选</span></td>
-              </tr>
-              <tr>
-                <td><strong>D. 物理光学/电路或 DL Attention</strong></td>
-                <td>2.5 / 5（连续系统精度与数值误差）</td>
-                <td>2 / 5</td>
-                <td>极高（撞车 PhET、Augmented Physics、Transformer Explainer）</td>
-                <td>1.5 / 5</td>
-                <td><span class="tag tag-bad">V1 放弃</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p style="font-size:13.5px;color:var(--text-muted);margin-top:10px;">
-          <strong>坦承首发场景 A 的代价：</strong>相比“数据结构”或“高中物理”，OS 页面置换的受众面更窄（主要是计算机/软件工程本科生与 408 考研群体）。但评审阶段<strong>“一个窄而无死角、能当场证明变体口径差与静默 Bug 拦截的系统”</strong>远胜过“四个都做不深、随时翻车的半成品”；且在复赛阶段扩域到 C（TCP 拥塞控制状态机）能自然验证我们“同一套受约束 DSL 架构可迁移到第二个 CS 核心机制”。
-        </p>
-      </section>
-
-      <!-- Section 6: Product Design, Metrics, Testing, Schedule, 3-Min Demo -->
-      <section id="product">
-        <h2><span class="sec-no">06</span>产品方案、验收指标、测试方案与排期</h2>
-
-        <h3>6.1 产品定位与端到端用户旅程</h3>
-        <p><strong>一句话定位：</strong>面向计算机本科生与 408 备考者的<strong>纯浏览器端 OS 推演校验台</strong>——上传/粘贴课件题面，显式确认教材规则口径，用“先预测再执行”验证每一步换页与脏页写回，彻底告别“手算对不上答案”和“AI 动画悄悄算错”。</p>
-        <ol>
-          <li><strong>导入与框选：</strong>拖入课程 PPT 截图 / 粘贴文字题面，或直接选用内置经典教材题（Belady / 改进型 CLOCK）。</li>
-          <li><strong>规格核对与口径确认（核心差异步）：</strong>系统将提取结果渲染为简洁可编辑卡片，并对<strong>低置信度数字</strong>（如 <code>0</code> vs <code>O</code>）和<strong>存在多教材口径的算法规则</strong>（如改进型 CLOCK 清 <code>R</code> 时机、指针推进方式）弹出显式确认。</li>
-          <li><strong>POE 单步推演实验：</strong>学生在每一步预测「命中 / 缺页」及换出页框，确定性内核即时核验、高亮指针轨迹并解释“为什么不是另一个页”。</li>
-          <li><strong>反例对比与错题复盘：</strong>一键并行对比 <code>k=3 vs k=4</code>（暴露 Belady 异常）或 <code>口径 A vs 口径 B</code>（高亮分歧步骤），导出轻量 JSON / 打印版步骤表。</li>
-        </ol>
-
-        <h3>6.2 四个关键界面结构（低保真线框说明）</h3>
-        <div class="cols-2">
-          <div class="wire">
-            <div class="wire-top"><span>界面 1</span><span>导入与框选台</span></div>
-            <div class="wire-box">左：拖拽上传 PNG/PDF 页截图 + 鼠标框选区域（支持粘贴剪贴板 / 纯文本序列）</div>
-            <div class="wire-box">右：内置经典题卡（Belady / Silberschatz LRU / 改进型 CLOCK / CSSE #104636）+ <strong>超界题目诚实拒答提示条</strong></div>
-          </div>
-          <div class="wire">
-            <div class="wire-top"><span>界面 2</span><span>口径确认与 IR 校对</span></div>
-            <div class="wire-box">访问序列芯片条（可点改页号与 R/W 标记；OCR 存疑位用虚线黄框标注）</div>
-            <div class="wire-box">规则开关：策略枚举 · 物理页框数 · <strong>扫描变体口径选择（必选）</strong> · 指针推进规则 · 实时错误定位</div>
-          </div>
-          <div class="wire">
-            <div class="wire-top"><span>界面 3</span><span>POE 单步推演画布</span></div>
-            <div class="wire-box">主区：物理页框卡片 + 指针角标 + <code>(R,M)</code> 位翻转动画 + 缺页/脏页写回实时计数</div>
-            <div class="wire-box">底栏：<strong>预测按钮（命中/缺页+换出哪框）</strong> · 上一步/下一步 · 错误解释卡 · 7 项不变量绿色徽章</div>
-          </div>
-          <div class="wire">
-            <div class="wire-top"><span>界面 4</span><span>对照实验与复盘导出</span></div>
-            <div class="wire-box">双栏并排：<code>k=3 vs k=4</code>（Belady 红标）或 <code>四轮扫描 vs 两轮简化</code>（仅高亮首次分歧步！）</div>
-            <div class="wire-box">底部：个人预测薄弱步统计 + 一键导出离线 HTML/JSON 复盘卡（无账号绑定、无整库泄露）</div>
-          </div>
-        </div>
-
-        <h3>6.3 功能优先级与明确不做清单</h3>
+        <h3>6.1 功能优先级与明确不做清单（聚焦产品能力而非堆砌学科）</h3>
         <div class="cols-3">
           <div class="panel panel-keep">
-            <h4><span class="tag tag-ok">P0</span> 初赛前必做（01.15）</h4>
+            <h4><span class="tag tag-ok">P0</span> 初赛 MVP（01.15）</h4>
             <ul>
-              <li>受约束 IR/DSL 引擎与 7 项不变量验证（已完成原型）</li>
-              <li>纯文本/题面粘贴 + 1 个真实 VLM 截图解析演示（配 JSON 人工校对）</li>
-              <li>POE 预测锁步、单步回放、双口径差异高亮</li>
-              <li>超界题诚实拒答页 + 完整离线静态构建</li>
+              <li>通用「捕获 → 透明条件单 → POE 画布 → 复盘卡」前端框架</li>
+              <li>接入 1 路可替换 VLM 解析（带低置信标黄与离线演示兜底）</li>
+              <li>1 号确定性插件（OS 页面置换，全量 7 项不变量核验）</li>
+              <li>超界课件诚实拒答界面与纯静态离线部署</li>
             </ul>
           </div>
           <div class="panel panel-shrink">
-            <h4><span class="tag tag-warn">P1</span> 复赛冲刺（03.26）</h4>
+            <h4><span class="tag tag-warn">P1</span> 复赛扩域（03.26）</h4>
             <ul>
-              <li>PDF 多页框选器（pdf.js 客户端渲染，截图不存云盘）</li>
-              <li><strong>第二个确定性域：</strong>TCP Reno/Tahoe 拥塞控制状态机（证明架构可复用）</li>
-              <li>端到端实测基准集（30–50 张实拍课件）与错误率报告</li>
-              <li>对照实验用户测试数据回填计划书</li>
+              <li>浏览器端 <code>pdf.js</code> 多页框选（截图不留存云端）</li>
+              <li><strong>接入 2 号插件（TCP 拥塞控制 FSM）</strong>，实证产品跨领域可扩展性</li>
+              <li>30–50 张实拍课件端到端解析错误率实测报告</li>
+              <li>完成真实学生对照实验数据并写回复赛文档</li>
             </ul>
           </div>
           <div class="panel panel-drop">
-            <h4><span class="tag tag-bad">不做清单</span>（Explicit Non-Goals）</h4>
+            <h4><span class="tag tag-bad">不做清单</span>（Non-Goals）</h4>
             <ul>
-              <li>不做 Android 原生 App 与安卓模拟器打包</li>
-              <li>不做账号体系、云端资料库、社交社区广场</li>
-              <li>不做任意 JS/React 代码自由生成模式</li>
-              <li>不做物理/化学/电路/大模型原理可视化</li>
-              <li>不做“自动帮学生代写作业答案”的抄题按钮</li>
+              <li>不做 Android 原生应用与安卓模拟器</li>
+              <li>不做云端个人资料库、账号体系与社交广场</li>
+              <li>不做自由生成任意前端代码的黑盒模式</li>
+              <li>不做“一键代写作业/直接吐考试最终答案”功能</li>
+              <li>V1 不碰重 CV 连续物理/电路仿真</li>
             </ul>
           </div>
         </div>
 
-        <h3>6.4 验收指标与真实用户测试方案（均为待执行目标，非已取得结果）</h3>
+        <h3>6.2 产品与工程双维度验收指标（待实测目标，非已取得成绩）</h3>
         <div class="cols-2">
           <div class="panel">
-            <h4>可量化工程验收指标</h4>
+            <h4>产品价值与可用性验收指标</h4>
             <ul style="font-size:13px;">
-              <li><strong>内核正确性：</strong>在扩展后的 ≥20 个教材/历年题回归集上，确定性内核 <strong>100%</strong> 匹配人工 Oracle，7 项不变量通过率 <strong>100%</strong>。</li>
-              <li><strong>静默错误率：</strong>引入域内不变量与口径必选后，静默输出错误结果率目标 <strong>0%</strong>。</li>
-              <li><strong>OCR/解析可用性（接 API 后实测）：</strong>30 张实拍课件样本上，字段完全免改率记录真实值；单题校对耗时中位数 ≤ 20 秒。</li>
-              <li><strong>超界拒答率：</strong>10 张非 OS 页面置换题（树/网络/电路）诚实拒答率 ≥ 90%。</li>
-              <li><strong>首屏与离线：</strong>无外网时，内置与已导入题目的推演交互功能 100% 可用。</li>
+              <li><strong>单题导入修正耗时：</strong>接入真实 VLM 后，实拍课件从粘贴/截图到确认条件单完成，中位耗时 <strong>≤ 手动输入/整理耗时</strong>（否则截图即负优化）。</li>
+              <li><strong>POE 真实参与度：</strong>试用中 POE 模式主动保留率 ≥ 50%，连续无思考乱点率 &lt; 20%。</li>
+              <li><strong>学习效果增量：</strong>对照实验后测中，使用 SimuCanvas 组在“换口径/边界反转题”上的正确率提升优于纯静态图文/普通问答对照组。</li>
             </ul>
           </div>
           <div class="panel">
-            <h4>真实用户测试方案（计划于 2027-01 至 03 执行）</h4>
+            <h4>可信度与工程质量验收指标</h4>
             <ul style="font-size:13px;">
-              <li><strong>样本：</strong>招募 <code>N=16–24</code> 名已学或正学《操作系统》的本科生，随机分为 A 组（传统答案/静态图文或自由 AI 问答）与 B 组（SimuCanvas POE 沙盘）。</li>
-              <li><strong>任务：</strong>1 道 Belady 判定题 + 1 道改进型 CLOCK <code>(R,M)</code> 手算题 + 1 道教材口径变体题。</li>
-              <li><strong>指标：</strong>前测/后测正确率增量、单题核对耗时、<strong>防盲试监测</strong>（统计 POE 跳过率与连续乱点率）、SUS 易用性量表、以及开放访谈：“你会不会改回用纸笔或直接问大模型？”。</li>
-              <li><strong>反偏见原则：</strong>如实汇报负向发现与退出理由，不筛选“只留好评”。</li>
+              <li><strong>确定性核验：</strong>已支持插件域内，≥20 个教材/社区回归用例 <strong>100%</strong> 匹配独立 Oracle，不变量全通过。</li>
+              <li><strong>零静默错误：</strong>口径歧义未确认或参数超界时，静默渲染错误结果率目标 <strong>0%</strong>。</li>
+              <li><strong>超界拒答率：</strong>10 张非支持域课件（树/物理/微积分）诚实拒答率 ≥ 90%。</li>
+              <li><strong>离线韧性：</strong>断网状态下，已导入题面与内置实验的推演、调参、对照 100% 可用。</li>
             </ul>
           </div>
         </div>
 
-        <h3>6.5 开发排期（从 2026-12-31 倒排）</h3>
+        <h3>6.3 两阶段真实用户验证方案（先证伪产品概念，再测学习增量）</h3>
+        <div class="cols-2">
+          <div class="panel panel-accent">
+            <h4>阶段一：概念与需求证伪快访（01.01–01.03）</h4>
+            <ul style="font-size:13px;">
+              <li><strong>对象：</strong>30+ 份跨年级理工科问卷 + 6–8 名本科生半结构化深访。</li>
+              <li><strong>核心拷问（反诱导）：</strong>“你最近一次对着 PPT/教材卡壳时实际怎么解决的？问了 AI 之后遇到过错吗？如果我把这份课件变成可调参+先预测再执行的网页，你会为了它多开一个标签页，还是嫌麻烦继续用纸笔/豆包？”</li>
+              <li><strong>直接挂钩止损红线：</strong>如实记录否定意见，不筛选“只留好评”。</li>
+            </ul>
+          </div>
+          <div class="panel panel-keep">
+            <h4>阶段二：对照任务实验（02 月–03 月复赛前）</h4>
+            <ul style="font-size:13px;">
+              <li><strong>样本：</strong><code>N=16–24</code> 名正在修读或复习目标课程的本科生，随机分对照组（教材答案/普通 AI 对话）与实验组（SimuCanvas 工作台）。</li>
+              <li><strong>测试任务：</strong>标准题 + <strong>规则口径变更题</strong> + <strong>参数反转边界题</strong>（检验是否真打破流畅性错觉）。</li>
+              <li><strong>观测指标：</strong>前/后测得分增量、核对耗时、POE 跳过率、SUS 易用性评分与次周回访意愿。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>6.4 倒排开发排期（2026-12-31 → 2027-05-23）</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th style="width:155px;">阶段与日期</th><th>关键交付物</th><th style="width:180px;">里程碑检查门</th></tr></thead>
+            <thead><tr><th style="width:160px;">阶段与窗口</th><th>核心交付与里程碑</th><th style="width:185px;">检查门</th></tr></thead>
             <tbody>
-              <tr><td><strong>Phase 0 · 01.01–01.03</strong><br><span style="font-size:11.5px;">需求校验（3 天）</span></td><td>发出极简痛点问卷（目标 30+ 份）+ 6 人快访；锁定 4 人匿名分工（01.15 后不改人）</td><td>若受访者普遍认为“纸笔+问通用AI已够用”，立刻重审止损</td></tr>
-              <tr><td><strong>Phase 1 · 01.04–01.15</strong><br><span style="font-size:11.5px;">西北初赛冲刺（12 天）</span></td><td>独立 Web 可交互原型（含 Mini-Lab 完整 UI、接入 1 路可替换 VLM 解析接口、离线演示兜底）+ 初赛《项目计划书》（紧扣创新 40 分 + 匿名规范）</td><td><strong>2027-01-15 18:00 CST</strong> 前完成上传并留 6 小时缓冲</td></tr>
-              <tr><td><strong>Phase 2 · 01.16–03.26</strong><br><span style="font-size:11.5px;">西北复赛冲刺（10 周）</span></td><td>pdf.js 客户端框选、扩展至第二域（TCP 拥塞控制 FSM）、30–50 张实拍课件解析评测、完成 <code>N=16–24</code> 对照用户测试、代码规范与文档准备（应对复赛新增 AI 代码评测）</td><td><strong>2027-03-26 18:00 CST</strong> 截止；覆盖应用价值 30 分 + 技术 30 分</td></tr>
-              <tr><td><strong>Phase 3 · 04.12–05.23</strong><br><span style="font-size:11.5px;">西北决赛 → 国赛</span></td><td>真机多浏览器兼容回归（Safari/Chrome/Edge/iPad）、3 分钟离线演练录像、开源协议合规自查</td><td>西北决赛 04.12–04.15；国赛 05.22–05.23（东莞）</td></tr>
+              <tr><td><strong>Phase 0 · 01.01–01.03</strong><br><span style="font-size:11.5px;">需求证伪（3 天）</span></td><td>完成 30+ 问卷、6–8 人深访、1 路真实 VLM 截图解析实测；锁定 4 人匿名分工（01.15 后不改人）</td><td>对照 4 条止损红线拍板 Go / No-Go</td></tr>
+              <tr><td><strong>Phase 1 · 01.04–01.15</strong><br><span style="font-size:11.5px;">西北初赛（12 天）</span></td><td>交付可演示纯 Web 工作台（通用四层 UI + 1 路可替换 VLM + Plugin #1 + 离线兜底）与匿名《项目计划书》（紧扣初赛创新性 40 分）</td><td><strong>2027-01-15 18:00 CST</strong> 截止</td></tr>
+              <tr><td><strong>Phase 2 · 01.16–03.26</strong><br><span style="font-size:11.5px;">西北复赛（10 周）</span></td><td>客户端 <code>pdf.js</code> 框选、上线 Plugin #2（TCP 状态机）验证架构通用性、30–50 张实拍课件评测、<code>N=16–24</code> 对照用户实验、代码规范与测试（应对复赛 AI 代码评测）</td><td><strong>2027-03-26 18:00 CST</strong> 截止</td></tr>
+              <tr><td><strong>Phase 3 · 04.12–05.23</strong><br><span style="font-size:11.5px;">省决赛 → 国赛</span></td><td>多浏览器/平板响应式真机回归、3 分钟脱稿+断网预案演练、MIT/开源协议全量合规审计</td><td>西北决赛 04.12–04.15；国赛 05.22–05.23（东莞）</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h3>6.6 三分钟答辩演示脚本（可点击高亮 + 断网兜底）</h3>
+        <h3>6.5 三分钟答辩演示脚本（先立产品物种，再落现场验证）</h3>
         <div id="demoTimeline">
           <div class="timeline-item active" data-demo="0">
-            <div class="t-stamp">0:00–0:30</div>
-            <div><strong>反常识开场：</strong>展示 <code>R1-FAIL-IGNORE-DIRTY-BIT</code> 案例——一段语法全对、缺页数也恰好算出 9 的动画代码，实际脏页写回全错（0 vs 2）。点出核心命题：<em>“AI 生成教学动画不难，难的是不悄悄误导学生。”</em></div>
+            <div class="t-stamp">0:00–0:35</div>
+            <div><strong>提出时代痛点与产品定位：</strong>引用 2025 <em>PNAS</em>（裸用 AI 脱拐降 17%）与中青校媒调查（97% 遇 AI 幻觉），亮出对比：手工课件不能贴合手头 PPT，通用 AI 直出动画会悄悄算错。一句话定义 SimuCanvas：<strong>把静态课件变成可核验推演实验卡的纯 Web 工作台</strong>。</div>
           </div>
           <div class="timeline-item" data-demo="1">
-            <div class="t-stamp">0:30–1:15</div>
-            <div><strong>截图解析 + 口径确认：</strong>现场导入一张改进型 CLOCK 课件图（若会场断网或 API 超时，立刻切至预先固化的脱敏 JSON 响应并坦诚口头标注“离线缓存回放”），展示 AI 输出短 JSON 后弹出<strong>双口径确认条</strong>。故意触发一次 OCR <code>"O"</code> 错误，演示字段级拦截与一键修正。</div>
+            <div class="t-stamp">0:35–1:20</div>
+            <div><strong>现场活化 + 透明条件单：</strong>拖入一页真实课件图（若会场断网立刻切至预先固化的脱敏响应并口头声明「离线缓存回放」），展示 AI 只抽短 JSON 规格，系统标黄存疑 OCR 字符并弹出<strong>教材口径确认条</strong>——演示人机协同纠偏只需 3 秒，不必全量重生成。</div>
           </div>
           <div class="timeline-item" data-demo="2">
-            <div class="t-stamp">1:15–2:15</div>
-            <div><strong>POE 推演与变体分歧：</strong>在 <code>TC-03</code> 上邀请评委盲猜一步“命中还是缺页？换出哪框？”，执行后展开指针扫描路径与脏位写回；随即点击对照按钮切换两轮/四轮口径，高亮缺页 <code>9 vs 10</code>、写回 <code>2 vs 3</code> 的分歧步。再切 <code>TC-01</code> 直观展示 Belady 异常。</div>
+            <div class="t-stamp">1:20–2:20</div>
+            <div><strong>POE 预测 + 静默错误对比：</strong>邀请评委做一步 POE 预测并揭晓因果，展示 7 项不变量实时全绿；一键切出双口径分歧与 Belady 异常对照；并排展示 Route 1 自由代码“不报错却丢脏页写回”的实测反例，直观建立技术护城河。</div>
           </div>
           <div class="timeline-item" data-demo="3">
-            <div class="t-stamp">2:15–3:00</div>
-            <div><strong>诚实边界 + 实证收尾：</strong>故意框选一道超界题目（如 AVL 或物理电路），展示系统<strong>诚实拒答</strong>而非胡乱生图；最后一屏亮出本地回归集、开源协议清单（MIT/CC BY 4.0）与真实用户测试进展（绝不夸大胜率或覆盖率）。</div>
+            <div class="t-stamp">2:20–3:00</div>
+            <div><strong>诚实边界 + 通用架构演进：</strong>故意框选超界课件展示<strong>诚实拒答</strong>（而非胡乱生图），说明可插拔插件架构如何从 Plugin #1 平滑扩展到 Plugin #2（TCP 状态机）；最后亮出真实用户对照实证与开源合规清单收尾。</div>
           </div>
         </div>
       </section>
 
-      <!-- Section 7: Web Technical Feasibility vs Official Rules -->
-      <section id="compliance">
-        <h2><span class="sec-no">07</span>网页技术可行性 vs 赛事平台规则边界</h2>
-        <p>必须把<strong>“浏览器技术能不能做到”</strong>与<strong>“大赛官方文字规则允不允许 / 评委实际偏好是什么”</strong>严格分开。</p>
+      <!-- ===============================================================
+           CHAPTER 7: WEB FEASIBILITY VS OFFICIAL RULES
+           =============================================================== -->
+      <section id="rules">
+        <h2><span class="sec-no">07</span>纯网页技术可行性 vs 赛事平台规则边界</h2>
+        <p>必须严格区分<strong>“纯浏览器在工程上能不能做成”</strong>与<strong>“赛事官方白纸黑字允不允许、评委隐性预期是什么”</strong>。</p>
 
         <div class="cols-2">
           <div class="panel panel-keep">
-            <h4>纯网页技术可行性：完全可行</h4>
+            <h4>纯浏览器技术可行性：完全成立</h4>
             <ul>
-              <li>OS 页面置换校验、POE 推演、双口径对比、不变量核验、pdf.js 渲染与框选均可在现代浏览器内 <strong>100% 客户端离线完成</strong>。</li>
-              <li>无平台锁死：macOS / Windows / Linux / 平板浏览器直接打开 URL 即可运行，无须 Android Studio 或模拟器。</li>
-              <li>仅多模态截图解析（OCR/语义抽取）可选接云端 VLM API，且支持纯文本/手动输入降级。</li>
+              <li>通用工作台 UI、<code>pdf.js</code> 客户端框选、条件单校对、确定性插件内核、数学不变量检验与离线复盘导出，全部可在现代浏览器 100% 本地完成。</li>
+              <li>跨 macOS / Windows / Linux / 平板零门槛打开，不要求用户或开发者安装 Android Studio 与模拟器。</li>
+              <li>仅非结构化截图/文本解析可选接云端 VLM API，且支持纯文本降级。</li>
             </ul>
           </div>
           <div class="panel panel-shrink">
-            <h4>字面合规 vs 评委偏好风险（务必诚实面对）</h4>
+            <h4>赛事平台规则：字面合规，但须正视赞助商偏好风险</h4>
             <ul>
-              <li><strong>字面规则合规：</strong>官方主通知将 Android 限制在“<em>如在手机端展示</em>”前提下，附件 1 明确写明“<em>不限定具体产品形态、功能组合和技术路线</em>”。纯 Web/PC 端展示在字面上<strong>不违反硬性门槛</strong>。</li>
-              <li><strong>现实隐性风险：</strong>赛题副标题含“<em>面向移动终端的场景创新</em>”，赞助商为 OPPO，附件 2 列出了 OPPO 健康/互联/碰一碰等可选能力并鼓励在复赛阶段上架应用商店。若完全无移动端自适应体验，在“应用场景贴合度”与商业孵化印象分上<strong>可能吃暗亏</strong>。</li>
-              <li><strong>低成本缓解（不做原生 Android）：</strong>确保网页做良好响应式布局，可在手机/平板浏览器流畅打开并支持 PWA 添加桌面（注明非原生 APK，不冒充）。</li>
+              <li><strong>字面规则合规：</strong>官方主通知将 Android 限制在“<em>如在手机端展示</em>”前提下；附件 1 明确“<em>不限定具体产品形态、功能组合和技术路线</em>”。纯 Web/PC 演示在字面上<strong>完全合规</strong>。</li>
+              <li><strong>现实隐性风险：</strong>赛题副标题含“<em>面向移动终端的场景创新</em>”，赞助商为 OPPO，附件 2 列举 OPPO 端侧开放能力并鼓励复赛上架应用商店。若完全忽视移动端适配，在评委对“赛题契合度”的主观印象上<strong>可能存在隐性折价</strong>。</li>
+              <li><strong>低成本缓解（仍不做原生 Android）：</strong>做好移动端响应式网页与 PWA 添加桌面体验（在文档中诚实标注为跨平台 Web/PWA，绝不冒充原生 APK）。</li>
             </ul>
           </div>
         </div>
 
-        <h3>官方原文依据（核查自 2026-12-31 获取的官方 PDF 包）</h3>
+        <h3>官方原文依据（核查自 2026-12-31 官方 PDF 包）</h3>
         <blockquote class="official">
           “软件作品如在手机端展示须基于Android 平台进行开发，组委会将为进入全国决赛的团队提供OPPO 手机、手表等移动终端支持；如需其他硬件可自由选择，包括但不限于耳机、手环、平板、智能眼镜、家庭机器人、可穿戴设备等新型移动终端。”
           <cite>—— <a href="https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf" target="_blank" rel="noopener">第二十届全国大学生软件创新大赛主通知 PDF</a> §5.2.3</cite>
         </blockquote>
         <blockquote class="official">
-          “各赛题下提供的示例方向供参赛团队选择或衍生拓展，不限定具体产品形态、功能组合和技术路线；所列案例仅供启发，不作为必须实现的功能要求。”
-          <cite>—— 官方附件包 ZIP <code>att_1.pdf</code>（附件 1 赛题详情 p.11，来源：<a href="https://staticfile.eduplus.net/athena/richText/2951f216ba31472fa9a603d8d7273cf1.zip" target="_blank" rel="noopener">官方附件 ZIP</a>）</cite>
-        </blockquote>
-        <blockquote class="official">
-          “作品应从真实需求出发，不局限于信息问答或内容生成，重点体现 AI 对用户目标、任务状态和场景变化的理解，并经过真实场景的验证。” / 五项通用要求：完整闭环、数据诚实、AI 贡献清晰、真实验证、用户可控。
-          <cite>—— <code>att_1.pdf</code> p.1 &amp; p.11</cite>
+          “各赛题下提供的示例方向供参赛团队选择或衍生拓展，不限定具体产品形态、功能组合和技术路线；所列案例仅供启发，不作为必须实现的功能要求。” / 五项通用要求：完整闭环、数据诚实、AI 贡献清晰、真实验证、用户可控。
+          <cite>—— 官方附件包 ZIP <code>att_1.pdf</code>（p.1 &amp; p.11，来源：<a href="https://staticfile.eduplus.net/athena/richText/2951f216ba31472fa9a603d8d7273cf1.zip" target="_blank" rel="noopener">官方附件 ZIP</a>）</cite>
         </blockquote>
 
         <div class="table-wrap" style="margin-top:14px;">
           <table>
-            <thead><tr><th>评审阶段（<code>att_8.pdf</code>）</th><th>创新性</th><th>软件技术</th><th>应用价值</th><th>工程质量</th><th>关键提醒</th></tr></thead>
+            <thead><tr><th>评审阶段（<code>att_8.pdf</code>）</th><th>创新性</th><th>软件技术</th><th>应用价值</th><th>工程质量</th><th>关键红线</th></tr></thead>
             <tbody>
-              <tr><td><strong>初赛</strong></td><td><strong>40</strong>（题材15/方案15/体验10）</td><td>25（架构5/复杂7/深度7/性能6）</td><td>20</td><td>15（过程7/质量8）</td><td>突出与通用 AI 生网页的<strong>结构性代差</strong>（DSL+不变量+口径确认）</td></tr>
-              <tr><td><strong>复赛 / 西北决赛 / 国赛</strong></td><td>20（题材10/方案5/体验5）</td><td><strong>30</strong>（架构10/复杂7/深度7/性能6）</td><td><strong>30</strong></td><td><strong>20</strong>（过程10/质量10，含 <strong>AI 辅助代码评测</strong>）</td><td><strong>匿名审查极严：</strong>报告/截图/代码注释/PDF 元数据均不得出现校名与人名</td></tr>
+              <tr><td><strong>初赛</strong></td><td><strong>40</strong>（题材15/方案15/体验10）</td><td>25</td><td>20</td><td>15</td><td>核心讲清“产品物种定位”与通用 AI 的结构性代差</td></tr>
+              <tr><td><strong>复赛 / 西北决赛 / 国赛</strong></td><td>20</td><td><strong>30</strong></td><td><strong>30</strong></td><td><strong>20</strong>（含 AI 代码评测）</td><td><strong>全程匿名：</strong>文档、截图、视频、代码注释及 PDF 元数据均不可含校名与个人姓名</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <!-- Section 8: Independent Conclusion & Kill Criteria -->
+      <!-- ===============================================================
+           CHAPTER 8: INDEPENDENT CONCLUSION & KILL CRITERIA
+           =============================================================== -->
       <section id="conclusion">
-        <h2><span class="sec-no">08</span>独立结论与止损条件（Kill Criteria）</h2>
+        <h2><span class="sec-no">08</span>独立结论：最强竞品在哪、用户为何打开我们、何时果断止损</h2>
 
         <div class="cols-2">
           <div class="panel">
-            <h4>最强竞品已经做到哪一步？</h4>
+            <h4>1. 最强竞品已经做到哪一步？</h4>
             <p style="font-size:13.8px;">
-              学术界 <strong><code>Augmented Algorithm (ACM IUI '27)</code></strong> 已经走通了“扫描教材静态伪代码 → 自动生成嵌入式单步交互算法动画”并完成了学生 (<code>N=15</code>) 与教师 (<code>N=6</code>) 评估；工业界 <strong><code>Gemini Notebook Interactive Sites</code></strong> 与 <strong><code>Claude Artifacts</code></strong> 已经让用户一句话把文档变成漂亮的可点击网页。<strong>如果 SimuCanvas 只讲“框选截图→AI 生成交互演示”，故事已经被讲完了。</strong>
+              <strong>学术界：</strong><code>Augmented Physics (UIST '24)</code> 与 <code>Augmented Algorithm (ACM IUI '27)</code> 已经把“扫描教材插图/伪代码 → 嵌入单步交互动画”做到顶会发表级。<br>
+              <strong>工业界：</strong><code>Gemini Notebook Interactive Sites (2026-11)</code>、<code>Claude Artifacts</code> 与 <code>ChatGPT Study Mode</code> 已经把“一键把文档变成交互网页”或“分步文字追问”做到大众免费/低价可用。<br>
+              <strong>现实判断：</strong>如果 SimuCanvas 仍停留在“截图→AI 写一个漂亮动画”，它已经没有独立存在的理由。
             </p>
           </div>
           <div class="panel">
-            <h4>用户为什么还要打开我们的网页？</h4>
+            <h4>2. 用户为什么还要专门打开我们的网页？</h4>
             <p style="font-size:13.8px;">
-              只有三个站得住脚的理由：<strong>① 不悄悄算错</strong>（确定性内核 + 7 项不变量校验，避免静默教学 Bug）；<strong>② 对齐本题教材口径</strong>（改进型 CLOCK 双口径等分歧显式确认、局部改参 0.055ms 重算，而非让 AI 全量重生成）；<strong>③ 无需登录/安装/上传整本笔记</strong>，零隐私外泄地在浏览器里一步步完成“先预测再核验”的演草闭环。
+              只有当以下<strong>三重需求同时命中</strong>时，用户才会有充足动机打开 SimuCanvas 而不是直接问 ChatGPT：<br>
+              ① <strong>情境贴合：</strong>要验算的正是手头这份课件/作业里的特定规则与变体；<br>
+              ② <strong>结果必须可信：</strong>不能容忍“七分真三分假”或语法无错却悄悄算错的动画；<br>
+              ③ <strong>动手纠错而非被动看文：</strong>愿意花 2 分钟通过改条件、先预测再验证来彻底消除“好像看懂了”的错觉，且无需登录上传整本个人笔记。
             </p>
           </div>
         </div>
 
         <div class="callout callout-bad" style="margin-top:18px;">
-          <strong class="c-title">出现以下任一信号，我判定这个方向不值得继续做（止损红线）</strong>
+          <strong class="c-title">3. 出现以下任一信号，我判定这个方向不值得做（4 条硬性止损红线）</strong>
           <ol style="margin-bottom:0;">
-            <li><strong>真实需求证伪：</strong>在 ≥30 份目标专业问卷和 6–8 人访谈中，超过 70% 的受访者表示“纸笔 + 通用 AI 对话 / 现成题解已足够，不会为了 OS 页面置换专门打开校验网页”，且对口径分歧缺乏痛感。</li>
-            <li><strong>OCR 修正比手打更慢：</strong>接入真实 VLM 后，实拍课件截图的页号/读写位解析修正中位耗时 <strong>&gt; 手动直接输入序列耗时</strong>，使“截图框选”沦为负效率噱头。</li>
-            <li><strong>POE 闭环失灵：</strong>在真实学生试用中，POE 预测模式跳过率 &gt; 60% 或明显变成随机乱点，且后测成绩相比纯图文答案无可见提升（说明只剩“好看动画”外壳）。</li>
-            <li><strong>无法承受移动端/赛题叙事折价：</strong>若向指导老师或往届西北赛区评委盲评咨询时，普遍反馈“没有 Android 端演示在赛道一明显吃亏、很难过复赛”，应果断评估是否保留纯 Web 路线转投其他更贴合的赛题，而不是硬熬到 3 月底。</li>
+            <li><strong>产品概念被需求证伪：</strong>在 01.01–01.03 的 30+ 问卷与 6–8 人深访中，超过 <strong>70%</strong> 的大学生明确表示“看题解 + 纸笔 + 问通用大模型已完全够用，不会为了交互推演专门打开一个新网页”。</li>
+            <li><strong>输入摩擦反超手工效率：</strong>接入真实 VLM 后，实拍课件截图解析与人工改错的中位耗时 <strong>大于</strong> 直接手动敲条件/选模板的时间，使“静态课件原地活化”失去入口效率优势。</li>
+            <li><strong>POE 认知闭环失效：</strong>在真实学生试用中，POE 预测模式跳过率 &gt; 60% 或沦为随意乱点，且对照后测相比普通图文答案没有可观测增益——意味着产品退化成了“好看但无实效的动画壳子”。</li>
+            <li><strong>赛题平台折价不可承受：</strong>向指导老师或熟悉西北赛区的往届评审咨询时，若普遍反馈“赛道一没有 Android 端真机展示在复赛几乎不可能出线”，应及时止损改赛道或调整产品形态，而不是带着侥幸心理硬推到 3 月底。</li>
           </ol>
         </div>
 
         <p style="font-size:13.5px;color:var(--text-muted);margin-top:14px;">
-          <strong>最终建议：</strong>先用 <strong>3 天</strong>（2027-01-01 至 01-03）做完 6 人校内快访 + 1 路真实 VLM 解析实测，拿真实数据去撞上面前两条止损红线；过线再全速冲刺 <strong>2027-01-15</strong> 初赛。同时，不要改动仓库中并行调研者的方案文件，保持两套路线独立对照、用证据而非情绪做最终选题拍板。
+          <strong>行动建议：</strong>用接下来的 <strong>72 小时（2027-01-01 至 01-03）</strong> 优先验证红线 ① 与 ②（6–8 人真实学生快访 + 1 路 VLM 实拍课件解析计时），以实证结果决定是否全速冲刺 <strong>2027-01-15</strong> 西北初赛。若通过红线，务必把初赛《项目计划书》的叙述重心放在<strong>“从通用 AI 流畅性错觉到可验证交互推演的产品物种创新”</strong>上，而非把作品写成一门课的专项计算器。
         </p>
       </section>
 
       <footer>
-        <div>SimuCanvas「万物皆可推演」产品与技术独立调研报告（Gemini 匿名版） · 核查与实验日期：2026-12-31</div>
-        <div style="margin-top:4px;">配套可复现代码、输入集、失败档案与核查清单：<code>research/simucanvas-gemini/</code>（<code>dsl_engine.mjs</code> · <code>run_all.mjs</code> · <code>experiment_results.json</code> · <code>FAILURE_CASES.md</code> · <code>sources_verified.json</code>）</div>
+        <div>SimuCanvas「万物皆可推演」产品定义与技术独立调研报告（Gemini 顶层重构版 · 匿名） · 核查日期：2026-12-31</div>
+        <div style="margin-top:4px;">配套核查清单与可复现工程探针：<code>research/simucanvas-gemini/</code>（<code>sources_verified.json</code> · <code>dsl_engine.mjs</code> · <code>run_all.mjs</code> · <code>experiment_results.json</code> · <code>FAILURE_CASES.md</code>）</div>
       </footer>
     </main>
   </div>
 
   <script>
     /* =========================================================================
-       1. Theme toggle & Countdown & TOC Scroll-Spy
+       1. Theme Toggle, Countdown & Scroll-Spy
        ========================================================================= */
     const htmlEl = document.documentElement;
     const themeBtn = document.getElementById('themeToggle');
@@ -1539,10 +1630,7 @@
       const el = document.getElementById('countdownText');
       const deadline = new Date('2027-01-15T18:00:00+08:00').getTime();
       const diff = deadline - Date.now();
-      if (diff <= 0) {
-        el.textContent = '已过初赛截止时间';
-        return;
-      }
+      if (diff <= 0) { el.textContent = '已过初赛截止时间'; return; }
       const d = Math.floor(diff / 86400000);
       const h = Math.floor((diff % 86400000) / 3600000);
       const m = Math.floor((diff % 3600000) / 60000);
@@ -1563,8 +1651,53 @@
     sections.forEach((s) => spy.observe(s));
 
     /* =========================================================================
-       2. Table Filters & Tabs & Demo Timeline
+       2. Interactive Journey Detail + Filters + Tabs + Demo Timeline
        ========================================================================= */
+    const JOURNEY_DATA = [
+      {
+        title: '阶段 1：情境原地锚定（Situated Capture）',
+        what: '学生在浏览器阅读课程 PDF、作业题或讲义截图时，直接拖入或框选卡壳的那一小块（图解、公式条件、伪代码或题目表），无需注册账号，也不用把整门课的笔记搬进新平台。',
+        diff: '区别于 PhET / VisuAlgo 的“去外部网站翻找近似题”与 NotebookLM 的“上传整本资料库”，把入口摩擦压到最低。',
+        guard: '若框选内容超出当前已安装领域插件的可验证范围，系统在此步即<strong>诚实拒答</strong>并说明原因，绝不硬编动画。'
+      },
+      {
+        title: '阶段 2：透明条件单与口径对齐（Editable Assumption Sheet）',
+        what: 'AI 不直接吐出黑盒代码，而是提取一张人类可读、可逐项点击修改的“推演条件单”（输入参数、初始状态、边界条件、规则变体）。OCR 低置信字符自动标黄。',
+        diff: '区别于 Claude Artifacts / Gemini Sites 的“对话反复重生成”，学生自己 3 秒就能修正一个数字或切换教材口径。',
+        guard: '遇到存在多教材分歧的规则（如扫描顺序、边界等号归属、指针推进），系统强制弹窗确认，消除“按错口径白练半小时”的隐性风险。'
+      },
+      {
+        title: '阶段 3：POE 主动推演与实时核验（Predict → Observe → Verify）',
+        what: '确定性插件内核在浏览器本地接管执行。关键节点开启 POE（先预测下一步结果或改动参数后的变化方向），提交后立即展示状态演化与逐条因果归因。',
+        diff: '用“适度认知摩擦”打破 Deslauriers (2019) 与 Bastani (2025) 揭示的流畅性错觉和元认知惰性；同时在侧边栏实时展示领域数学不变量检查结果。',
+        guard: '为防止盲试瞎蒙，记录预测准确率与跳过率，并在猜错时明确解释“你的直觉为何在这条条件下失效”。'
+      },
+      {
+        title: '阶段 4：反例对照与轻量带走（Counterexample Trace）',
+        what: '学生一键并行对比“条件 A vs 条件 B”（如增大容量反而变差、换一种规则口径首次出现分歧的步骤），把真正值钱的认知反转导出为单文件离线 HTML/JSON 复盘卡。',
+        diff: '不试图取代 Notion/Obsidian，而是产出可嵌入任何笔记系统的“活反例卡片”。',
+        guard: '复盘卡不绑定云端账户、不暴露个人其他学习文件，断网复习照常可点开重跑。'
+      }
+    ];
+
+    function renderJourney(idx) {
+      const d = JOURNEY_DATA[idx];
+      document.getElementById('journeyDetail').innerHTML = `
+        <strong style="font-size:15px;display:block;margin-bottom:6px;">${d.title}</strong>
+        <p style="margin:6px 0;"><strong>用户做什么：</strong>${d.what}</p>
+        <p style="margin:6px 0;"><strong>相对现有工具的代差：</strong>${d.diff}</p>
+        <p style="margin:6px 0 0;color:var(--ok);"><strong>可信与防惰性护栏：</strong>${d.guard}</p>
+      `;
+    }
+    document.querySelectorAll('#journeyTabs .j-step').forEach((el) => {
+      el.addEventListener('click', () => {
+        document.querySelectorAll('#journeyTabs .j-step').forEach((x) => x.classList.remove('active'));
+        el.classList.add('active');
+        renderJourney(Number(el.dataset.j));
+      });
+    });
+    renderJourney(0);
+
     document.querySelectorAll('#evidenceFilters button').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#evidenceFilters button').forEach((b) => b.classList.remove('active'));
@@ -1604,7 +1737,7 @@
     });
 
     /* =========================================================================
-       3. Embedded SimuCanvas Constrained DSL Engine (synced with dsl_engine.mjs)
+       3. Embedded SimuCanvas Product Concept Workbench (Plugin #1 Kernel)
        ========================================================================= */
     const SUPPORTED_DOMAIN = 'OS_PAGE_REPLACEMENT';
     const SUPPORTED_POLICIES = ['FIFO', 'LRU', 'OPT', 'CLOCK', 'ENHANCED_CLOCK'];
@@ -1617,54 +1750,57 @@
 
     function validateSpec(spec) {
       const errors = [];
-      const warnings = [];
       if (!spec || typeof spec !== 'object' || Array.isArray(spec)) {
-        return { ok: false, errors: [{ path: '$', code: 'INVALID_ROOT', message: '规格必须是 JSON 对象', hint: '请提供包含 domain / policy / capacity / refs 的对象。' }], warnings };
+        return { ok: false, errors: [{ path: '$', code: 'INVALID_ROOT', message: '条件单必须是合法 JSON 对象', hint: '包含 domain / policy / capacity / refs 字段。' }] };
       }
       if (spec.domain !== SUPPORTED_DOMAIN) {
-        errors.push({ path: '$.domain', code: 'OUT_OF_SCOPE_DOMAIN', message: `V1 仅支持 "${SUPPORTED_DOMAIN}"，收到 "${String(spec.domain)}"`, hint: '超界题目请走诚实拒答。' });
+        errors.push({
+          path: '$.domain',
+          code: 'OUT_OF_SCOPE_DOMAIN',
+          message: `当前工作台已安装插件仅覆盖 "${SUPPORTED_DOMAIN}"，检测到 "${String(spec.domain)}"`,
+          hint: 'SimuCanvas 拒绝用错误模板硬编动画。TCP 状态机规划为复赛 Plugin #2。'
+        });
+        return { ok: false, errors };
       }
       if (!SUPPORTED_POLICIES.includes(spec.policy)) {
-        errors.push({ path: '$.policy', code: 'UNSUPPORTED_POLICY', message: `不支持的置换策略 "${String(spec.policy)}"`, hint: `允许：${SUPPORTED_POLICIES.join(' | ')}` });
+        errors.push({ path: '$.policy', code: 'UNSUPPORTED_POLICY', message: `不支持的置换策略 "${String(spec.policy)}"`, hint: `允许值：${SUPPORTED_POLICIES.join(' | ')}` });
       }
       if (!Number.isInteger(spec.capacity) || spec.capacity < 1 || spec.capacity > 12) {
-        errors.push({ path: '$.capacity', code: 'INVALID_CAPACITY', message: `capacity 必须是 1~12 的整数，收到 ${JSON.stringify(spec.capacity)}`, hint: '典型教学值为 3 或 4。' });
+        errors.push({ path: '$.capacity', code: 'INVALID_CAPACITY', message: `capacity 必须是 1~12 整数，收到 ${JSON.stringify(spec.capacity)}`, hint: '典型教学示例为 3 或 4。' });
       }
       if (spec.policy === 'ENHANCED_CLOCK') {
         if (!spec.clock_variant) {
-          errors.push({ path: '$.clock_variant', code: 'AMBIGUOUS_VARIANT_REQUIRED', message: '改进型 CLOCK 存在多教材口径，必须显式指定 clock_variant', hint: `请选择：${SUPPORTED_CLOCK_VARIANTS.join(' | ')}` });
+          errors.push({ path: '$.clock_variant', code: 'AMBIGUOUS_VARIANT_REQUIRED', message: '该算法存在多种教材口径，必须先显式确认 clock_variant', hint: `请选择：${SUPPORTED_CLOCK_VARIANTS.join(' | ')}` });
         } else if (!SUPPORTED_CLOCK_VARIANTS.includes(spec.clock_variant)) {
-          errors.push({ path: '$.clock_variant', code: 'INVALID_CLOCK_VARIANT', message: `未知口径 "${String(spec.clock_variant)}"`, hint: `允许：${SUPPORTED_CLOCK_VARIANTS.join(' | ')}` });
+          errors.push({ path: '$.clock_variant', code: 'INVALID_CLOCK_VARIANT', message: `未知口径 "${String(spec.clock_variant)}"`, hint: `允许值：${SUPPORTED_CLOCK_VARIANTS.join(' | ')}` });
         }
       }
       if (spec.pointer_after_replace !== undefined && !SUPPORTED_POINTER_MODES.includes(spec.pointer_after_replace)) {
-        errors.push({ path: '$.pointer_after_replace', code: 'INVALID_POINTER_MODE', message: `未知指针规则 "${String(spec.pointer_after_replace)}"`, hint: `允许：${SUPPORTED_POINTER_MODES.join(' | ')}` });
+        errors.push({ path: '$.pointer_after_replace', code: 'INVALID_POINTER_MODE', message: `未知指针规则 "${String(spec.pointer_after_replace)}"`, hint: `允许值：${SUPPORTED_POINTER_MODES.join(' | ')}` });
       }
       if (!Array.isArray(spec.refs) || spec.refs.length === 0) {
-        errors.push({ path: '$.refs', code: 'EMPTY_REFS', message: '访问序列 refs 必须为非空数组', hint: '示例：[1,2,3] 或 [{"page":1,"w":0}]' });
+        errors.push({ path: '$.refs', code: 'EMPTY_REFS', message: '访问序列 refs 不能为空', hint: '示例：[1,2,3] 或 [{"page":1,"w":0}]' });
       } else if (spec.refs.length > 64) {
-        errors.push({ path: '$.refs', code: 'REFS_TOO_LONG', message: `序列长度上限为 64，收到 ${spec.refs.length}`, hint: '请保留核心片段（建议 8~24 步）。' });
+        errors.push({ path: '$.refs', code: 'REFS_TOO_LONG', message: `序列上限 64 步，收到 ${spec.refs.length}`, hint: '请截取核心演示片段。' });
       } else {
         spec.refs.forEach((item, i) => {
           if (typeof item === 'number') {
-            if (!Number.isInteger(item) || item < 0) errors.push({ path: `$.refs[${i}]`, code: 'INVALID_PAGE_ID', message: `页号须为非负整数，收到 ${JSON.stringify(item)}`, hint: '请修正为 0,1,2...' });
+            if (!Number.isInteger(item) || item < 0) errors.push({ path: `$.refs[${i}]`, code: 'INVALID_PAGE_ID', message: `页号须为非负整数，收到 ${JSON.stringify(item)}`, hint: '请修正为非负整数。' });
           } else if (item && typeof item === 'object') {
-            if (!Number.isInteger(item.page) || item.page < 0) errors.push({ path: `$.refs[${i}].page`, code: 'INVALID_PAGE_ID', message: `页号须为非负整数，收到 ${JSON.stringify(item.page)}`, hint: '检查是否把 0 误读成 O。' });
-            if (item.w !== undefined && item.w !== 0 && item.w !== 1) errors.push({ path: `$.refs[${i}].w`, code: 'INVALID_WRITE_BIT', message: `读写位 w 必须为 0 或 1，收到 ${JSON.stringify(item.w)}`, hint: '写操作填 1，读操作填 0。' });
+            if (!Number.isInteger(item.page) || item.page < 0) errors.push({ path: `$.refs[${i}].page`, code: 'INVALID_PAGE_ID', message: `页号须为非负整数，收到 ${JSON.stringify(item.page)}`, hint: '检查截图 OCR 是否将 0 误识别为 O。' });
+            if (item.w !== undefined && item.w !== 0 && item.w !== 1) errors.push({ path: `$.refs[${i}].w`, code: 'INVALID_WRITE_BIT', message: `读写标记 w 必须为 0 或 1，收到 ${JSON.stringify(item.w)}`, hint: '写操作填 1，读操作填 0。' });
           } else {
             errors.push({ path: `$.refs[${i}]`, code: 'INVALID_REF_ITEM', message: `无法解析项 ${JSON.stringify(item)}`, hint: '应为整数或 {"page":n,"w":0|1}。' });
           }
         });
       }
-      return { ok: errors.length === 0, errors, warnings };
+      return { ok: errors.length === 0, errors };
     }
 
     function normalizeRefs(refs) {
       return refs.map((r) => (typeof r === 'number' ? { page: r, w: 0 } : { page: r.page, w: r.w ? 1 : 0 }));
     }
-    function cloneFrames(frames) {
-      return frames.map((f) => (f ? { ...f } : null));
-    }
+    function cloneFrames(frames) { return frames.map((f) => (f ? { ...f } : null)); }
 
     function simulate(spec) {
       const validation = validateSpec(spec);
@@ -1700,9 +1836,7 @@
             replacedIdx = emptyIdx;
             frames[emptyIdx] = { page, r: 1, m: w, loadedAt: t, lastUsedAt: t };
             evictReason = `空闲页框 F${emptyIdx}，直接装入页 ${page}${w ? '（M=1）' : ''}`;
-            if ((policy === 'CLOCK' || policy === 'ENHANCED_CLOCK') && pointerMode === 'NEXT_SLOT') {
-              pointer = (emptyIdx + 1) % cap;
-            }
+            if ((policy === 'CLOCK' || policy === 'ENHANCED_CLOCK') && pointerMode === 'NEXT_SLOT') pointer = (emptyIdx + 1) % cap;
           } else {
             if (policy === 'FIFO') {
               let o = 0;
@@ -1713,7 +1847,7 @@
               let l = 0;
               for (let i = 1; i < cap; i++) if (frames[i].lastUsedAt < frames[l].lastUsedAt) l = i;
               replacedIdx = l;
-              evictReason = `LRU：页 ${frames[l].page} 最久未用（t=${frames[l].lastUsedAt}）`;
+              evictReason = `LRU：页 ${frames[l].page} 最久未用（上次访问 t=${frames[l].lastUsedAt}）`;
             } else if (policy === 'OPT') {
               let v = 0, far = -1;
               for (let i = 0; i < cap; i++) {
@@ -1725,46 +1859,22 @@
               evictReason = far === Infinity ? `OPT：页 ${frames[v].page} 今后不再使用` : `OPT：页 ${frames[v].page} 下次访问最远（t=${far}）`;
             } else if (policy === 'CLOCK') {
               for (let g = 0; g <= cap * 2; g++) {
-                if (frames[pointer].r === 0) {
-                  replacedIdx = pointer;
-                  evictReason = `CLOCK：选中 F${pointer}（页 ${frames[pointer].page}, R=0）`;
-                  break;
-                }
+                if (frames[pointer].r === 0) { replacedIdx = pointer; evictReason = `CLOCK：选中 F${pointer}（页 ${frames[pointer].page}, R=0）`; break; }
                 frames[pointer].r = 0;
                 pointer = (pointer + 1) % cap;
               }
             } else if (policy === 'ENHANCED_CLOCK') {
               if (clockVariant === 'FOUR_PASS_CLEAR_R_ON_PASS2') {
                 let found = -1;
-                for (let k = 0; k < cap; k++) {
-                  const idx = (pointer + k) % cap;
-                  if (frames[idx].r === 0 && frames[idx].m === 0) { found = idx; evictReason = `四轮口径 第1轮找 (0,0)：F${idx}（页 ${frames[idx].page}）`; break; }
-                }
-                if (found === -1) for (let k = 0; k < cap; k++) {
-                  const idx = (pointer + k) % cap;
-                  if (frames[idx].r === 0 && frames[idx].m === 1) { found = idx; evictReason = `四轮口径 第2轮找 (0,1)：F${idx}（页 ${frames[idx].page}）`; break; }
-                  frames[idx].r = 0;
-                }
-                if (found === -1) for (let k = 0; k < cap; k++) {
-                  const idx = (pointer + k) % cap;
-                  if (frames[idx].r === 0 && frames[idx].m === 0) { found = idx; evictReason = `四轮口径 第3轮(清R后)找 (0,0)：F${idx}（页 ${frames[idx].page}）`; break; }
-                }
-                if (found === -1) for (let k = 0; k < cap; k++) {
-                  const idx = (pointer + k) % cap;
-                  if (frames[idx].r === 0 && frames[idx].m === 1) { found = idx; evictReason = `四轮口径 第4轮(清R后)找 (0,1)：F${idx}（页 ${frames[idx].page}）`; break; }
-                }
+                for (let k = 0; k < cap; k++) { const idx = (pointer + k) % cap; if (frames[idx].r === 0 && frames[idx].m === 0) { found = idx; evictReason = `四轮口径 第1轮找 (0,0)：F${idx}（页 ${frames[idx].page}）`; break; } }
+                if (found === -1) for (let k = 0; k < cap; k++) { const idx = (pointer + k) % cap; if (frames[idx].r === 0 && frames[idx].m === 1) { found = idx; evictReason = `四轮口径 第2轮找 (0,1)：F${idx}（页 ${frames[idx].page}）`; break; } frames[idx].r = 0; }
+                if (found === -1) for (let k = 0; k < cap; k++) { const idx = (pointer + k) % cap; if (frames[idx].r === 0 && frames[idx].m === 0) { found = idx; evictReason = `四轮口径 第3轮(清R后)找 (0,0)：F${idx}（页 ${frames[idx].page}）`; break; } }
+                if (found === -1) for (let k = 0; k < cap; k++) { const idx = (pointer + k) % cap; if (frames[idx].r === 0 && frames[idx].m === 1) { found = idx; evictReason = `四轮口径 第4轮(清R后)找 (0,1)：F${idx}（页 ${frames[idx].page}）`; break; } }
                 replacedIdx = found;
               } else {
                 let found = -1;
-                for (let k = 0; k < cap; k++) {
-                  const idx = (pointer + k) % cap;
-                  if (frames[idx].r === 0 && frames[idx].m === 0) { found = idx; evictReason = `两轮口径 第1轮找 (0,0)：F${idx}（页 ${frames[idx].page}）`; break; }
-                  frames[idx].r = 0;
-                }
-                if (found === -1) for (let k = 0; k < cap; k++) {
-                  const idx = (pointer + k) % cap;
-                  if (frames[idx].r === 0 && frames[idx].m === 1) { found = idx; evictReason = `两轮口径 第2轮找 (0,1)：F${idx}（页 ${frames[idx].page}）`; break; }
-                }
+                for (let k = 0; k < cap; k++) { const idx = (pointer + k) % cap; if (frames[idx].r === 0 && frames[idx].m === 0) { found = idx; evictReason = `两轮口径 第1轮找 (0,0)：F${idx}（页 ${frames[idx].page}）`; break; } frames[idx].r = 0; }
+                if (found === -1) for (let k = 0; k < cap; k++) { const idx = (pointer + k) % cap; if (frames[idx].r === 0 && frames[idx].m === 1) { found = idx; evictReason = `两轮口径 第2轮找 (0,1)：F${idx}（页 ${frames[idx].page}）`; break; } }
                 if (found === -1) { found = pointer; evictReason = `两轮口径 兜底换出 F${found}（页 ${frames[found].page}）`; }
                 replacedIdx = found;
               }
@@ -1772,9 +1882,7 @@
             evicted = { ...frames[replacedIdx] };
             if (evicted.m === 1) { dirtyWritebacks++; wroteBack = true; }
             frames[replacedIdx] = { page, r: 1, m: w, loadedAt: t, lastUsedAt: t };
-            if (policy === 'CLOCK' || policy === 'ENHANCED_CLOCK') {
-              pointer = pointerMode === 'NEXT_SLOT' ? (replacedIdx + 1) % cap : replacedIdx;
-            }
+            if (policy === 'CLOCK' || policy === 'ENHANCED_CLOCK') pointer = pointerMode === 'NEXT_SLOT' ? (replacedIdx + 1) % cap : replacedIdx;
           }
         }
         steps.push({ step: t, page, w, hit: isHit, replacedIdx, evicted, wroteBack, evictReason, pointerBefore, pointerAfter: pointer, faultCount: faults, hitCount: hits, dirtyWritebacks, prevFrames, frames: cloneFrames(frames) });
@@ -1797,53 +1905,48 @@
     }
 
     const PRESETS = {
-      tc01_k3: {
-        label: 'TC-01 FIFO 页面置换（k=3）',
-        spec: { schema_version: '1.0', domain: 'OS_PAGE_REPLACEMENT', policy: 'FIFO', capacity: 3, refs: [1,2,3,4,1,2,5,1,2,3,4,5] }
-      },
       tc01_k4: {
-        label: 'TC-01 FIFO 页面置换（k=4 · 观察 Belady 异常！）',
+        excerpt: '<strong>模拟框选课件摘录（教材第 9 章）：</strong>“已知访问序列 1,2,3,4,1,2,5,1,2,3,4,5，采用 FIFO 策略。将物理页框从 3 增至 4，验证是否出现 Belady 异常。”',
+        label: '课件 A · FIFO 反直觉条件验证（k=4）',
         spec: { schema_version: '1.0', domain: 'OS_PAGE_REPLACEMENT', policy: 'FIFO', capacity: 4, refs: [1,2,3,4,1,2,5,1,2,3,4,5] }
       },
-      tc02_lru: {
-        label: 'TC-02 Silberschatz LRU 基准（k=3）',
-        spec: { schema_version: '1.0', domain: 'OS_PAGE_REPLACEMENT', policy: 'LRU', capacity: 3, refs: [7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1] }
-      },
       tc03_4p: {
-        label: 'TC-03 改进型 CLOCK · 四轮严格扫描',
+        excerpt: '<strong>模拟框选课件摘录（改进型 CLOCK 习题）：</strong>“页框数 3，依次访问 1, 2(写), 3, 4(写), 2, 5, 1(写), 3, 4, 6(写)。按教材四轮优先级 (0,0)→(0,1) 扫描，求缺页与脏页写回次数。”',
+        label: '课件 B · 改进型 CLOCK（已显式确认四轮口径）',
         spec: {
           schema_version: '1.0', domain: 'OS_PAGE_REPLACEMENT', policy: 'ENHANCED_CLOCK',
           clock_variant: 'FOUR_PASS_CLEAR_R_ON_PASS2', pointer_after_replace: 'NEXT_SLOT', capacity: 3,
           refs: [{page:1,w:0},{page:2,w:1},{page:3,w:0},{page:4,w:1},{page:2,w:0},{page:5,w:0},{page:1,w:1},{page:3,w:0},{page:4,w:0},{page:6,w:1}]
         }
       },
-      tc03_2p: {
-        label: 'TC-03 改进型 CLOCK · 两轮统一清 R 变体',
-        spec: {
-          schema_version: '1.0', domain: 'OS_PAGE_REPLACEMENT', policy: 'ENHANCED_CLOCK',
-          clock_variant: 'TWO_PASS_UNIFIED_SWEEP', pointer_after_replace: 'NEXT_SLOT', capacity: 3,
-          refs: [{page:1,w:0},{page:2,w:1},{page:3,w:0},{page:4,w:1},{page:2,w:0},{page:5,w:0},{page:1,w:1},{page:3,w:0},{page:4,w:0},{page:6,w:1}]
-        }
-      },
-      tc04_fifo: {
-        label: 'TC-04 CS StackExchange #104636（FIFO k=4）',
-        spec: { schema_version: '1.0', domain: 'OS_PAGE_REPLACEMENT', policy: 'FIFO', capacity: 4, refs: [2,6,5,7,2,8,6] }
+      tc02_lru: {
+        excerpt: '<strong>模拟框选课件摘录（Silberschatz 基准题）：</strong>“序列 7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1，物理页框 3，比较 LRU 与 FIFO。”',
+        label: '课件 C · Silberschatz LRU 基准（k=3）',
+        spec: { schema_version: '1.0', domain: 'OS_PAGE_REPLACEMENT', policy: 'LRU', capacity: 3, refs: [7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1] }
       },
       bad_ocr: {
-        label: '故障注入：OCR 把 0 读成 "O" + 缺 clock_variant',
+        excerpt: '<strong>故障演练（模拟低质量拍照截图）：</strong>AI 把数字 <code>0</code> 误识别为字母 <code>"O"</code>，读写位误标为 <code>2</code>，且漏抽了改进型 CLOCK 的教材口径字段。',
+        label: '故障拦截演练 · OCR 脏数据 + 歧义口径缺失',
         spec: { schema_version: '1.0', domain: 'OS_PAGE_REPLACEMENT', policy: 'ENHANCED_CLOCK', capacity: 3, refs: [{page:'O',w:0},{page:2,w:2}] }
+      },
+      oos_tcp: {
+        excerpt: '<strong>超界演练（模拟框选《计算机网络》PPT）：</strong>“TCP Reno 连接在 cwnd=16 时收到 3 个冗余 ACK，进入快恢复阶段，求 ssthresh 与后续 4 个 RTT 的 cwnd 曲线。”',
+        label: '超界诚实拒答演练 · 非已安装插件域',
+        spec: { schema_version: '1.0', domain: 'TRANSPORT_PROTOCOL_FSM', policy: 'TCP_RENO', capacity: 3, refs: [1,2,3] }
       }
     };
 
-    let currentSpec = JSON.parse(JSON.stringify(PRESETS.tc01_k3.spec));
+    let currentSpec = JSON.parse(JSON.stringify(PRESETS.tc01_k4.spec));
     let currentResult = simulate(currentSpec);
-    let cursor = -1; // -1 = initial empty state, 0..len-1 = executed step
+    let cursor = -1;
     let poeStats = { correct: 0, wrong: 0 };
 
+    const slideExcerpt = document.getElementById('slideExcerpt');
     const irEditor = document.getElementById('irEditor');
     const irDiagnostics = document.getElementById('irDiagnostics');
     const seqStrip = document.getElementById('seqStrip');
     const framesRow = document.getElementById('framesRow');
+    const framesCaption = document.getElementById('framesCaption');
     const stepExplain = document.getElementById('stepExplain');
     const labStats = document.getElementById('labStats');
     const invList = document.getElementById('invList');
@@ -1855,25 +1958,30 @@
 
     function renderLab() {
       if (!currentResult.ok) {
-        labStatusTag.className = 'tag tag-bad';
-        labStatusTag.textContent = `已拦截 ${currentResult.validation.errors.length} 个错误`;
+        const isOos = currentResult.validation.errors.some((e) => e.code === 'OUT_OF_SCOPE_DOMAIN');
+        labStatusTag.className = isOos ? 'tag tag-warn' : 'tag tag-bad';
+        labStatusTag.textContent = isOos ? '超界诚实拒答（待 Plugin #2）' : `已拦截 ${currentResult.validation.errors.length} 个条件错误`;
         irDiagnostics.innerHTML = currentResult.validation.errors.map((e) =>
-          `<div class="callout callout-bad" style="margin:6px 0;padding:8px 10px;font-size:12px;"><strong><code>${escapeHtml(e.path)}</code> · ${escapeHtml(e.code)}</strong><br>${escapeHtml(e.message)}<br><span style="color:var(--text-muted);">修复提示：${escapeHtml(e.hint)}</span></div>`
+          `<div class="callout ${isOos ? 'callout-warn' : 'callout-bad'}" style="margin:6px 0;padding:8px 10px;font-size:12px;"><strong><code>${escapeHtml(e.path)}</code> · ${escapeHtml(e.code)}</strong><br>${escapeHtml(e.message)}<br><span style="color:var(--text-muted);">提示：${escapeHtml(e.hint)}</span></div>`
         ).join('');
         seqStrip.innerHTML = '';
         framesRow.innerHTML = '';
+        framesCaption.style.display = 'none';
         poeContainer.innerHTML = '';
         beladyBanner.innerHTML = '';
-        stepExplain.className = 'callout callout-bad';
-        stepExplain.textContent = '规格未通过校验，确定性内核已拒绝执行，避免产生静默误导性动画。请修改右侧 JSON 后点击「应用并重算」。';
-        labStats.innerHTML = '<span>无输出（Fail-Fast 保护生效）</span>';
-        invList.innerHTML = '<li><span>等待合法规格输入…</span><span class="tag tag-mute">未执行</span></li>';
+        stepExplain.className = isOos ? 'callout callout-warn' : 'callout callout-bad';
+        stepExplain.innerHTML = isOos
+          ? '<strong>诚实边界保护触发：</strong>检测到这是 <code>TRANSPORT_PROTOCOL_FSM</code>（传输层协议状态机）课件，超出了当前已加载的 1 号插件范围。SimuCanvas <strong>拒绝硬套错误模板或自由写一段未验证的 JS</strong>；该域已规划为复赛 <strong>Plugin #2</strong>。'
+          : '<strong>Fail-Fast 保护生效：</strong>透明条件单存在字段错误或教材口径歧义，内核已拒绝盲目渲染。请在右侧修正 JSON（如补充 <code>clock_variant</code>、把 <code>"O"</code> 改为 <code>0</code>）后点击「应用并重算」。';
+        labStats.innerHTML = isOos ? '<span>已安全拒答 · 零幻觉输出</span>' : '<span>等待人工确认/修正后执行</span>';
+        invList.innerHTML = '<li><span>未进入推演内核（保护生效）</span><span class="tag tag-mute">待机</span></li>';
         return;
       }
 
+      framesCaption.style.display = 'block';
       labStatusTag.className = 'tag tag-ok';
       labStatusTag.textContent = `校验通过 · ${currentResult.invariants.checks.filter((c) => c.ok).length}/7 不变量 OK`;
-      irDiagnostics.innerHTML = `<span style="color:var(--ok);font-weight:600;">✓ Schema 合法，无幻觉字段</span>`;
+      irDiagnostics.innerHTML = `<span style="color:var(--ok);font-weight:600;">✓ 透明条件单合法，已通过确定性内核预验证</span>`;
       stepExplain.className = 'callout';
 
       const refs = normalizeRefs(currentSpec.refs);
@@ -1881,8 +1989,7 @@
         let cls = 'seq-chip';
         if (i <= cursor) cls += currentResult.steps[i].hit ? ' done-hit' : ' done-fault';
         else if (i === cursor + 1) cls += ' current';
-        const wMark = r.w ? 'W' : '';
-        return `<div class="${cls}" title="步骤 t=${i}, 页 ${r.page}${r.w ? ' (写)' : ' (读)'}">${r.page}${wMark}</div>`;
+        return `<div class="${cls}" title="t=${i}, 页 ${r.page}${r.w ? ' (写)' : ' (读)'}">${r.page}${r.w ? 'W' : ''}</div>`;
       }).join('');
 
       const activeStep = cursor >= 0 ? currentResult.steps[cursor] : null;
@@ -1907,66 +2014,58 @@
         const wb = activeStep.wroteBack ? ' · <span class="tag tag-warn">脏页写回磁盘</span>' : '';
         stepExplain.innerHTML = `${badge}${wb} <strong>t=${activeStep.step} 访问页 ${activeStep.page}${activeStep.w ? '（写）' : '（读）'}</strong><br>${escapeHtml(activeStep.evictReason)}`;
       } else {
-        stepExplain.textContent = '初始状态：所有物理页框为空。点击「执行下一步」或在上方完成 POE 预测。';
+        stepExplain.textContent = '初始空态：请在上方完成一次 POE 预测，或点击「执行下一步 / 跑完本序列」观察可验证推演。';
       }
 
-      const doneSteps = cursor + 1;
       const curFaults = activeStep ? activeStep.faultCount : 0;
       const curHits = activeStep ? activeStep.hitCount : 0;
       const curWB = activeStep ? activeStep.dirtyWritebacks : 0;
       labStats.innerHTML = `
-        <span>进度: <strong>${doneSteps}/${refs.length}</strong></span>
+        <span>进度: <strong>${cursor + 1}/${refs.length}</strong></span>
         <span>缺页: <strong style="color:var(--bad);">${curFaults}</strong></span>
         <span>命中: <strong style="color:var(--ok);">${curHits}</strong></span>
         <span>脏页写回: <strong style="color:var(--warn);">${curWB}</strong></span>
         <span>整题终值: ${currentResult.summary.faults} 缺页 / ${currentResult.summary.dirty_writebacks} 写回</span>
-        <span>POE 正确: ${poeStats.correct}/${poeStats.correct + poeStats.wrong}</span>
+        <span>POE 预测: ${poeStats.correct}/${poeStats.correct + poeStats.wrong}</span>
       `;
 
-      // Show Belady check automatically for FIFO
       if (currentSpec.policy === 'FIFO' && currentSpec.capacity >= 3 && currentSpec.capacity <= 4) {
         const altCap = currentSpec.capacity === 3 ? 4 : 3;
         const altRes = simulate({ ...currentSpec, capacity: altCap });
         if (altRes.ok) {
           const f3 = currentSpec.capacity === 3 ? currentResult.summary.faults : altRes.summary.faults;
           const f4 = currentSpec.capacity === 4 ? currentResult.summary.faults : altRes.summary.faults;
-          if (f4 > f3) {
-            beladyBanner.innerHTML = `<div class="callout callout-warn" style="margin:10px 0 0;padding:8px 12px;font-size:12.5px;"><strong>⚡ 检测到 Belady 异常：</strong>同一序列下 <code>k=3</code> 缺页 <strong>${f3}</strong> 次，增大到 <code>k=4</code> 反而升至 <strong>${f4}</strong> 次！</div>`;
-          } else {
-            beladyBanner.innerHTML = '';
-          }
+          beladyBanner.innerHTML = f4 > f3
+            ? `<div class="callout callout-warn" style="margin:10px 0 0;padding:8px 12px;font-size:12.5px;"><strong>⚡ 条件对照发现反例（Belady 异常）：</strong>同序列下 <code>k=3</code> 缺页 <strong>${f3}</strong> 次，扩至 <code>k=4</code> 反而升至 <strong>${f4}</strong> 次。</div>`
+            : '';
         }
       } else if (currentSpec.policy === 'ENHANCED_CLOCK') {
         const otherVar = currentSpec.clock_variant === 'FOUR_PASS_CLEAR_R_ON_PASS2' ? 'TWO_PASS_UNIFIED_SWEEP' : 'FOUR_PASS_CLEAR_R_ON_PASS2';
         const altRes = simulate({ ...currentSpec, clock_variant: otherVar });
-        if (altRes.ok && (altRes.summary.faults !== currentResult.summary.faults || altRes.summary.dirty_writebacks !== currentResult.summary.dirty_writebacks)) {
-          beladyBanner.innerHTML = `<div class="callout callout-warn" style="margin:10px 0 0;padding:8px 12px;font-size:12.5px;"><strong>⚠ 口径差异提醒：</strong>当前口径得 <strong>${currentResult.summary.faults} 缺页 / ${currentResult.summary.dirty_writebacks} 写回</strong>；若改用 <code>${escapeHtml(otherVar)}</code>，将变成 <strong>${altRes.summary.faults} 缺页 / ${altRes.summary.dirty_writebacks} 写回</strong>。</div>`;
-        } else beladyBanner.innerHTML = '';
+        beladyBanner.innerHTML = altRes.ok && (altRes.summary.faults !== currentResult.summary.faults || altRes.summary.dirty_writebacks !== currentResult.summary.dirty_writebacks)
+          ? `<div class="callout callout-warn" style="margin:10px 0 0;padding:8px 12px;font-size:12.5px;"><strong>⚠ 教材口径对照提醒：</strong>当前口径得 <strong>${currentResult.summary.faults} 缺页 / ${currentResult.summary.dirty_writebacks} 写回</strong>；切换为 <code>${escapeHtml(otherVar)}</code> 则变为 <strong>${altRes.summary.faults} 缺页 / ${altRes.summary.dirty_writebacks} 写回</strong>。</div>`
+          : '';
       } else beladyBanner.innerHTML = '';
 
-      // POE prediction prompt
       if (poeToggle.checked && cursor + 1 < refs.length) {
         const nx = refs[cursor + 1];
         poeContainer.innerHTML = `<div class="poe-box">
-          <strong>POE 先预测再执行（t=${cursor + 1}，即将访问页 <code>${nx.page}</code>${nx.w ? ' [写]' : ' [读]'}）：</strong>
+          <strong>POE 预测（t=${cursor + 1}，即将访问页 <code>${nx.page}</code>${nx.w ? ' [写]' : ' [读]'}）：</strong>
           <div class="poe-actions">
             <button type="button" class="btn btn-sm" data-poe="hit">预测：命中 (HIT)</button>
             <button type="button" class="btn btn-sm" data-poe="fault">预测：缺页 (FAULT)</button>
-            <span style="font-size:11.5px;color:var(--text-muted);">答对或答错都会立即进入该步并显示原因</span>
+            <span style="font-size:11.5px;color:var(--text-muted);">提交后内核立即验证并解释因果</span>
           </div>
         </div>`;
         poeContainer.querySelectorAll('button[data-poe]').forEach((b) => {
           b.addEventListener('click', () => {
             const predHit = b.dataset.poe === 'hit';
-            const actualHit = currentResult.steps[cursor + 1].hit;
-            if (predHit === actualHit) poeStats.correct++; else poeStats.wrong++;
+            if (predHit === currentResult.steps[cursor + 1].hit) poeStats.correct++; else poeStats.wrong++;
             cursor++;
             renderLab();
           });
         });
-      } else {
-        poeContainer.innerHTML = '';
-      }
+      } else poeContainer.innerHTML = '';
 
       invList.innerHTML = currentResult.invariants.checks.map((c) =>
         `<li><span><code>${escapeHtml(c.id)}</code> ${escapeHtml(c.name)}</span><span class="tag ${c.ok ? 'tag-ok' : 'tag-bad'}">${c.ok ? 'PASS' : 'FAIL'}</span></li>`
@@ -1975,6 +2074,7 @@
 
     function loadPreset(key) {
       const p = PRESETS[key];
+      slideExcerpt.innerHTML = p.excerpt;
       currentSpec = JSON.parse(JSON.stringify(p.spec));
       labCaseLabel.textContent = p.label;
       irEditor.value = JSON.stringify(currentSpec, null, 2);
@@ -1992,24 +2092,16 @@
       });
     });
     document.getElementById('btnResetLab').addEventListener('click', () => { cursor = -1; poeStats = { correct: 0, wrong: 0 }; renderLab(); });
-    document.getElementById('btnStepLab').addEventListener('click', () => {
-      if (!currentResult.ok) return;
-      if (cursor + 1 < currentResult.steps.length) { cursor++; renderLab(); }
-    });
-    document.getElementById('btnRunAllLab').addEventListener('click', () => {
-      if (!currentResult.ok) return;
-      cursor = currentResult.steps.length - 1;
-      renderLab();
-    });
+    document.getElementById('btnStepLab').addEventListener('click', () => { if (currentResult.ok && cursor + 1 < currentResult.steps.length) { cursor++; renderLab(); } });
+    document.getElementById('btnRunAllLab').addEventListener('click', () => { if (currentResult.ok) { cursor = currentResult.steps.length - 1; renderLab(); } });
     poeToggle.addEventListener('change', renderLab);
     document.getElementById('btnApplyIr').addEventListener('click', () => {
       try {
-        const parsed = JSON.parse(irEditor.value);
-        currentSpec = parsed;
+        currentSpec = JSON.parse(irEditor.value);
         currentResult = simulate(currentSpec);
         cursor = -1;
         poeStats = { correct: 0, wrong: 0 };
-        labCaseLabel.textContent = '自定义编辑规格（已实时校验）';
+        labCaseLabel.textContent = '自定义编辑条件单（已实时重验）';
         renderLab();
       } catch (err) {
         labStatusTag.className = 'tag tag-bad';
@@ -2018,7 +2110,7 @@
       }
     });
 
-    loadPreset('tc01_k3');
+    loadPreset('tc01_k4');
   </script>
 </body>
 </html>
