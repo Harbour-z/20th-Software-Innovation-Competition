@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT 与 Gemini 选题对照｜AI 赋能学习生产力 · 西北区域赛</title>
+<meta name="description" content="对照两份调研报告里的 42 个任务和 12 套蓝图，比较多模态笔记、算法课堂、论文、实验及其他备选路线。">
+<style>:root{--bg:#f8f9f6;--ink:#152d35;--body:#38505a;--quiet:#556a73;--line:#d5dfdd;--green:#066951;--blue:#454ca2;--gold:#a26027;--soft:#e8f4ed;--hero:#122c36;--light:#e9eff0;--paper:#fff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.8 system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+.wrap{width:min(1140px,91%);margin:auto}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration:underline}
+small{font-size:13px;line-height:1.7;color:var(--quiet)}
+p{color:var(--body);margin:10px 0 15px}
+p b,dd b{color:var(--ink)}
+h1,h2,h3{line-height:1.35;margin:0;text-wrap:pretty}
+h2{font-size:clamp(24px,2.45vw,34px);letter-spacing:-.035em}
+h3{font-size:20px}
+code,pre,.mono,.number{font-family:var(--mono)}
+code{font-size:.93em}
+button,input,select{border:1px solid #bfcfce;background:white;padding:8px 14px;color:var(--ink);font:inherit;font-size:14px;line-height:1.65;border-radius:7px;max-width:100%}
+button,select,summary{cursor:pointer}
+button:hover,select:hover{background:#eaf1f1;border-color:#83ada3}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+button:disabled{cursor:default;opacity:.6}
+:focus-visible{outline:3px solid #d5823b;outline-offset:4px}
+[id]{scroll-margin-top:87px}
+[hidden],.controls{display:none!important}
+.ready .controls{display:flex!important}
+.between,.topbar,nav,.brand,.eyebrow,.actions,.notice,.controls,.legend,.bar,.answers{display:flex;align-items:center;gap:12px}
+.topbar,.between,.notice,.mapbar{justify-content:space-between}
+.between,.eyebrow,.actions,.controls,.notice,.legend,.answers{flex-wrap:wrap}
+header{position:sticky;top:0;background:rgba(248,249,246,.98);z-index:9;border-bottom:1px solid var(--line)}
+.topbar{min-height:67px}
+.topbar a,.actions a,.gref,.mref,.ref,.source,.reports a,.matrixhead a{text-decoration:none}
+.topbar a:hover,.gref:hover,.mref:hover,.source:hover,.reports a:hover,.matrixhead a:hover{text-decoration:underline}
+.brand{color:var(--ink);font-weight:750;letter-spacing:.04em;font-size:17px;gap:9px}
+nav{gap:25px}
+nav a,.back{font-size:14px;color:var(--body)}
+.back{color:var(--green);font-weight:650}
+.cover{background:var(--hero);color:#f7fbf8}
+.hero,.duo,.matrix>div,.pairbody,.selector article,.recipe,.steps,.sources,.lead,.auditlist article,.ties{display:grid;gap:22px}
+.hero{grid-template-columns:1.12fr 1fr;gap:5%;padding:47px 0 52px;align-items:center}
+.eyebrow{font-size:13px;font-weight:540;gap:8px 16px;color:#c2dada;letter-spacing:.04em}
+.eyebrow span:first-child{border-left:3px solid #95e9c7;padding-left:10px}
+.hero h1{font-size:clamp(36px,4.35vw,61px);line-height:1.2;margin:20px 0 16px;letter-spacing:-.025em;font-weight:740}
+.hero h1 span{color:#96e4c7}
+.hero p{margin:0 0 27px;color:#cddee0}
+.flow svg{width:100%;display:block}
+.actions a{font-size:15px;padding:10px 18px;border-radius:7px;color:white;border:1px solid #719192}
+.actions a:first-child{background:#a1e8cd;border-color:#a1e8cd;color:#123c35;font-weight:650}
+.actions a:hover{box-shadow:0 0 0 2px #d2fbe2}
+.lead{grid-template-columns:150px 1fr;gap:36px;margin:44px 0 30px}
+.marker,.cap,.label,.flag{line-height:1.65;font-size:14px;color:var(--green);font-weight:710;letter-spacing:.05em}
+.marker{font-size:17px;padding-top:4px}
+.marker:before,.cap:before{content:'';display:inline-block;width:9px;height:9px;margin-right:9px;background:var(--green);transform:rotate(45deg);vertical-align:2px}
+.lead h2{font-size:clamp(22px,2vw,28px)}
+.lead p:last-child,.pairbody p:last-child,.smallcards p,.note p,.weights p,.reply p:last-child{margin-bottom:0}
+.notice{padding:14px 22px;border:1px solid #e9d9b1;background:#fff6df;border-radius:8px;font-size:15px;color:#685025}
+.notice b{font-family:var(--mono);font-size:17px}
+.ref{display:inline-block;background:#e7efee;color:#1a5154;border-radius:4px;letter-spacing:0;font-size:12px;vertical-align:middle;line-height:1.65;margin:2px 3px;padding:1px 6px}
+.ref:hover{background:#c5e1d9}
+section{border-top:1px solid #c4d3d1;margin:58px 0 0;padding-top:43px}
+.cap{margin-bottom:9px}
+.intro{max-width:880px;margin:14px 0 25px}
+.matrix,.pairs,.selector,.lab,.weights{border:1px solid var(--line);background:#fff;border-radius:12px}
+.matrix,.pairs{overflow:hidden}
+.matrix>div{grid-template-columns:16% 1fr 1fr;padding:17px 23px;border-bottom:1px solid var(--line);font-size:15px}
+.matrix>div:last-child,.pair:last-of-type{border-bottom:none}
+.matrix .matrixhead,.guide{background:#eaf0ef;font-weight:bold}
+.matrix p{margin:0}
+.g,.gref{color:var(--green)}
+.m,.mref{color:var(--blue)}
+.duo,.pairbody{grid-template-columns:repeat(2,minmax(0,1fr))}
+.smallcards,.post,.reports{margin-top:21px}
+.smallcards>div,.reports>div,.sheets>div,.steps>div,.recipe>div{padding:22px;border-radius:10px}
+.smallcards>div:first-child,.reports>div:first-child{background:#e0f1e8}
+.smallcards>div:last-child,.reports>div:last-child{background:#eaeefb}
+.smallcards,.post,.reports,.choice,.note,.steps,.recipe,.lab,.weights,.auditlist{font-size:15px}
+.switch{display:flex;gap:6px;flex-wrap:wrap}
+.switch button{font-weight:560}
+.mapbar{margin-top:20px}
+.mapbar input{width:270px}
+.mapbar+.between{margin:9px 0}
+.link{border:0;background:none;padding:4px;color:var(--green);font-weight:600}
+summary{list-style:none;color:var(--ink);display:flex;gap:15px;font-weight:640;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'＋';font-weight:400;color:var(--quiet);font-size:18px;margin-left:auto;line-height:1}
+details[open]>summary:after{content:'−'}
+.pair{border-bottom:1px solid var(--line)}
+.pair summary,.guide{display:grid;align-items:center;grid-template-columns:58px 1fr 1.3fr 2fr 23px;gap:12px;font-size:15px;padding:16px 20px}
+.guide{padding-block:11px;font-size:13px}
+.pair .mono{font-size:14px}
+.pair summary .g{font-size:14px;font-weight:500}
+.type{font-size:12px;letter-spacing:.05em;text-align:center;max-width:51px;padding:2px 8px;border-radius:5px}
+.k0{background:#e4f5eb;color:#14604c}.k1{background:#e8eef4;color:#304c68}.k2{background:#edeafb;color:#59458f}.k3{background:#fff0d6;color:#854b10}
+.pair summary:hover,.pair[open] summary{background:#f0f5f5}
+.pairbody{padding:22px;gap:17px 30px;font-size:15px}
+.pairbody p{margin:4px 0 10px}
+.gref,.mref{font-weight:630;display:inline-block;font-size:14px;margin-right:8px}
+.advice{grid-column:1/-1;padding:12px 18px;background:#f6f8f4;border-left:3px solid #70ad9a}
+.advice b,.note b{margin-right:12px}
+#empty{padding:5px 24px}
+.selector{padding:24px}
+.selector .switch{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.selector article{grid-template-columns:1fr 1.75fr;gap:35px;margin-top:22px}
+.choice h3{font-size:26px;margin:8px 0 10px}
+.chain{color:var(--blue);font-weight:610;font-size:14px}
+dl{margin:0;display:grid;grid-template-columns:70px 1fr;gap:12px}
+dt{font-weight:bold}dd{margin:0;color:var(--body)}
+.note{margin-top:20px;padding:16px 20px;background:#f5f0e1;color:#584a2d;border-radius:8px}
+.recipe,.steps,.sources{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.recipe>div,.steps>div{border:1px solid var(--line);background:#fff;color:var(--body)}
+.recipe span,.steps>div>b{font:600 14px/1.7 var(--mono);color:#486363}
+.recipe b{display:block;margin:5px 0 8px;font-size:17px}
+.date{white-space:nowrap}
+.lab{margin-top:20px;background:#eaf0ef;padding:28px;border-color:#ccdcd9}
+.lab h3{font-size:23px}
+.sheets{margin:18px 0;gap:16px}
+.sheets>div{background:white;min-width:0;border-top:3px solid var(--blue)}
+.sheets>div:last-child{border-color:var(--green)}
+pre{white-space:pre-wrap;margin:10px 0;font-size:16px;line-height:1.65;color:#1a3a44}
+.quiz{margin-top:12px}.answers{gap:7px}
+.reply{margin-top:15px;padding:19px;background:#12323d;color:#b6f1d5;border-radius:9px}
+.reply p,.reply label{color:#f3f7f6}
+.reply select{padding:3px 9px}
+#trajectory{font-family:var(--mono);font-size:14px;margin:12px 0 0;color:#e6f3f3}
+#trajectory b{color:#ffe29f}
+#bench{border-block:1px solid #c3d5d1;margin:20px 0 12px;padding:15px 0}
+#bench p{font-size:14px}
+.benchgrid{margin-bottom:14px;font-size:14px;border-radius:7px;overflow:hidden}
+.benchgrid>div{display:grid;grid-template-columns:2.15fr 1.3fr repeat(3,1fr);align-items:center;background:#fff;gap:5px;padding:8px 15px;font-variant-numeric:tabular-nums}
+.benchgrid>div:nth-child(odd){background:#f7f9f9}
+.benchgrid>div:first-child{background:#254855;color:white}
+.benchgrid>div:nth-child(3)>:nth-child(4),.benchgrid>div:nth-child(5)>:nth-child(5){color:#aa401a;font-weight:750}
+.weights{padding:24px}
+.weights>.between{flex-wrap:nowrap;margin-bottom:12px}
+.weights strong{flex:0 0 165px}
+.bar{flex:1;gap:0;border-radius:5px;overflow:hidden;text-align:center}
+.bar b{color:white;padding:4px 0}
+.legend{justify-content:center;gap:9px 18px;margin:16px 0;font-size:13px}
+.legend b:before{content:'';display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
+.legend b:nth-child(1):before,.bar b:nth-child(1){background:#12634f}
+.legend b:nth-child(2):before,.bar b:nth-child(2){background:#306588}
+.legend b:nth-child(3):before,.bar b:nth-child(3){background:#524b8b}
+.legend b:nth-child(4):before,.bar b:nth-child(4){background:#95562d}
+.auditlist article{grid-template-columns:85px 1fr;padding:27px 0;border-bottom:1px solid var(--line)}
+.auditlist article:last-child{border:none;padding-bottom:0}
+.auditlist p:last-child{margin-bottom:0}
+.flag{padding-top:2px}
+.math{background:#edf1f5;border-radius:8px;padding:13px 18px}
+.ties{gap:8px;grid-template-columns:repeat(auto-fit,minmax(163px,1fr));font-size:14px}
+.ties span{padding:8px 10px;background:white}.ties b{display:block;color:var(--blue)}
+.steps h3{margin-top:8px;color:var(--ink)}
+.steps strong{font-size:14px;color:var(--green)}
+.reports a{margin-right:17px}
+.sources{gap:0 22px;margin:20px 0}
+.source{display:block;padding:12px 0;font-size:14px;border-bottom:1px solid var(--line)}
+footer{margin:50px 0 30px;font-size:14px;color:var(--quiet);border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:980px){
+nav{gap:14px}.brand{font-size:15px}nav a,.back{font-size:13px}
+.hero{gap:2%}.eyebrow{font-size:12px}.actions a{font-size:14px;padding:10px 13px}
+.lead{grid-template-columns:120px 1fr;gap:15px}
+.pair summary,.guide{grid-template-columns:50px 1.2fr 1.55fr 2fr 16px;gap:8px;padding-inline:15px}
+.recipe>div,.steps>div,.smallcards>div{padding:17px}.notice{gap:3px 16px}
+}
+@media(max-width:810px){
+.topbar{flex-wrap:wrap;padding-block:9px;gap:8px}nav{order:3;width:100%;justify-content:space-between;gap:7px}
+[id]{scroll-margin-top:103px}
+.hero{grid-template-columns:1.18fr 1fr}.hero h1{font-size:35px}.hero p{font-size:14px}
+.lead{grid-template-columns:1fr;gap:12px}.marker{font-size:14px}
+.matrix>div{padding:14px;gap:14px}.selector article{grid-template-columns:1fr;gap:5px}
+.steps,.recipe{grid-template-columns:1fr}.sources{grid-template-columns:1fr 1fr}
+.auditlist article{grid-template-columns:60px 1fr;gap:9px}
+.guide{display:none}.pair summary{grid-template-columns:52px minmax(0,1fr) 18px;gap:6px}.pair summary:after{grid-row:1;grid-column:3}.pair summary .g,.pair summary span:nth-child(3){grid-column:2}
+.comp,.pairbody,.sheets{gap:15px}
+}
+@media(max-width:680px){
+body{font-size:15px}
+.hero,.duo,.matrix>div,.pairbody,.sources,.auditlist article{grid-template-columns:1fr}
+.hero{gap:23px;padding:30px 0 24px}.hero h1{font-size:clamp(32px,9.6vw,46px);margin:14px 0}
+.eyebrow{gap:4px 10px}.eyebrow span:last-child{padding-left:13px}.hero p{margin-bottom:19px}
+.flow{width:min(360px,98%);margin:auto}
+.actions{gap:8px}.actions a{font-size:13px;padding:10px 12px}
+.lead{margin:24px 0}.notice{padding:14px;font-size:14px}
+section{padding-top:28px;margin-top:36px}.intro{margin:12px 0 20px}
+h3{font-size:18px}.matrix>div{gap:10px;padding:17px}.matrix>div>b{font-size:17px}.matrix p:before{display:block;font-size:13px;font-weight:700}.matrix p:first-of-type:before{content:'GPT';color:var(--green)}.matrix p:last-of-type:before{content:'Gemini';color:var(--blue)}
+.matrix .matrixhead{display:none}
+.mapbar input{width:100%}.mapbar+.between{gap:3px}
+.pairbody,.selector,.lab,.weights,.smallcards>div,.reports>div,.sheets>div,.steps>div,.recipe>div{padding:16px}
+.pair summary{padding:13px 12px}.pair summary .g{font-size:13px}.pair summary .mono{font-size:13px}
+dl{grid-template-columns:1fr;gap:4px}dt:not(:first-child){margin-top:8px}
+button{padding:8px 11px;font-size:13px}.lab .between{gap:6px}
+#cases button{flex:1;padding:7px 3px;font-size:13px;white-space:nowrap}
+pre{font-size:14px}.answers{display:grid;width:100%;grid-template-columns:1fr 1fr}
+.reply{padding:12px}.benchgrid{font-size:12px}
+.benchgrid>div{padding:8px;grid-template-columns:1.9fr 1.3fr .83fr .83fr .83fr;gap:4px;line-height:1.5}
+.weights>.between{display:block}.bar{margin-top:6px}.legend{justify-content:flex-start;gap:6px 10px}.note{padding:15px}
+.auditlist article{padding-block:20px}
+}
+@media(max-width:400px){nav{gap:5px}nav a{font-size:12px}.actions a{font-size:12px;padding:9px 8px}.brand{font-size:14px}.back{font-size:12px}.pair summary{grid-template-columns:45px minmax(0,1fr) 16px}.type{padding-inline:5px}}
+@media(max-width:355px){nav{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}[id]{scroll-margin-top:126px}}
+@media print{
+@page{margin:15mm}
+body,.matrix>div,.pairbody,.selector article,.note,.auditlist,.steps,.lab,.recipe{font-size:10pt;line-height:1.55}
+body{print-color-adjust:exact;background:white}.wrap{width:100%}
+header,.actions,.ready .controls,.controls,footer{display:none!important}
+.cover{background:white;color:var(--ink)}.hero{padding:0;display:block}.hero span,.hero p{color:var(--ink)}.hero h1{font-size:25pt}.hero h1 br,.flow{display:none}
+section{margin-top:22px;padding-top:15px}
+h2,h3,summary{break-after:avoid}
+.matrix>div,.pair,.choice,.steps>div,.auditlist article,.sheets,.benchgrid,.note,.weights,.recipe,.lead{break-inside:avoid}
+.matrix,.pairs,.selector,.lab,.weights{overflow:visible}
+.choices,.selector article{display:block}.selector article{padding:10px 0;border-top:1px solid var(--line)}
+.bar,.sources{break-inside:avoid}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap topbar">
+<a class="brand" href="#top"><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path fill="#12765f" d="M1 3h21l-9 24H1z"/><path fill="#4656af" d="M24 3h9v24H15z"/><path fill="#f8f9f5" d="M9 13h16v4H9z"/></svg>选题对照手册</a>
+<nav><a href="#side">总览</a><a href="#map">逐项配对</a><a href="#shortlist">选型</a><a href="#trial">融合演示</a><a href="#audit">证据核查</a><a href="#plan">行动计划</a></nav>
+<a class="back" href="#sources">原文与来源 ↗</a>
+</div></header>
+<main>
+<div class="cover">
+<div class="wrap hero">
+<div>
+<div class="eyebrow"><span>第二十届全国大学生软件创新大赛</span> <span>西北区域赛 · 2026.12.31</span></div>
+<h1>GPT 与 Gemini<br>选题对照<span>与融合建议</span></h1>
+<p>AI 赋能学习生产力 · 面向移动终端的场景创新</p>
+<div class="actions"><a href="#shortlist">按团队资源选方向 ↓</a><a href="#trial">体验课堂纠错 →</a></div>
+</div>
+<div class="flow">
+<svg viewBox="0 0 470 275" role="img" aria-label="GPT 的 42 个学习任务与 Gemini 的 12 个产品蓝图汇入共同的课堂问题，最终需要独立验证。">
+<defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle fill="#b7dacc" opacity=".3" cx="2" cy="2" r="1"/></pattern></defs>
+<rect x="0" y="0" width="470" height="275" fill="url(#grid)"/>
+<g fill="none" stroke-width="2"><path stroke="#84e9c7" d="M173 65C255 65 196 137 277 137"/><path stroke="#bcc5ff" d="M173 211C255 211 196 137 277 137"/><circle cx="244" cy="137" r="7" fill="#f7db8c" stroke="#183141"/></g>
+<g fill="#172f39"><rect x="12" y="19" width="164" height="92" rx="10" stroke="#7ce7c8"/><rect x="12" y="165" width="164" height="92" rx="10" stroke="#acbcff"/></g>
+<g class="number" font-weight="600" font-size="36"><text x="27" y="65" fill="#84e9c7">42</text><text x="27" y="211" fill="#bcc5ff">12</text></g>
+<g font-size="16" font-weight="bold"><text x="85" y="62" fill="#84e9c7">GPT</text><text x="85" y="208" fill="#bcc5ff">Gemini</text></g>
+<g font-size="14" fill="#eff7f6"><text x="29" y="90">任务 · 谁在哪一步卡住</text><text x="29" y="236">蓝图 · 软件如何介入</text></g>
+<rect x="275" y="70" width="181" height="135" rx="12" fill="#fff2cc"/>
+<g fill="#172f39" text-anchor="middle"><text x="365" y="99" font-size="13">建议先试</text><text x="365" y="133" font-weight="bold" font-size="23">条件对照笔记</text>
+<path d="M298 148H433" stroke="#b7ae95"/><text x="365" y="176" font-size="14">找原文 → 验条件 → 独做</text></g>
+</svg>
+</div>
+</div></div>
+<div class="wrap">
+<div class="lead"><div class="marker">先看结论</div><div><h2>笔记和课件对不上，AI 该改哪一行？</h2>
+<p>建议把你的多模态笔记做成<b>「条件对照笔记」</b>。学生圈出有疑问的一行，AI 找回对应的课件和讲解。若识别有误，就修正转写。若两套写法的前提不同但都成立，就并排保留。若笔记混用了两套写法，就让学生用反例验证。材料缺失时，先请学生补充。</p>
+<p>假设能找到算法课同学和助教，首选 <a href="#trial">GPT A1「漏一行」与 Gemini #01、#02、#10 的精简组合</a>。若只有 Web 团队和课程报告样本，优先试 <a href="#opt2">B1「改稿哨兵」与 #05、#11</a>。这些建议基于两份报告，尚未经过团队访谈或学生试用。</p></div></div>
+<div class="notice"><span>西北初赛　<b>2027.01.15　18:00</b></span><span>报名与作品提交同时截止　·　必交项目计划书 <a class="ref" target="_blank" rel="noopener noreferrer" href="https://staticfile.eduplus.net/athena/richText/6cca98d671884a8b8054425fa421f5b6.pdf" title="西北通知 · 第 2–5 页，赛程、材料和直推">西北</a></span></div>
+<section id="side">
+<div class="cap">01　/　两份报告各回答了什么</div>
+<h2>一个从学习任务出发，一个从产品能力出发</h2>
+<p class="intro">GPT 的卡片粒度较小，Gemini 的一套蓝图常包含多个任务。42 和 12 是原报告的条目数，直接相加会重复计算。以下按同一问题对照。</p>
+<div class="matrix">
+<div class="matrixhead"><b>比较维度</b><a class="g" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html" target="_blank" rel="noopener">GPT 原报告 ↗</a><a class="m" href="./AI赋能学习生产力-西北赛区选题调研-gemini.html" target="_blank" rel="noopener">Gemini 原报告 ↗</a></div>
+<div><b>优先候选</b><p>优先推荐 A1 漏一行、C1 先画再测、E1 离场前。七个方向各有六张卡，七题有详细推演。</p><p>路线图重点列出 #02 跨学期笔记、#11 论断核验、#12 论文对源码、#10 交互仿真、#03 逐步推导。默认雷达图选 #02、#11、#10。</p></div>
+<div><b>多模态笔记</b><p>从当堂疑问切入，让记录支持理解。演示只验证了一个算法模板族，没展示长期积累的价值。</p><p>从跨学期概念变化切入，设计个人时间线、版本对照与间隔回忆。更接近长期产品，但要获得多期材料和长期使用数据。</p></div>
+<div><b>交互与设备</b><p>手机标记、相机、传感器及实地补录让移动场景自然成立。若同时做跨端和识别，原生开发压力会上升。</p><p>Web 适合并排阅读、画布和调试，试用入口简单。若只展示桌面问答，仍需说明移动场景贡献。硬件能力和离线模型有兼容成本。</p></div>
+<div><b>技术与测试</b><p>限制输入范围，用可执行规则定位反例。可立即复算，但没有真实课堂 OCR、转写和检索效果。</p><p>提出语义差异、符号核验、浏览器端推理、多人同步等实现途径。识别率、帧率和延迟属于待测目标，架构清单不能替代测试。</p></div>
+<div><b>可采信的依据</b><p>有 22 项产品对照、62 条来源索引和一项限定范围的枚举测试。标题检索能提示相似题名，不能说明评委为何给奖。</p><p>每条蓝图有演示和评估设想，适合拆工程任务。评分依赖预设标签，部分竞品判断、论文解读和通用保证需另查。</p></div>
+</div>
+<div class="duo smallcards"><div><h3>从 GPT 借什么</h3><p>把研究问题缩到一件能重复观察的事情。例如“学生能否回到正确的讲解片段，次日还会不会犯同一种错”。</p></div><div><h3>从 Gemini 借什么</h3><p>把 AI 的判断做成可操作的界面。把两份材料并排、标出不确定的符号，让学生选择提示深度，改动影响可预览。</p></div></div>
+</section>
+<section id="map">
+<div class="cap">02　/　完整配对表</div>
+<h2>12 套蓝图，对应哪些具体任务？</h2>
+<p class="intro">以 Gemini 编号为主索引。4 组目标接近，6 组可以借用彼此的机制，另 2 组有相对独立的新目标。35 张 GPT 卡有邻近方案，另 7 张单列。配对是本次编辑判断，同一张卡可多次出现。展开行查看取舍及原文。</p>
+<div class="mapbar controls"><div class="switch" id="filters"><button data-kind="全部" aria-pressed="true">全部</button><button data-kind="同题" aria-pressed="false">同题 4</button><button data-kind="互补" aria-pressed="false">互补 6</button><button data-kind="新增" aria-pressed="false">Gemini 新增 2</button><button data-kind="独立" aria-pressed="false">GPT 独立 7</button></div><input type="search" id="search" aria-label="检索配对表" placeholder="搜编号、名称或关键词"></div>
+<div class="between controls"><small id="results" aria-live="polite"></small><button class="link" id="expand">展开当前结果 ＋</button></div>
+<div class="pairs">
+<div class="guide"><span>关系</span><span>学习任务</span><span class="m">Gemini 蓝图</span><span class="g">GPT 邻近选题</span></div>
+<details class="pair" data-kind="同题" id="pair01">
+  <summary><span class="type k0">同题</span><b>课堂记录纠错</b><span class="mono m">#01 LectureSync</span><span class="g">A1 漏一行 · A3 听错一个字</span></summary>
+  <div class="pairbody"><div><strong class="m">Gemini 的方案</strong><p>把课件、录音和笔记绑定到时间点，一处改词后找出所有受影响的摘要与卡片。</p><a class="mref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gemini.html#idea-01">#01 LectureSync ↗</a></div>
+  <div><strong class="g">GPT 的邻近任务</strong><p>A3 先核对否定词和单位，A1 再检查学生是否抄混了一步。原声相近不代表意思相同。</p><a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-A1">A1 漏一行 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-A3">A3 听错一个字 ↗</a></div>
+  <div class="advice"><p><b>取舍</b>保留回听和影响预览。改一个词时列出受影响的片段，逐项确认并允许撤销，避免错改整章。</p><p><b>验证</b>同一批带错词的短讲，对比单纯时间书签，记录定位时间、漏检和误改。</p></div></div></details><details class="pair" data-kind="互补" id="pair02">
+  <summary><span class="type k1">互补</span><b>跨学期资料对读</b><span class="mono m">#02 ChronoNotebook</span><span class="g">B1 改稿哨兵 · B2 旧课借一步 · B3 一符两义 · B5 观点考古 · B6 资料减负试验</span></summary>
+  <div class="pairbody"><div><strong class="m">Gemini 的方案</strong><p>从旧笔记找前置知识，突出新旧材料中假设的变化，再按记忆进度安排回忆。</p><a class="mref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gemini.html#idea-02">#02 ChronoNotebook ↗</a></div>
+  <div><strong class="g">GPT 的邻近任务</strong><p>GPT 把找旧例、辨认符号、追溯观点和修订报告分成小任务，便于分别测，缺少统一的长期入口。</p><a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-B1">B1 改稿哨兵 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-B2">B2 旧课借一步 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-B3">B3 一符两义 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-B5">B5 观点考古 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-B6">B6 资料减负试验 ↗</a></div>
+  <div class="advice"><p><b>取舍</b>最贴近最初的 Notebook 构想。先做同一概念两份材料的条件对照，保存一张可复习的差异卡。延后跨四门课建库。</p><p><b>验证</b>同时放入表述不同但等价、条件不同、真正矛盾的例子。统计把兼容写法误报为冲突的比例。</p></div></div></details><details class="pair" data-kind="互补" id="pair03">
+  <summary><span class="type k1">互补</span><b>分步反馈与撤提示</b><span class="mono m">#03 StepSocrates</span><span class="g">C2 哪一步开始猜 · C3 换个条件呢 · C4 自己定提示 · A1 漏一行</span></summary>
+  <div class="pairbody"><div><strong class="m">Gemini 的方案</strong><p>把草稿转成数学表达式，尝试逐行核验。学生可选提示层级，之后独立做变式。</p><a class="mref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gemini.html#idea-03">#03 StepSocrates ↗</a></div>
+  <div><strong class="g">GPT 的邻近任务</strong><p>C2 只查约分丢失的条件，C4 控制提示力度，A1 检验已知算法模板。对通用证明的覆盖小。</p><a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-C2">C2 哪一步开始猜 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-C3">C3 换个条件呢 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-C4">C4 自己定提示 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-A1">A1 漏一行 ↗</a></div>
+  <div class="advice"><p><b>取舍</b>沿用分层提示，把“符号是否读对”和“推理是否成立”分成两次确认。定义域不全时先问，保留未知。</p><p><b>验证</b>分开报告识别误差与规则误判。固定总学习时间，次日换新题，记录不看提示时的正确率。</p></div></div></details><details class="pair" data-kind="同题" id="pair04">
+  <summary><span class="type k0">同题</span><b>术语与图表阅读</b><span class="mono m">#04 ContextBridge</span><span class="g">D1 术语试讲台 · D2 图注接龙 · D4 短语跟实验走 · D6 共译分歧簿</span></summary>
+  <div class="pairbody"><div><strong class="m">Gemini 的方案</strong><p>对陌生术语提供渐隐注释，点图例回到正文首次定义，把教材、论文和视频放到一起。</p><a class="mref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gemini.html#idea-04">#04 ContextBridge ↗</a></div>
+  <div><strong class="g">GPT 的邻近任务</strong><p>D1 要求学生自己解释，D2 追问分母与单位，D4 将词带回实物，D6 允许不同译法并列。</p><a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-D1">D1 术语试讲台 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-D2">D2 图注接龙 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-D4">D4 短语跟实验走 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-D6">D6 共译分歧簿 ↗</a></div>
+  <div class="advice"><p><b>取舍</b>先选十个多义词。答对新语境中的含义再淡出注释，允许手动显示。不要用阅读次数代替掌握度。</p><p><b>验证</b>双语全文与渐隐注释分别配等难材料，一周后更换图表，盲评口头解释是否正确。</p></div></div></details><details class="pair" data-kind="互补" id="pair05">
+  <summary><span class="type k1">互补</span><b>小组论证与证据</b><span class="mono m">#05 CiteForge</span><span class="g">A6 反方也在场 · E2 组会赌注 · E3 一张图两种解释 · E4 交叉答辩席 · E5 把批评变成试验 · B1 改稿哨兵</span></summary>
+  <div class="pairbody"><div><strong class="m">Gemini 的方案</strong><p>把讨论变成待证假设，让结论引用原文或表格，再以质疑者身份提出补证要求。</p><a class="mref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gemini.html#idea-05">#05 CiteForge ↗</a></div>
+  <div><strong class="g">GPT 的邻近任务</strong><p>GPT 特别关注反方观点、谁能复述队友模块、表格更新后哪些句子失效。</p><a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-A6">A6 反方也在场 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-E2">E2 组会赌注 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-E3">E3 一张图两种解释 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-E4">E4 交叉答辩席 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-E5">E5 把批评变成试验 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-B1">B1 改稿哨兵 ↗</a></div>
+  <div class="advice"><p><b>取舍</b>先绑定一句主张与一行数据。开启版本更替提醒，用户能驳回或修改，实时多人富文本编辑放到后期。</p><p><b>验证</b>在两版报告插入无关更改、单位变换和分母变化，对比普通搜索，数出真遗漏、误报与复核时间。</p></div></div></details><details class="pair" data-kind="同题" id="pair06">
+  <summary><span class="type k0">同题</span><b>中断后的学习接续</b><span class="mono m">#06 FlowRelay</span><span class="g">F1 续题签 · F3 离线分叉作业 · F5 纸上改，屏上找 · F6 共享实验台的交接</span></summary>
+  <div class="pairbody"><div><strong class="m">Gemini 的方案</strong><p>保存多份材料的阅读位置、问题和接续摘要，在不同屏幕恢复工作区，处理离线并发。</p><a class="mref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gemini.html#idea-06">#06 FlowRelay ↗</a></div>
+  <div><strong class="g">GPT 的邻近任务</strong><p>F1 用一次显式交接保存下一步，F3 关心前提被另一端改动，F5 处理重排，F6 关注实验配置。</p><a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-F1">F1 续题签 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-F3">F3 离线分叉作业 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-F5">F5 纸上改，屏上找 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-F6">F6 共享实验台的交接 ↗</a></div>
+  <div class="advice"><p><b>取舍</b>先恢复一个未决问题与两个原文位置。有分歧就呈现两版，不把文字合并成功等同于推理仍成立。</p><p><b>验证</b>对照云盘加一句手写书签，计时到首次正确修改。另测重复发送、删段及离线改动是否会覆盖原文。</p></div></div></details><details class="pair" data-kind="互补" id="pair07">
+  <summary><span class="type k1">互补</span><b>多语弱网课堂</b><span class="mono m">#07 PolyglotLite PWA</span><span class="g">G1 一机小组课 · G2 一节课三种说法 · G3 省流课件包 · G4 异步实验伙伴 · G5 本地例题工坊 · G6 换一种语言说我不会</span></summary>
+  <div class="pairbody"><div><strong class="m">Gemini 的方案</strong><p>把混合语言授课对应到规范书面术语，提前缓存学习包，弱网时仍能检索和自测。</p><a class="mref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gemini.html#idea-07">#07 PolyglotLite PWA ↗</a></div>
+  <div><strong class="g">GPT 的邻近任务</strong><p>G2、G3 最接近。G1 另问是否共用设备，G4–G6 关注远程交接、本地例题和匿名表达。</p><a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-G1">G1 一机小组课 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-G2">G2 一节课三种说法 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-G3">G3 省流课件包 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-G4">G4 异步实验伙伴 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-G5">G5 本地例题工坊 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-G6">G6 换一种语言说我不会 ↗</a></div>
+  <div class="advice"><p><b>取舍</b>有真实当地伙伴才把它当主线。先验证到底是术语、流量还是设备共用造成困难，三选一。</p><p><b>验证</b>和当地学生复现一节课，分别测首次下载量、断网完成率与跨语言作答正确率。</p></div></div></details><details class="pair" data-kind="互补" id="pair08">
+  <summary><span class="type k1">互补</span><b>实验现场查错</b><span class="mono m">#08 LabCopilot</span><span class="g">C1 先画再测 · E1 离场前 · F6 共享实验台的交接</span></summary>
+  <div class="pairbody"><div><strong class="m">Gemini 的方案</strong><p>从指导书建立数据表，校验单位、计算残差，在拆设备前发现值得重测的数据。</p><a class="mref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gemini.html#idea-08">#08 LabCopilot ↗</a></div>
+  <div><strong class="g">GPT 的邻近任务</strong><p>C1 关注预测与理解，E1 查现场记录是否足以复原，F6 关心下个小组能否接手。实验数据诊断是新贡献。</p><a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-C1">C1 先画再测 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-E1">E1 离场前 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-F6">F6 共享实验台的交接 ↗</a></div>
+  <div class="advice"><p><b>取舍</b>若有实验教师，优先做异常读数复核。只有手机时，改做预测与实测。保留原始读数，提示复核而不替学生改值。</p><p><b>验证</b>与同字段表单比较漏错数、误催和返工时间。若主张促进理解，另测新条件下的预测。</p></div></div></details><details class="pair" data-kind="同题" id="pair09">
+  <summary><span class="type k0">同题</span><b>口述反向教学</b><span class="mono m">#09 EchoFeynman</span><span class="g">C5 反向助教 · D1 术语试讲台 · E4 交叉答辩席 · F4 耳机里的空白</span></summary>
+  <div class="pairbody"><div><strong class="m">Gemini 的方案</strong><p>让学生讲给 AI 听，依据概念关系追问遗漏，把薄弱点连回原课件和口述片段。</p><a class="mref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gemini.html#idea-09">#09 EchoFeynman ↗</a></div>
+  <div><strong class="g">GPT 的邻近任务</strong><p>C5 只追一个误解，D1 换语言或新图，E4 换队友模块，F4 用耳机做间隔复述。</p><a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-C5">C5 反向助教 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-D1">D1 术语试讲台 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-E4">E4 交叉答辩席 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-F4">F4 耳机里的空白 ↗</a></div>
+  <div class="advice"><p><b>取舍</b>先做一轮四十秒口述和一个有出处的追问。让用户改转写。说话停顿只用于切段，不能判断能力。</p><p><b>验证</b>同等时间与看提纲复述比较，匿名评分新题中关键前提覆盖率，另记无关追问。</p></div></div></details><details class="pair" data-kind="互补" id="pair10">
+  <summary><span class="type k1">互补</span><b>可执行的课堂反例</b><span class="mono m">#10 SimuCanvas</span><span class="g">A1 漏一行 · C1 先画再测 · C3 换个条件呢</span></summary>
+  <div class="pairbody"><div><strong class="m">Gemini 的方案</strong><p>框选静态课件，转成受约束的仿真描述。先让学生预测，再单步看状态变化，寻找边界输入。</p><a class="mref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gemini.html#idea-10">#10 SimuCanvas ↗</a></div>
+  <div><strong class="g">GPT 的邻近任务</strong><p>A1 已有二分查找的计算样例，C1 通过实测对照预测，C3 让学生辨别条件变化。</p><a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-A1">A1 漏一行 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-C1">C1 先画再测 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-C3">C3 换个条件呢 ↗</a></div>
+  <div class="advice"><p><b>取舍</b>最适合做课堂展示。只做一种可验证的状态变化，附两种合法写法作负例。不要承诺任意截图都可执行。</p><p><b>验证</b>让同伴临场改条件。用独立参考程序核对输出，再让学生解释第一次分歧。</p></div></div></details><details class="pair" data-kind="新增" id="pair11">
+  <summary><span class="type k2">新增</span><b>断言核验与隐私</b><span class="mono m">#11 VeriLearn</span><span class="g">B1 改稿哨兵 · E3 一张图两种解释 · F2 讲台接棒</span></summary>
+  <div class="pairbody"><div><strong class="m">Gemini 的方案</strong><p>把回答拆成可回查的断言，区分依据和推断，发送前本地脱敏，留下编辑过程。</p><a class="mref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gemini.html#idea-11">#11 VeriLearn ↗</a></div>
+  <div><strong class="g">GPT 的邻近任务</strong><p>B1 能处理版本变化，E3 质疑因果，F2 隐去私人批注。GPT 未把它们组合为面向学术写作的独立工具。</p><a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-B1">B1 改稿哨兵 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-E3">E3 一张图两种解释 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-F2">F2 讲台接棒 ↗</a></div>
+  <div class="advice"><p><b>取舍</b>只检查数字和原文引用，标明“支持、冲突、证据不足”。过程记录不能单独证明作者身份，脱敏也需本人预览。</p><p><b>验证</b>用伪引文、缺页、单位偷换、正确引文四类样例，分别统计错误放行和错误拦截。</p></div></div></details><details class="pair" data-kind="新增" id="pair12">
+  <summary><span class="type k2">新增</span><b>论文公式与实现对照</b><span class="mono m">#12 PaperSpatial</span><span class="g">B4 图表溯源镜 · F1 续题签</span></summary>
+  <div class="pairbody"><div><strong class="m">Gemini 的方案</strong><p>将多篇文章的图表放到同一画布，尝试从公式跳到配套代码的实现位置。</p><a class="mref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gemini.html#idea-12">#12 PaperSpatial ↗</a></div>
+  <div><strong class="g">GPT 的邻近任务</strong><p>B4 做截图回原文，F1 恢复阅读位置，缺少公式与代码对应关系的专门设计。</p><a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-B4">B4 图表溯源镜 ↗</a> <a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-F1">F1 续题签 ↗</a></div>
+  <div class="advice"><p><b>取舍</b>若有导师给出正确对应关系，先选一个教学仓和固定版本。允许公式跨多个函数实现，只推荐候选。</p><p><b>验证</b>与全文搜索比，记录前三候选命中和首次找对用时。用无对应实现的例子查误导。</p></div></div></details><details class="pair extra" data-kind="独立" id="extra"><summary><span class="type k3">独立</span><b>另看 7 个小任务</b><span>暂无紧密对应</span><span class="g">A2 镜头外的黑板 · A4 动作书签 · A5 听见「这里」 · C6 押分之后 · D3 双语追问小抄 · D5 保留原话的字幕 · E6 无障碍图解搭档</span></summary><div class="pairbody"><div><a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-A2">A2 镜头外的黑板 ↗</a><p>用两张照片补课堂视野遮挡。</p></div><div><a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-A4">A4 动作书签 ↗</a><p>从动作视频定位关键转折。</p></div><div><a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-A5">A5 听见「这里」 ↗</a><p>把“这里”绑定到能听懂的图区。</p></div><div><a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-C6">C6 押分之后 ↗</a><p>比较答题信心和实际正确率。</p></div><div><a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-D3">D3 双语追问小抄 ↗</a><p>保留提问意图并给两种外语问法。</p></div><div><a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-D5">D5 保留原话的字幕 ↗</a><p>核对译文有无把推测变成事实。</p></div><div><a class="gref" target="_blank" rel="noopener" href="./AI赋能学习生产力-西北赛区选题调研-gpt.html#idea-E6">E6 无障碍图解搭档 ↗</a><p>由读屏同伴验证图解是否完整。</p></div><div><b>值得保留的独立路线</b><p>A5 和 E6 都让听者核验图表，适合有读屏同伴参与的团队。C6 可以独立成为学习反馈实验。</p></div></div></details>
+<p hidden id="empty">没有匹配结果。<button id="clear" class="link">清除筛选</button></p>
+</div>
+</section>
+<section id="shortlist">
+<div class="cap">03　/　按资源决策</div>
+<h2>选择最容易拿到真实样本的场景</h2>
+<p class="intro">每条都可以独立参赛。下面六个方案已按同一尺度压缩到一次演示、一项对照实验。可按手头的资源切换查看。</p>
+<div class="selector"><div class="controls switch" aria-label="按可接触的场景选择"><button aria-pressed="true" data-select="0" aria-controls="opt0">算法课堂</button><button aria-pressed="false" data-select="1" aria-controls="opt1">个人资料</button><button aria-pressed="false" data-select="2" aria-controls="opt2">课程论文</button><button aria-pressed="false" data-select="3" aria-controls="opt3">实验课堂</button><button aria-pressed="false" data-select="4" aria-controls="opt4">野外实习</button><button aria-pressed="false" data-select="5" aria-controls="opt5">双语学习</button></div><article class="choice" id="opt0"><div><div class="label">有课程笔记和错例</div><h3>条件对照笔记</h3><div class="chain">A1 漏一行 × #01 LectureSync × #02 ChronoNotebook × #10 SimuCanvas</div><p>不要让通用算法动画掩盖多模态资料究竟帮了什么。</p></div>
+  <dl><dt>开工条件</dt><dd>拿到一位老师或助教认可的两套合法模板、若干混写样例和学生笔记。</dd><dt>最小演示</dt><dd>学生圈出一行，AI 找出两段来源，标出循环条件差异。学生确认写法后先预测，再看能推翻自己判断的输入，最后收起提示做变式。</dd><dt>对照方法</dt><dd>对照带时间戳的笔记加普通可视化工具。统计正确写法被误报的次数、定位用时、次日独立解题和解释得分。</dd><dt>收缩条件</dt><dd>如果学生靠手选两行就能同样快地修复，保留对照和复测，删除自动音频对齐。如果没人遇到这种混写，换真实错例。</dd></dl></article><article class="choice" id="opt1"><div><div class="label">有跨课或多版讲义</div><h3>条件变化索引</h3><div class="chain">#02 ChronoNotebook × B2 旧课借一步 × B3 一符两义</div><p>最接近 Notebook 愿景。先验证跨资料对照，再投入长期记忆调度。</p></div>
+  <dl><dt>开工条件</dt><dd>拿到同一概念的两个来源，能请教师区分“术语不同、条件不同、结论冲突”。</dd><dt>最小演示</dt><dd>框选新课件中的一个公式，找回旧笔记，左右并排显示原文和适用范围。保存学生自己写的解释，次日换例复习。</dd><dt>对照方法</dt><dd>对照关键词搜索和同资料问答。记录找对旧例所需时间、误报冲突数、新例中选对适用条件的比例。</dd><dt>收缩条件</dt><dd>没有跨学期材料就改用同章两版。若资料差异只在排版，停止做语义冲突，改测找原文。</dd></dl></article><article class="choice" id="opt2"><div><div class="label">有两版表格和一份报告</div><h3>改稿哨兵</h3><div class="chain">B1 改稿哨兵 × #05 CiteForge × #11 VeriLearn</div><p>最容易做桌面原型。若以本题参赛，设计拍表、核实数据或移动复核的必要步骤。</p></div>
+  <dl><dt>开工条件</dt><dd>适合 Web 团队。需一份获准使用的报告和两版表格，作者能指出哪些句子应重查。</dd><dt>最小演示</dt><dd>样例表中通过人数占比从 20/40 变为 20/50。标记“占一半”，保留“其中有 20 人通过”。点击定位新旧分母，作者决定是否接受修订。</dd><dt>对照方法</dt><dd>对照手动全文搜索，统计漏改、错改、复核耗时。用单位换算和表格调序做干扰项。</dd><dt>收缩条件</dt><dd>表格抽取不稳就先限 CSV。若人工数字搜索已足够，改测分母、样本和适用范围的隐式变化。</dd></dl></article><article class="choice" id="opt3"><div><div class="label">有传感器手机和物理课同伴</div><h3>先画再测</h3><div class="chain">C1 先画再测 × #08 LabCopilot × #10 SimuCanvas</div><p>现场演示直观。若老师最关心漏记单位，应单做 #08 的异常复核，另量返工时间。</p></div>
+  <dl><dt>开工条件</dt><dd>一部带加速度计的 Android 手机和能核查物理解释的同伴。有实验课程伙伴再引入日志和残差。</dd><dt>最小演示</dt><dd>先预测静置手机翻面后的 z 轴读数，随后测两段静止窗口，区分含重力的加速度计与线性加速度。模型依据预测差异追问原因。</dd><dt>对照方法</dt><dd>与仅看曲线、纸笔先预测两组比较，盲评新姿态的预测和解释。另测机型与传感器差异。</dd><dt>收缩条件</dt><dd>如果纸笔预测同样有效，就专测追问是否减少概念错误。没有实验数据时不扩展到实验自动诊断。</dd></dl></article><article class="choice" id="opt4"><div><div class="label">能约到地学小组</div><h3>离场前</h3><div class="chain">E1 离场前 × #05 CiteForge × #08 LabCopilot</div><p>移动性最自然，领域伙伴决定上限。西北地域本身没有官方附加分。</p></div>
+  <dl><dt>开工条件</dt><dd>需要带队老师或有实习经历的学生，以及实际漏拍或错配的记录。先在校园安全场地模拟。</dd><dt>最小演示</dt><dd>甲组拍全景和带比例尺近景，乙组只看材料在全景里定位。模型找出缺少参照物的可能原因，让甲组离场前补证。</dd><dt>对照方法</dt><dd>与同字段离线表单比较另一组的正确复原率、每站额外时间、误催次数。默认隐藏精确位置。</dd><dt>收缩条件</dt><dd>若清单已能解决绝大部分遗漏，只保留两张图的关系核查。无实习伙伴不以地域特色代替需求。</dd></dl></article><article class="choice" id="opt5"><div><div class="label">有外文图表和双语同伴</div><h3>术语试讲台</h3><div class="chain">D1 术语试讲台 × #04 ContextBridge × #09 EchoFeynman</div><p>适合低成本跨专业试点。能否解释一张新图比翻译字数更有信息量。</p></div>
+  <dl><dt>开工条件</dt><dd>准备不同学科里的同一多义术语和经核准的双语释义。英语阅读或课程展示都可以。</dd><dt>最小演示</dt><dd>先在原图中查 power 的定义，再隐藏释义，换一张新图让学生讲清“检验功效”与“功率”的区别。</dd><dt>对照方法</dt><dd>与全文双语对照比较，分开记录选义和独立口述准确率。先看原文是否能定位，再评表达。</dd><dt>收缩条件</dt><dd>没有口述许可就用文字解释。仅当当地伙伴确认有混合语码、弱网需求时，才扩展到 #07。</dd></dl></article></div>
+<div class="note"><b>为什么先做算法课？</b>　两套讲义就可以检验工具能否区分「写法不同」和「结果错误」。跨学期笔记更贴近长期愿景，但短期试用难以说明长期收益。实验与野外路线的移动需求更强，如果已经有课程伙伴和真实错例，值得优先。<br><br><b>三个暂缓项</b>　#12 需要能标注公式与代码真实对应关系的人，#07 需要海外课堂证据，#06 需要在多台设备间稳定复现冲突。若你恰好拥有其中一项资源，相应主题可提到下一轮。否则先做更易验证的任务。</div>
+</section>
+<section id="trial">
+<div class="cap">04　/　融合方案 · 本地可运行</div>
+<h2>同一行 <code>r = mid − 1</code>，该不该改？</h2>
+<p class="intro">这是一道检验两份方案互补性的题。GPT 的 A1 能在固定模板中找出反例，Gemini 的 #02 提醒我们先查两份资料的前提。将它们放在一起，软件既要抓到错误，也要放过另一种合法写法。</p>
+<div class="recipe">
+<div><span>课上标疑</span><b class="m">#01 LectureSync</b>把疑问定位到页码、录音片段和手写行。保留原图，无录音也能手动选页。</div>
+<div><span>课后比对</span><b class="m">#02 ChronoNotebook</b>只提取这一题的目标、边界和条件，先核对识别，再看是否真有冲突。</div>
+<div><span>自己验证</span><b class="g">A1 × #10 SimuCanvas</b>先猜会返回哪个位置，再看两次运行在哪里分叉。收起提示做一道新题。</div>
+</div>
+<div class="lab">
+<div class="between"><h3>课堂材料对照台</h3><small>模拟材料　/　规则在浏览器运行</small></div>
+<p>任务是找到有序数组中第一个大于或等于 x 的下标，从 0 算起。找不到就返回数组长度 n。两套写法都取中点向下取整，若 a[mid] &lt; x 就令 l = mid + 1，循环结束返回 l。<a class="ref" target="_blank" rel="noopener noreferrer" href="https://docs.python.org/3/library/bisect.html" title="Python · bisect_left 插入点定义">算法</a></p>
+<div class="controls switch" id="cases"><button data-case="0" aria-pressed="true">材料一</button><button data-case="1" aria-pressed="false">材料二</button><button data-case="2" aria-pressed="false">材料三</button><button data-case="3" aria-pressed="false">材料四</button></div>
+<div class="duo sheets"><div><b class="m">课件摘录　·　第 8 页</b><pre>l = 0, r = n
+while l &lt; r
+  a[mid] ≥ x → r = mid</pre><small>待检查元素的范围是 [l, r)，不包含 r。</small></div>
+<div><b class="g">个人笔记　·　模拟原稿</b><pre id="raw">l = 0, r = n − 1
+while l ≤ r
+  a[mid] ≥ x → r = mid − 1</pre><small id="extract">识别行　r = mid − 1</small></div></div>
+<div class="controls quiz"><strong>你会怎么处理这份笔记？</strong>
+<div class="answers"><button data-guess="2">纠正识别</button><button data-guess="0">保留两版</button><button data-guess="1">找出反例</button><button data-guess="3">先补材料</button></div></div>
+<div id="verdict" aria-live="polite"></div>
+<noscript><p>上例采用双闭区间，两版都成立。双闭区间从 n − 1 开始，仍需检查两端相遇时的元素。启用 JavaScript 可切换其他材料。</p></noscript>
+<details id="bench" open>
+<summary>扩大检查范围 · 4 种写法 × 1,470 组输入</summary>
+<p>沿用 GPT 的样本域，枚举由 2、4、7、9 组成、长度 0–6 的 210 个非降数组（允许重复），各查找 1、2、4、5、7、9、10。新增双闭区间对照。若左右界保持不动且循环仍成立，记为停滞。</p>
+<div class="benchgrid">
+<div><b>待查区间及循环条件</b><b>右界更新</b><b>正确</b><b>错位</b><b>停滞</b></div>
+<div><span>[0, n)　l &lt; r</span><code>mid</code><span>1470</span><span>0</span><span>0</span></div>
+<div><span>[0, n)　l &lt; r</span><code>mid − 1</code><span>1179</span><span>291</span><span>0</span></div>
+<div><span>[0, n−1]　l ≤ r</span><code>mid − 1</code><span>1470</span><span>0</span><span>0</span></div>
+<div><span>[0, n−1]　l ≤ r</span><code>mid</code><span>359</span><span>0</span><span>1111</span></div>
+</div>
+<div class="between controls"><button id="run">本机复算 5,880 次</button><small id="status" aria-live="polite">参考答案取顺序扫描结果，另用 Python bisect_left 复核。</small></div>
+<p><b>为什么要先确认上下文？</b> 如果把双闭写法中的减一批量删掉，1,111 组输入会停滞。若把减一抄到左闭右开的模板里，又有 291 组会返回错误位置。可将它们留作回归测试，不能把这些比例当成真实学生的犯错率。</p>
+</details>
+<small>此处切换的原稿与识别结果是预设样例，分支解释预先编写。数组计算与轨迹实时产生。没有接入录音、OCR 或大模型，有限样本不能证明普遍正确或学习增益。</small>
+</div>
+<div class="duo post">
+<div><h3>AI 要证明的价值</h3><p>试着从一叠材料中找出“同一目标、不同前提”的片段。模型返回候选原文、页码、边界和不确定项，学生逐个确认。只把确认过的字段送入有限规则，绝不运行上传代码。</p></div>
+<div><h3>何时应该放弃这条路线</h3><p>如果学生直接选两页就一样快，移除自动对齐。若换成真实讲义后只剩这一个手工案例，先补一次新场景，如两个版本的区间求和。未验证前不声称跨学科通用。</p></div>
+</div>
+</section>
+<section id="audit">
+<div class="cap">05　/　证据核查</div>
+<h2>哪些判断可以写进计划书？</h2>
+<p class="intro">先把两份报告里的建议和大赛规定分开。以下按 2026 年 12 月 31 日查到的官网通知及附件核对。</p>
+<div class="weights">
+<div class="between"><strong>区域初赛</strong><div class="bar"><b style="flex:40">40</b><b style="flex:20">20</b><b style="flex:25">25</b><b style="flex:15">15</b></div></div>
+<div class="between"><strong>区域复决赛、全国赛</strong><div class="bar"><b style="flex:20">20</b><b style="flex:30">30</b><b style="flex:30">30</b><b style="flex:20">20</b></div></div>
+<div class="legend"><b>创新性</b><b>应用价值</b><b>软件技术</b><b>软件工程质量</b></div>
+<p>每阶段满分 100 分。初赛创新性的 40 分包含题材 15、方案 15、体验 10。给出一个能验证的反常例子，再展示用户如何操作。复赛开始，应用价值与软件技术合计 60 分，补齐真实试用、消融对照、实机性能与失败恢复记录。AI 辅助代码评测是参考，工具栈和单测覆盖率没有单列自动加分。<a class="ref" target="_blank" rel="noopener noreferrer" href="https://staticfile.eduplus.net/athena/richText/e3081e76bd2646cdaa5306baa1405fad.pdf" title="附件八 · 第 1–3 页，两阶段评分表">评分</a></p>
+</div>
+<div class="auditlist">
+<article><div class="flag">规则</div><div><h3>能否只做 Web？</h3><p>附件一第 2、11 页不限定具体产品形态，题名仍强调移动终端。全国通知第 4 页写明“软件作品如在手机端展示须基于 Android 平台进行开发”。这不等于所有作品必须原生开发，也没有写纯 Web 在手机上展示就自动满足条件。<a class="ref" target="_blank" rel="noopener noreferrer" href="https://staticfile.eduplus.net/athena/richText/1230224757df426f932c1e33bccb4ba6.pdf" title="附件一 · 第 2–4、11 页，七方向和通用要求">赛题</a><a class="ref" target="_blank" rel="noopener noreferrer" href="https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf" title="全国通知 · 第 4–7 页，平台、匿名与晋级">总则</a></p>
+<p><b>建议</b>　用桌面 Web 快速做双栏比对。若作品在手机端展示，准备基于 Android 的真实采集与纠偏流程。只用手机浏览器展示的合规性先向组委会确认。若只做桌面端，计划书仍要解释它如何服务移动学习。WebGPU 可选，检测失败时保留轻量检索和手选。<a class="ref" target="_blank" rel="noopener noreferrer" href="https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API" title="MDN · WebGPU 兼容性与安全上下文">平台</a></p></div></article>
+<article><div class="flag">复算</div><div><h3>Gemini 默认匹配 99%，能代表获奖机会吗？</h3>
+<p>原报告用创新 24%、技术 24%、差异 16%、Web 14%、价值 12%、可落地性 10% 加权后取整。12 题的综合指数仅分布在 90–94 分。切换到团队匹配器，预选了 AI 后端、Web 全栈、AI Safety。两项通用技术标签在 12 题中全部出现。</p>
+<details class="math"><summary>查看同分的五个方案与算法</summary><p>匹配值 = min(99, 四舍五入(0.72 × 综合指数 + 9 × 命中标签数 + 8))。五个方案均命中三个标签。即便综合指数只有 92，计算结果也为 101.24，受上限限制后显示 99。</p>
+<div class="ties"><span>#11 VeriLearn <b>94 → 99</b></span><span>#03 StepSocrates <b>94 → 99</b></span><span>#12 PaperSpatial <b>93 → 99</b></span><span>#05 CiteForge <b>92 → 99</b></span><span>#08 LabCopilot <b>92 → 99</b></span></div>
+<p>原网页按匹配值降序后取四项。按原数据顺序，#08 被截掉，与 #05 同分。依据为 <a href="./AI赋能学习生产力-西北赛区选题调研-gemini.html#sec-comparator" target="_blank" rel="noopener">Gemini 的团队匹配器</a> 及同文件 computeOverall、renderTeamFit 函数。</p></details>
+<p><b>建议</b>　不要把主观分数写成胜率。GPT 的三项首选同样依赖对可用资源的假设，还没通过真实需求验证。先问谁能提供一份失败样本和一份正确样本。</p></div></article>
+<article><div class="flag">实证</div><div><h3>练习表现和独立表现必须分开</h3>
+<p>Gemini 引用的 arXiv:2612.22620v1 实际研究 Gemini Guided Learning。两次课堂比较各含 54 名学生，观察到有帮助时练习表现更好、即时独立后测表现更差。论文明确指出整班分组、未测长期保持等限制，不能据此断言 ChatGPT 或 Claude 的内部实现。GPT 报告引用的 17% 指另一项高中数学试验中，撤去工具后普通 GPT 组相对对照组的成绩降幅，不能外推成本项目预期提升。<a class="ref" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/html/2612.22620v1" title="Lyu 等 · 两次课堂研究，预印本 v1 及局限">研究</a><a class="ref" target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/" title="Bastani 等 · PNAS 2025，高中数学实验">练习</a></p>
+<p><b>建议</b>　把即时完成、次日独立解题、同一概念换题迁移分开。预设样本量不保证统计显著。符号识别和定义域不清时允许返回未知，避免“零幻觉”承诺。<a class="ref" target="_blank" rel="noopener noreferrer" href="https://docs.sympy.org/latest/guides/assumptions.html" title="SymPy · 假设系统与未知结果">求解</a></p></div></article>
+<article><div class="flag">竞品</div><div><h3>不能把“没有看到”当成“竞品做不到”</h3>
+<p>Google 产品页已有基于材料的问答、闪卡和测验，Genio Notes 已介绍带时间戳的标签、课件和手写。应复用同一份冲突材料比较，测找到前提的时间与误改率。第十九届西北一等奖中既有 GeoStep，也有课堂速记系统。仅凭项目标题无法推断知识库或可视化的获奖因果。<a class="ref" target="_blank" rel="noopener noreferrer" href="https://notebooklm.google/" title="Google · Gemini Notebook 产品与 FAQ">笔记</a><a class="ref" target="_blank" rel="noopener noreferrer" href="https://genio.co/notes" title="Genio Notes · 时间标签、课件、手写与测验">课堂</a><a class="ref" target="_blank" rel="noopener noreferrer" href="https://staticfile.eduplus.net/athena/richText/e5ed6326a61c4c778c0f2d9e1d32d075.pdf" title="第十九届西北获奖名单 · 第 1–3 页">往届</a></p></div></article>
+<article><div class="flag">赛程</div><div><h3>提交要求确定，晋级比例不要倒推</h3><p>西北初赛项目计划书必交，Beta 程序及源码、视频可选。附件一第 11 页另列完整闭环、数据诚实、AI 贡献清晰、真实验证、用户可控。建议尽早纳入观察记录和原型反馈，缺失的结果标为计划。复赛截至 2027 年 3 月 26 日 18:00，须准备创新与技术报告、开发与测试文档、可运行程序、源码和实机视频。<a class="ref" target="_blank" rel="noopener noreferrer" href="https://staticfile.eduplus.net/athena/richText/6cca98d671884a8b8054425fa421f5b6.pdf" title="西北通知 · 第 2–5 页，赛程、材料和直推">西北</a><a class="ref" target="_blank" rel="noopener noreferrer" href="https://staticfile.eduplus.net/athena/richText/1230224757df426f932c1e33bccb4ba6.pdf" title="附件一 · 第 2–4、11 页，七方向和通用要求">赛题</a></p>
+<p>全国通知第 7 页按区域复赛、西北通知第 4 页按区域决赛表述前 3% 直推条件。前 25% 涉及推荐限额。按后续正式通知确认，不能据此承诺晋级。<a class="ref" target="_blank" rel="noopener noreferrer" href="https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf" title="全国通知 · 第 4–7 页，平台、匿名与晋级">总则</a><a class="ref" target="_blank" rel="noopener noreferrer" href="https://staticfile.eduplus.net/athena/richText/6cca98d671884a8b8054425fa421f5b6.pdf" title="西北通知 · 第 2–5 页，赛程、材料和直推">西北</a></p></div></article>
+</div>
+</section>
+<section id="plan">
+<div class="cap">06　/　初赛前怎么用</div>
+<h2>先做三项能改变决定的测试</h2>
+<p class="intro">下面以条件对照笔记为例，日期是团队内部建议。所有样本量、试验和取舍阈值都属于计划。报名、证明盖章与全员签字同步启动。</p>
+<div class="steps">
+<div><b>12.31 — 01.02</b><h3>确认问题出现过</h3><p>邀请 6 名同学，分别演示最近一次回查原资料的过程。问“哪里让你改变了判断”“当时哪份材料缺失”。征得同意后留匿名记录。若不足 2 人有具体经历，优先换任务。</p><strong>产出 · 两个具体经历或转题理由</strong></div>
+<div><b>01.03 — 01.07</b><h3>确认 AI 确实有用</h3><p>整理 20 组带出处的配对材料，至少含识别错误、等价写法、真实冲突、证据不足。助教独立核对标签。对照关键词、时间邻近与语义检索，报告前三候选命中数和错误建议数。</p><strong>产出 · 混淆表、原文与失败样例</strong></div>
+<div><b>01.08 — 01.12</b><h3>确认学生能独立做</h3><p>招募 12 人做小样本试点。基线组也能查相同资料和运行可视化工具，实验组多出条件对照与纠错。控制用时和题量。次日闭卷，盲评答案和解释，报告人数与缺测。</p><strong>产出 · 复核时长和撤掉提示后的表现</strong></div>
+</div>
+<div class="note"><b>01.13 — 01.14　提交前复查</b>　计划书按项目概述、技术方案、可行性与排期组织。分清模拟课堂、程序实测和学生试用，列明复用与自研部分。评审材料中检查校名、姓名、截图、文件属性及路径。两份原报告与本页供内部选题，含学校和仓库信息，不宜原样提交。<a class="ref" target="_blank" rel="noopener noreferrer" href="https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf" title="全国通知 · 第 4–7 页，平台、匿名与晋级">总则</a><a class="ref" target="_blank" rel="noopener noreferrer" href="https://staticfile.eduplus.net/athena/richText/6cca98d671884a8b8054425fa421f5b6.pdf" title="西北通知 · 第 2–5 页，赛程、材料和直推">西北</a></div>
+</section>
+<section id="sources">
+<div class="cap">07　/　回到原始依据</div>
+<h2>仓库版本与核查来源</h2>
+<p class="intro">对比基于仓库快照 <a href="https://github.com/Harbour-z/20th-Software-Innovation-Competition/tree/d7b01a8bf9476d687a92ca9610e6d6a17e19f310/reports" target="_blank" rel="noopener">d7b01a8 ↗</a>。正文、筛选和演示离线可用。配对表中的原文链接要求三份 HTML 位于同一目录，单独下载本页时可从下方 GitHub 文件入口查看原报告。</p>
+<div class="duo reports">
+<div><h3 class="g">GPT　·　42 个任务</h3><p>重点看选题卡、A1 的计算演示、学习科学和西北通知。</p><a href="./AI赋能学习生产力-西北赛区选题调研-gpt.html" target="_blank" rel="noopener">同目录原文 ↗</a><a href="https://github.com/Harbour-z/20th-Software-Innovation-Competition/blob/d7b01a8bf9476d687a92ca9610e6d6a17e19f310/reports/AI%E8%B5%8B%E8%83%BD%E5%AD%A6%E4%B9%A0%E7%94%9F%E4%BA%A7%E5%8A%9B-%E8%A5%BF%E5%8C%97%E8%B5%9B%E5%8C%BA%E9%80%89%E9%A2%98%E8%B0%83%E7%A0%94-gpt.html" target="_blank" rel="noopener">GitHub 文件 ↗</a></div>
+<div><h3 class="m">Gemini　·　12 套蓝图</h3><p>重点看第 4 节三种 Notebook 路线、第 5 节蓝图与第 6 节匹配器。</p><a href="./AI赋能学习生产力-西北赛区选题调研-gemini.html" target="_blank" rel="noopener">同目录原文 ↗</a><a href="https://github.com/Harbour-z/20th-Software-Innovation-Competition/blob/d7b01a8bf9476d687a92ca9610e6d6a17e19f310/reports/AI%E8%B5%8B%E8%83%BD%E5%AD%A6%E4%B9%A0%E7%94%9F%E4%BA%A7%E5%8A%9B-%E8%A5%BF%E5%8C%97%E8%B5%9B%E5%8C%BA%E9%80%89%E9%A2%98%E8%B0%83%E7%A0%94-gemini.html" target="_blank" rel="noopener">GitHub 文件 ↗</a></div></div>
+<div class="sources"><a class="source" target="_blank" rel="noopener noreferrer" href="https://www.swcontest.com.cn/topic/questionDetails?id=ee57468966e045b58eea31bd856e6e76" title="题目原文 · AI 赋能学习生产力">题目原文 · AI 赋能学习生产力 ↗</a><a class="source" target="_blank" rel="noopener noreferrer" href="https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf" title="全国通知 · 第 4–7 页，平台、匿名与晋级">全国通知 · 第 4–7 页，平台、匿名与晋级 ↗</a><a class="source" target="_blank" rel="noopener noreferrer" href="https://staticfile.eduplus.net/athena/richText/1230224757df426f932c1e33bccb4ba6.pdf" title="附件一 · 第 2–4、11 页，七方向和通用要求">附件一 · 第 2–4、11 页，七方向和通用要求 ↗</a><a class="source" target="_blank" rel="noopener noreferrer" href="https://staticfile.eduplus.net/athena/richText/e3081e76bd2646cdaa5306baa1405fad.pdf" title="附件八 · 第 1–3 页，两阶段评分表">附件八 · 第 1–3 页，两阶段评分表 ↗</a><a class="source" target="_blank" rel="noopener noreferrer" href="https://staticfile.eduplus.net/athena/richText/6cca98d671884a8b8054425fa421f5b6.pdf" title="西北通知 · 第 2–5 页，赛程、材料和直推">西北通知 · 第 2–5 页，赛程、材料和直推 ↗</a><a class="source" target="_blank" rel="noopener noreferrer" href="https://staticfile.eduplus.net/athena/richText/e5ed6326a61c4c778c0f2d9e1d32d075.pdf" title="第十九届西北获奖名单 · 第 1–3 页">第十九届西北获奖名单 · 第 1–3 页 ↗</a><a class="source" target="_blank" rel="noopener noreferrer" href="https://notebooklm.google/" title="Google · Gemini Notebook 产品与 FAQ">Google · Gemini Notebook 产品与 FAQ ↗</a><a class="source" target="_blank" rel="noopener noreferrer" href="https://genio.co/notes" title="Genio Notes · 时间标签、课件、手写与测验">Genio Notes · 时间标签、课件、手写与测验 ↗</a><a class="source" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/html/2612.22620v1" title="Lyu 等 · 两次课堂研究，预印本 v1 及局限">Lyu 等 · 两次课堂研究，预印本 v1 及局限 ↗</a><a class="source" target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/" title="Bastani 等 · PNAS 2025，高中数学实验">Bastani 等 · PNAS 2025，高中数学实验 ↗</a><a class="source" target="_blank" rel="noopener noreferrer" href="https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API" title="MDN · WebGPU 兼容性与安全上下文">MDN · WebGPU 兼容性与安全上下文 ↗</a><a class="source" target="_blank" rel="noopener noreferrer" href="https://docs.sympy.org/latest/guides/assumptions.html" title="SymPy · 假设系统与未知结果">SymPy · 假设系统与未知结果 ↗</a><a class="source" target="_blank" rel="noopener noreferrer" href="https://docs.python.org/3/library/bisect.html" title="Python · bisect_left 插入点定义">Python · bisect_left 插入点定义 ↗</a><a class="source" target="_blank" rel="noopener noreferrer" href="https://geology.nwu.edu.cn/journalism/details/80/7/3990.html" title="西北大学 · 地质教学实践场景">西北大学 · 地质教学实践场景 ↗</a><a class="source" target="_blank" rel="noopener noreferrer" href="https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion" title="Android · 运动传感器与重力">Android · 运动传感器与重力 ↗</a></div>
+<small>官方文件和技术文档用于核查规则及能力边界。产品页面仅用作功能对照，未做全版本横评。野外实习与传感器文档为备选路线提供场景和技术依据。</small>
+</section>
+<footer class="between"><span>西北区域赛 / 选题对照　·　GPT 整理</span><a href="#top">回到顶部 ↑</a></footer>
+</div></main>
+<script>'use strict';
+const one=s=>document.querySelector(s),many=s=>Array.from(document.querySelectorAll(s));
+const pairs=many('details.pair'),field=one('#search'),expand=one('#expand');
+let filter='全部';
+function displayGroup(selector,selected){
+ many(selector).forEach(b=>b.setAttribute('aria-pressed',String(b===selected)));
+}
+function updateToggle(){
+ const visible=pairs.filter(p=>!p.hidden);
+ expand.disabled=!visible.length;
+ expand.textContent=visible.every(p=>p.open)&&visible.length?'收起当前结果 −':'展开当前结果 ＋';
+}
+function applyFilter(){
+ const q=field.value.toLowerCase().trim().split(/\s+/);
+ const names=new Set();let m=0;
+ for(const line of pairs){
+  const content=line.textContent.toLowerCase();
+  line.hidden=(filter!=='全部'&&line.dataset.kind!==filter)||!q.every(term=>content.includes(term));
+  if(!line.hidden){
+   m+=line.querySelectorAll('.mref').length;
+   line.querySelectorAll('.gref').forEach(a=>names.add(a.hash));
+  }
+ }
+ displayGroup('#filters button',many('#filters button').find(b=>b.dataset.kind===filter));
+ one('#results').textContent='当前分组含 '+m+' 个 Gemini 方案、'+names.size+' 个 GPT 任务（已去重）';
+ one('#empty').hidden=m+names.size!==0;
+ updateToggle();
+}
+many('#filters button').forEach(b=>b.onclick=()=>{filter=b.dataset.kind;field.value='';applyFilter()});
+field.oninput=()=>{filter='全部';applyFilter()};
+one('#clear').onclick=()=>{field.value='';filter='全部';applyFilter();field.focus()};
+pairs.forEach(p=>p.ontoggle=updateToggle);
+expand.onclick=()=>{
+ const items=pairs.filter(p=>!p.hidden);
+ const state=!items.every(p=>p.open);items.forEach(p=>p.open=state);updateToggle()
+};
+function select(n){
+ many('.choice').forEach((item,i)=>item.hidden=n!==i);
+ displayGroup('[data-select]',one('[data-select="'+n+'"]'));
+}
+many('[data-select]').forEach(b=>b.onclick=()=>select(+b.dataset.select));
+function route(){
+ const id=location.hash.slice(1);
+ if(/^opt[0-5]$/.test(id)){
+  select(Number(id.slice(3)));one('#shortlist').scrollIntoView()
+ }else if(pairs.some(p=>p.id===id)){
+  field.value='';filter='全部';applyFilter();
+  const e=document.getElementById(id);e.open=true;e.scrollIntoView()
+ }
+}
+window.addEventListener('hashchange',route);
+many('a[href^="#opt"]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();history.pushState(null,'',a.hash);route()}));
+applyFilter();select(0);route();
+
+const readings=[
+ ['l = 0, r = n − 1\nwhile l ≤ r\n  a[mid] ≥ x → r = mid − 1','识别行　r = mid − 1','两版都可保留','个人笔记用双闭区间，起点是 n − 1，左右界相遇仍检查一次。课件的右界不含在待查元素中。这里两个目标相同，边界表示不同。'],
+ ['l = 0, r = n\nwhile l < r\n  a[mid] ≥ x → r = mid − 1','识别行　r = mid − 1','混用了两种模板','右界初始为 n，且 l = r 时就停。再减一可能错过答案。例如数组 [2, 4]、x = 4，课件返回 1，混写版返回 0。可以更换下面的目标，找出一个不暴露问题的样例。'],
+ ['l = 0, r = n\nwhile l < r\n  a[mid] ≥ x → r = mid','识别行　r = mid − 1','先纠正识别','手写原稿没有减一。只修订转写，保留可对照的原稿。重新计算依赖这一行的卡片之前先请学生核对，不能因此给本人贴上“学错”的标签。'],
+ ['l = 0, r = ？\nwhile ？\n  a[mid] ≥ x → r = mid − 1','识别行　r = mid − 1','信息不足，先补材料','应先问“右界从 n 还是 n − 1 开始？相等时还会继续循环吗？”可以向前回听或手选另一页。若始终缺失，标为待核，不给对错结论。']
+];
+let sample=0;
+function loadSample(n){
+ sample=n;
+ one('#raw').textContent=readings[n][0];one('#extract').textContent=readings[n][1];
+ one('#verdict').replaceChildren();
+ displayGroup('#cases button',one('[data-case="'+n+'"]'));
+ displayGroup('.answers button',null);
+}
+many('[data-case]').forEach(b=>b.onclick=()=>loadSample(+b.dataset.case));
+function run(a,x,closed,subtract,trace){
+ let l=0,r=a.length-Number(closed);
+ while(closed?l<=r:l<r){
+  const prevL=l,prevR=r,mid=Math.floor((l+r)/2);
+  if(a[mid]<x) l=mid+1;else r=mid-Number(subtract);
+  if(trace)trace.push('中点 '+mid+'，值 '+a[mid]+' → l = '+l+'，r = '+r);
+  if(l===prevL&&r===prevR)return null
+ }
+ return l
+}
+function traceSample(){
+ const a=[2,4,7,9],x=Number(one('#xval').value);
+ let paths=[];
+ for(const [title,closed,minus] of [['课件',false,false],['笔记',sample===0,true]]){
+  const trace=[],out=run(a,x,closed,minus,trace);
+  paths.push('<div><b>'+title+'返回 '+out+'</b><br>'+trace.join('<br>')+'</div>')
+ }
+ one('#trajectory').innerHTML=paths.join('');
+}
+many('[data-guess]').forEach(b=>b.onclick=()=>{
+ displayGroup('.answers button',b);
+ const ok=+b.dataset.guess===sample;
+ one('#verdict').innerHTML='<div class="reply"><b>'+(ok?'判断一致':'再看一眼原稿')+'　·　'+readings[sample][2]+'</b><p>'+readings[sample][3]+'</p>'+
+ (sample<2?'<label>数组 [2, 4, 7, 9]　目标 x <select id="xval"><option>1</option><option>4</option><option selected>7</option><option>9</option><option>10</option></select></label><div class="duo" id="trajectory"></div>':'')+'</div>';
+ if(sample<2){one('#xval').onchange=traceSample;traceSample()}
+});
+loadSample(0);
+
+one('#run').onclick=()=>{
+ const modes=[[false,false],[false,true],[true,true],[true,false]],counts=modes.map(()=>[0,0,0]);
+ const values=[2,4,7,9];
+ let total=0;
+ function check(a,start){
+  for(const x of [1,2,4,5,7,9,10]){
+   const j=a.findIndex(t=>t>=x),expected=j<0?a.length:j;
+   modes.forEach(([closed,minus],mode)=>{
+    const v=run(a,x,closed,minus);
+    counts[mode][v===null?2:v===expected?0:1]++;
+    total++;
+   })
+  }
+  if(a.length<6)for(let k=start;k<4;k++)check(a.concat(values[k]),k)
+ }
+ check([],0);
+ const rows=many('.benchgrid>div').slice(1);
+ let agrees=true;
+ rows.forEach((row,i)=>counts[i].forEach((n,j)=>{
+  const cell=row.children[j+2];
+  if(Number(cell.textContent)!==n)agrees=false;
+  cell.textContent=String(n)
+ }));
+ one('#status').textContent='已完成 '+total.toLocaleString('en-US')+' 次计算，'+(agrees?'与表内结果一致。':'检测到差异，表格已按重算更新。');
+};
+let restore;
+window.addEventListener('beforeprint',()=>{
+ const closed=many('details:not([open])'),hidden=many('.choice[hidden],.pair[hidden]');
+ restore=()=>{closed.forEach(el=>el.open=false);hidden.forEach(el=>el.hidden=true)};
+ closed.forEach(el=>el.open=true);hidden.forEach(el=>el.hidden=false)
+});
+window.addEventListener('afterprint',()=>{if(restore)restore()});
+document.documentElement.classList.add('ready');
+</script>
+</body>
+</html>
